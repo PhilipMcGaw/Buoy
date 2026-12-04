@@ -695,7 +695,7 @@
         "uuid": "a041e2a6-7d41-458c-91f3-753821d3dfe9"
       }
     ],
-    "used_designators": "D2,D4-7,U1",
+    "used_designators": "#PWR3-4,#PWR6,#PWR9-14,#PWR17-19,#PWR24-26,#PWR31,#PWR34,#PWR36,#PWR45,#PWR47-70,BT1-2,C1-3,C8-9,D1-8,D12-17,J7-12,JP1-2,R1-3,R7-9,SW1,U1-2",
     "variants": []
   },
   "sheets": [
@@ -704,20 +704,12 @@
       "Buoy PCB"
     ],
     [
-      "5dd09494-980e-4d84-bedc-6baef242cfe6",
+      "3c8b65e4-3ea1-4b92-bd1a-23bc7d4a639d",
       "Solar"
     ],
     [
-      "d9a8ca03-ff66-4db5-998a-66a2672c57da",
+      "1e260449-808b-4adf-9757-9adb129dca12",
       "RS485 Interface"
-    ],
-    [
-      "402c8c5f-ad4a-46d2-a42e-eba9c7fe5855",
-      "Front PCB"
-    ],
-    [
-      "2b71a53e-4a43-4bc8-a314-937e96c041a6",
-      "Back PCB"
     ]
   ],
   "text_variables": {},

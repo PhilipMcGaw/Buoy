@@ -2148,11 +2148,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "65b8cf15-5f01-437a-a472-5c31bb683835")
+			(uuid "625dd3ad-1f43-4fe1-80f5-0d33fab25705")
 		)
 		(instances
 			(project "Buoy PCB"
-				(path "/a041e2a6-7d41-458c-91f3-753821d3dfe9/402c8c5f-ad4a-46d2-a42e-eba9c7fe5855/d9a8ca03-ff66-4db5-998a-66a2672c57da"
+				(path "/a041e2a6-7d41-458c-91f3-753821d3dfe9/1e260449-808b-4adf-9757-9adb129dca12"
 					(reference "#PWR03")
 					(unit 1)
 				)
@@ -2225,14 +2225,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "a8e3c6a0-41a1-4d01-95b7-32bd773d99ed")
+			(uuid "3f5bbf48-966e-4fe5-8fc0-c258588d68ac")
 		)
 		(pin "2"
-			(uuid "8566c3aa-4faf-45ea-835b-acd674bb041d")
+			(uuid "e401bfa2-5545-4ad3-a236-d1095f33c4e1")
 		)
 		(instances
 			(project "Buoy PCB"
-				(path "/a041e2a6-7d41-458c-91f3-753821d3dfe9/402c8c5f-ad4a-46d2-a42e-eba9c7fe5855/d9a8ca03-ff66-4db5-998a-66a2672c57da"
+				(path "/a041e2a6-7d41-458c-91f3-753821d3dfe9/1e260449-808b-4adf-9757-9adb129dca12"
 					(reference "JP2")
 					(unit 1)
 				)
@@ -2308,32 +2308,32 @@
 			)
 		)
 		(pin "3"
-			(uuid "e1a9ac4a-750f-410a-b49c-f79fa63ce424")
+			(uuid "e6591cb2-080f-4c94-8db6-c22225d5aa88")
 		)
 		(pin "4"
-			(uuid "f162ddce-ea69-4990-a77c-1d660983f705")
+			(uuid "4912ff71-c8a3-4c87-b3bc-551bffdbd610")
 		)
 		(pin "8"
-			(uuid "bcc7c7ab-a34b-4faf-b447-7b4396219239")
+			(uuid "e116a06f-64c4-4379-88c4-96ffac57dabd")
 		)
 		(pin "2"
-			(uuid "5a1bf0c1-2e8e-48b5-b634-619f0ca2f26f")
+			(uuid "840a129a-250e-48d7-9ccb-35d36a3d69c2")
 		)
 		(pin "1"
-			(uuid "8cb90b4a-4fce-4306-adca-c3a1b55f63e3")
+			(uuid "d33f1733-d4c3-45a4-8514-267f752c6ae6")
 		)
 		(pin "6"
-			(uuid "af0392c1-7905-4e4d-a9e4-84bd3a2957a0")
+			(uuid "7a38f451-f2ef-4922-a5cf-89a7bceef435")
 		)
 		(pin "5"
-			(uuid "9adea5f4-aadd-4f0f-a7c5-8e6dac7dec48")
+			(uuid "9600cb44-5b87-4bdf-ab05-c95a89c59cc2")
 		)
 		(pin "7"
-			(uuid "3adc9f0f-754e-4492-a4c3-b3e741da1e5e")
+			(uuid "b983f7d5-e616-4f61-8fc5-fe9f07b63a18")
 		)
 		(instances
 			(project "Buoy PCB"
-				(path "/a041e2a6-7d41-458c-91f3-753821d3dfe9/402c8c5f-ad4a-46d2-a42e-eba9c7fe5855/d9a8ca03-ff66-4db5-998a-66a2672c57da"
+				(path "/a041e2a6-7d41-458c-91f3-753821d3dfe9/1e260449-808b-4adf-9757-9adb129dca12"
 					(reference "U2")
 					(unit 1)
 				)
@@ -2406,14 +2406,14 @@
 			)
 		)
 		(pin "2"
-			(uuid "8b246204-5243-4b5a-b484-2b041d0034d7")
+			(uuid "f44f14ef-0056-43a7-a6e9-430c055a3700")
 		)
 		(pin "1"
-			(uuid "c3fcc87c-ba48-4649-9fb7-a5811b7f276d")
+			(uuid "9ec90cc8-2070-4b3e-8ac8-873029c1a932")
 		)
 		(instances
 			(project "Buoy PCB"
-				(path "/a041e2a6-7d41-458c-91f3-753821d3dfe9/402c8c5f-ad4a-46d2-a42e-eba9c7fe5855/d9a8ca03-ff66-4db5-998a-66a2672c57da"
+				(path "/a041e2a6-7d41-458c-91f3-753821d3dfe9/1e260449-808b-4adf-9757-9adb129dca12"
 					(reference "R7")
 					(unit 1)
 				)
@@ -2488,14 +2488,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "10a96a58-84b6-44df-99c1-8a9f32df0189")
+			(uuid "0dcfb790-f524-42f2-a74d-5f754c0766a4")
 		)
 		(pin "2"
-			(uuid "bd154a53-c6b7-4e64-b27c-5d01948f6600")
+			(uuid "20efc4f7-c753-4a0e-9c5d-d05a239cd6fb")
 		)
 		(instances
 			(project "Buoy PCB"
-				(path "/a041e2a6-7d41-458c-91f3-753821d3dfe9/402c8c5f-ad4a-46d2-a42e-eba9c7fe5855/d9a8ca03-ff66-4db5-998a-66a2672c57da"
+				(path "/a041e2a6-7d41-458c-91f3-753821d3dfe9/1e260449-808b-4adf-9757-9adb129dca12"
 					(reference "JP1")
 					(unit 1)
 				)
@@ -2570,32 +2570,32 @@
 			)
 		)
 		(pin "2"
-			(uuid "34f42f9e-bbcd-4480-9099-aff30a63d089")
+			(uuid "f1d5f31e-c8e8-41b4-95aa-23d4492cfb7d")
 		)
 		(pin "7"
-			(uuid "305465d3-f84c-4503-b9f5-dda77f741db8")
+			(uuid "e8b1fcfc-0d56-48b8-9f0d-2729bda13ccd")
 		)
 		(pin "8"
-			(uuid "8e39657b-7b20-4daa-8734-86799b02ab8d")
+			(uuid "20b5c5d9-1db9-4ca0-9edb-9198d4969ccb")
 		)
 		(pin "1"
-			(uuid "69ab2736-1c13-4bc6-ad75-f5f03bc37070")
+			(uuid "ea14f188-6fbd-4ae1-b03d-543b5e4881a0")
 		)
 		(pin "3"
-			(uuid "49552e1f-1025-481a-805e-bb9b67e95d6c")
+			(uuid "877d860f-9606-403f-82dd-e89425deec42")
 		)
 		(pin "4"
-			(uuid "45241638-6d86-4fb3-a3f1-930649051311")
+			(uuid "3a579c81-9381-4906-ab49-ae0f3194dfe0")
 		)
 		(pin "5"
-			(uuid "a1521ba8-654a-49a1-9d61-ce88a8d84d69")
+			(uuid "76bb49bb-45b8-46a6-a354-a61cac19f6ce")
 		)
 		(pin "6"
-			(uuid "e7428d12-3b52-4c09-94f5-4bd15d175d4f")
+			(uuid "78e10d57-5ca9-46a7-ac70-65658e47ee26")
 		)
 		(instances
 			(project "Buoy PCB"
-				(path "/a041e2a6-7d41-458c-91f3-753821d3dfe9/402c8c5f-ad4a-46d2-a42e-eba9c7fe5855/d9a8ca03-ff66-4db5-998a-66a2672c57da"
+				(path "/a041e2a6-7d41-458c-91f3-753821d3dfe9/1e260449-808b-4adf-9757-9adb129dca12"
 					(reference "J8")
 					(unit 1)
 				)
@@ -2669,11 +2669,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "cadde8b6-05c3-46b0-838f-b6da8b466dcf")
+			(uuid "0719ab84-4bfc-4602-b45f-f0b5709a9612")
 		)
 		(instances
 			(project "Buoy PCB"
-				(path "/a041e2a6-7d41-458c-91f3-753821d3dfe9/402c8c5f-ad4a-46d2-a42e-eba9c7fe5855/d9a8ca03-ff66-4db5-998a-66a2672c57da"
+				(path "/a041e2a6-7d41-458c-91f3-753821d3dfe9/1e260449-808b-4adf-9757-9adb129dca12"
 					(reference "#PWR031")
 					(unit 1)
 				)
@@ -2748,11 +2748,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "f5cb9cb2-ee5b-4b4b-9128-a5f633113078")
+			(uuid "f6d5ce0d-e7b9-49fc-b7d2-7022da936511")
 		)
 		(instances
 			(project "Buoy PCB"
-				(path "/a041e2a6-7d41-458c-91f3-753821d3dfe9/402c8c5f-ad4a-46d2-a42e-eba9c7fe5855/d9a8ca03-ff66-4db5-998a-66a2672c57da"
+				(path "/a041e2a6-7d41-458c-91f3-753821d3dfe9/1e260449-808b-4adf-9757-9adb129dca12"
 					(reference "#PWR017")
 					(unit 1)
 				)
@@ -2825,20 +2825,20 @@
 			)
 		)
 		(pin "3"
-			(uuid "4be40ce7-5a5e-479e-97be-694e526294a0")
+			(uuid "49f752ed-29fc-4045-b645-b61f0634253f")
 		)
 		(pin "2"
-			(uuid "2a125f18-74c4-476e-b0c2-b9858c04a8a4")
+			(uuid "ae947196-6d85-4c6f-9a07-af7d433450e0")
 		)
 		(pin "1"
-			(uuid "4b4e8e3d-b629-44d2-bb3b-b57ac6eab732")
+			(uuid "7871a806-4d2f-4c42-8bdd-3ed8131c4509")
 		)
 		(pin "4"
-			(uuid "4aaac23e-3f02-4979-869d-f641ed6129f9")
+			(uuid "7c91dc96-467a-44cd-bd41-1539e5401db2")
 		)
 		(instances
 			(project "Buoy PCB"
-				(path "/a041e2a6-7d41-458c-91f3-753821d3dfe9/402c8c5f-ad4a-46d2-a42e-eba9c7fe5855/d9a8ca03-ff66-4db5-998a-66a2672c57da"
+				(path "/a041e2a6-7d41-458c-91f3-753821d3dfe9/1e260449-808b-4adf-9757-9adb129dca12"
 					(reference "R9")
 					(unit 1)
 				)
@@ -2913,11 +2913,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "2ae36ab1-fcb3-4cf6-b44e-8df895348a34")
+			(uuid "e6786ccd-b771-4879-b877-6528cc3b9d90")
 		)
 		(instances
 			(project "Buoy PCB"
-				(path "/a041e2a6-7d41-458c-91f3-753821d3dfe9/402c8c5f-ad4a-46d2-a42e-eba9c7fe5855/d9a8ca03-ff66-4db5-998a-66a2672c57da"
+				(path "/a041e2a6-7d41-458c-91f3-753821d3dfe9/1e260449-808b-4adf-9757-9adb129dca12"
 					(reference "#PWR019")
 					(unit 1)
 				)
