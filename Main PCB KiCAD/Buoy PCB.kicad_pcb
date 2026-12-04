@@ -87,6 +87,286 @@
 			(outputdirectory "")
 		)
 	)
+	(footprint "Diode_SMD:D_SOD-523"
+		(layer "F.Cu")
+		(uuid "07309add-a5b8-4bf4-99bc-1af302373ea0")
+		(at 148.82 124.075)
+		(descr "http://www.diodes.com/datasheets/ap02001.pdf p.144")
+		(tags "Diode SOD523")
+		(property "Reference" "D6"
+			(at 0 -1.3 0)
+			(layer "F.SilkS")
+			(uuid "bd9f6d54-890f-410d-b3b2-dfc5bef08e88")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "SDM20U40-7"
+			(at 0 1.4 0)
+			(layer "F.Fab")
+			(uuid "fc966be5-77c8-4db1-ab34-10df5021b461")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1f9187c1-f8f4-43ec-b40e-972dc26f2ac9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Schottky diode, small symbol, filled shape"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "283bad98-be61-408a-9478-d03d025c8c94")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
+		(path "/2b71a53e-4a43-4bc8-a314-937e96c041a6/5dd09494-980e-4d84-bedc-6baef242cfe6/6737cf78-551e-47af-9f1e-054889249c44")
+		(sheetname "/Back PCB/Solar/")
+		(sheetfile "solar.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.26 -0.6)
+			(end -1.26 0.6)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "240d30d5-2af6-4799-9cee-a39bd65093c1")
+		)
+		(fp_line
+			(start 0.7 -0.6)
+			(end -1.26 -0.6)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "22035bda-0adc-42b8-b69a-13ddd2643dda")
+		)
+		(fp_line
+			(start 0.7 0.6)
+			(end -1.26 0.6)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "67467e44-e4f0-414c-b087-00aaf7f1a69a")
+		)
+		(fp_line
+			(start -1.25 -0.7)
+			(end 1.25 -0.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "580850d2-7436-40d4-a4d6-c6ac73d8cf04")
+		)
+		(fp_line
+			(start -1.25 0.7)
+			(end -1.25 -0.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "d0a003ff-7ad6-4040-acb6-26a3bf098ae4")
+		)
+		(fp_line
+			(start 1.25 -0.7)
+			(end 1.25 0.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "eefc0fbd-8105-46ae-85c6-f987953c4195")
+		)
+		(fp_line
+			(start 1.25 0.7)
+			(end -1.25 0.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "4f9bd770-380d-4d89-a48b-9cd96a53a924")
+		)
+		(fp_line
+			(start -0.65 -0.45)
+			(end 0.65 -0.45)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "630ad4ac-9737-4b0d-9ab6-84b70accc3f3")
+		)
+		(fp_line
+			(start -0.65 0.45)
+			(end -0.65 -0.45)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "a1f1b879-d618-4cad-83b7-3b67b968f894")
+		)
+		(fp_line
+			(start -0.2 0)
+			(end -0.35 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "0cab626b-3e72-45f7-8c1a-03aa2036f24f")
+		)
+		(fp_line
+			(start -0.2 0)
+			(end 0.1 0.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "e75d5315-8281-4beb-8db5-e985cd7f142f")
+		)
+		(fp_line
+			(start -0.2 0.2)
+			(end -0.2 -0.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "ad9985fb-39b0-40f9-bb96-501fa48d37ac")
+		)
+		(fp_line
+			(start 0.1 -0.2)
+			(end -0.2 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "b2e71f0a-e3f1-4f98-9500-a537094c2e43")
+		)
+		(fp_line
+			(start 0.1 0)
+			(end 0.25 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "f67aa089-50e8-4bc0-910b-89b405bf6e80")
+		)
+		(fp_line
+			(start 0.1 0.2)
+			(end 0.1 -0.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "3f0252a7-917b-4fd9-90c1-7cd7a8a05439")
+		)
+		(fp_line
+			(start 0.65 -0.45)
+			(end 0.65 0.45)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "8aabf851-63aa-42d1-bf2b-9c9d2def5159")
+		)
+		(fp_line
+			(start 0.65 0.45)
+			(end -0.65 0.45)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "b15de61a-0d53-42e3-b1dd-afff2d8c35da")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 -1.3 0)
+			(layer "F.Fab")
+			(uuid "5a8ec329-a4d9-466a-aa30-6d28773844f0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -0.7 0 180)
+			(size 0.6 0.7)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "+Solar")
+			(pinfunction "K_1")
+			(pintype "passive")
+			(uuid "649e53e8-3eab-4984-a3d8-407e8266a9c9")
+		)
+		(pad "2" smd roundrect
+			(at 0.7 0 180)
+			(size 0.6 0.7)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "Net-(D6-A)")
+			(pinfunction "A_2")
+			(pintype "passive")
+			(uuid "82162133-efa7-473c-8e0c-5d7f0045165c")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-523.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Capacitor_SMD:CP_Elec_5x5.9"
 		(layer "F.Cu")
 		(uuid "0ef8548f-a547-4f8a-904e-f4cb5295befe")
@@ -1160,6 +1440,286 @@
 			)
 		)
 	)
+	(footprint "Diode_SMD:D_SOD-523"
+		(layer "F.Cu")
+		(uuid "2bd02631-8026-4eff-aab2-407840f5395b")
+		(at 148.82 119.175)
+		(descr "http://www.diodes.com/datasheets/ap02001.pdf p.144")
+		(tags "Diode SOD523")
+		(property "Reference" "D4"
+			(at 0 -1.3 0)
+			(layer "F.SilkS")
+			(uuid "f8506dfa-0563-43ca-be98-ef82a5c791e0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "SDM20U40-7"
+			(at 0 1.4 0)
+			(layer "F.Fab")
+			(uuid "21a7e536-5127-45c4-b69d-145fe6b521af")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ecdfe34f-2373-4230-beff-8a3f5b3791e2")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Schottky diode, small symbol, filled shape"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3b92806b-ccfe-4c62-8e38-35a61523e1e4")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
+		(path "/2b71a53e-4a43-4bc8-a314-937e96c041a6/5dd09494-980e-4d84-bedc-6baef242cfe6/c3c1512a-366c-4bfc-804b-1f125d211d92")
+		(sheetname "/Back PCB/Solar/")
+		(sheetfile "solar.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.26 -0.6)
+			(end -1.26 0.6)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "f56933c9-b10b-488d-9e4c-b62dee435db2")
+		)
+		(fp_line
+			(start 0.7 -0.6)
+			(end -1.26 -0.6)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "01e3cc95-79b0-4428-8143-9b40726ce91e")
+		)
+		(fp_line
+			(start 0.7 0.6)
+			(end -1.26 0.6)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "514a7c20-80f7-4c83-abdc-3d70025ad248")
+		)
+		(fp_line
+			(start -1.25 -0.7)
+			(end 1.25 -0.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "49b7d0b8-74ec-4a80-9226-44b032527663")
+		)
+		(fp_line
+			(start -1.25 0.7)
+			(end -1.25 -0.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "97aa8c9f-634b-4521-afec-b039ecfdd000")
+		)
+		(fp_line
+			(start 1.25 -0.7)
+			(end 1.25 0.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "b7f5398d-3262-4c11-903c-dd8a3aa7455e")
+		)
+		(fp_line
+			(start 1.25 0.7)
+			(end -1.25 0.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "5fa2e66a-cb1a-409d-ad68-fee5c4ccd977")
+		)
+		(fp_line
+			(start -0.65 -0.45)
+			(end 0.65 -0.45)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "f571cd4a-fdea-41fd-bf3d-38d4f4d31291")
+		)
+		(fp_line
+			(start -0.65 0.45)
+			(end -0.65 -0.45)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "d756ef47-a978-45dc-b7b4-4bcec5d4cf09")
+		)
+		(fp_line
+			(start -0.2 0)
+			(end -0.35 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "18965bcb-c103-4f59-ad03-ce9151937fc3")
+		)
+		(fp_line
+			(start -0.2 0)
+			(end 0.1 0.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "d4c8e85a-52e6-49c9-93dd-768343f39801")
+		)
+		(fp_line
+			(start -0.2 0.2)
+			(end -0.2 -0.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "2c2c2f9d-939d-4996-a09e-92d3a6b6ce4e")
+		)
+		(fp_line
+			(start 0.1 -0.2)
+			(end -0.2 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "983ac32a-25c5-4c9a-80d9-e86c4ea6b3ee")
+		)
+		(fp_line
+			(start 0.1 0)
+			(end 0.25 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "0e18ec60-1038-4977-9427-5141f47344fe")
+		)
+		(fp_line
+			(start 0.1 0.2)
+			(end 0.1 -0.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "6b8bbe30-3aef-41d8-99bd-23013ee7dc7b")
+		)
+		(fp_line
+			(start 0.65 -0.45)
+			(end 0.65 0.45)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "38030867-8558-4374-b632-8f1be3a23762")
+		)
+		(fp_line
+			(start 0.65 0.45)
+			(end -0.65 0.45)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "caa4e6d1-4cc3-43ce-a89e-ab5d9d894ce7")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 -1.3 0)
+			(layer "F.Fab")
+			(uuid "b89d36a9-0643-4e48-8b4f-4a2a220680ff")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -0.7 0 180)
+			(size 0.6 0.7)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "+Solar")
+			(pinfunction "K_1")
+			(pintype "passive")
+			(uuid "ccecb6f4-27ad-4493-9437-76b0f3966a2b")
+		)
+		(pad "2" smd roundrect
+			(at 0.7 0 180)
+			(size 0.6 0.7)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "Net-(D4-A)")
+			(pinfunction "A_2")
+			(pintype "passive")
+			(uuid "0ef88189-da98-4c62-996f-b9a90b25dc54")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-523.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Diode_SMD:D_SOD-123"
 		(layer "F.Cu")
 		(uuid "3903d269-c8de-4759-9f18-418fdb7daa3d")
@@ -1215,7 +1775,6 @@
 			)
 		)
 		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
-		(path "/2b71a53e-4a43-4bc8-a314-937e96c041a6/5dd09494-980e-4d84-bedc-6baef242cfe6/1aa81955-28d8-4577-8108-73d3cf8ece46")
 		(sheetname "/Back PCB/Solar/")
 		(sheetfile "solar.kicad_sch")
 		(units
@@ -1645,6 +2204,566 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Diode_SMD:D_SOD-523"
+		(layer "F.Cu")
+		(uuid "4e507717-2d92-4c79-9f19-b867755331a9")
+		(at 148.82 126.525)
+		(descr "http://www.diodes.com/datasheets/ap02001.pdf p.144")
+		(tags "Diode SOD523")
+		(property "Reference" "D7"
+			(at 0 -1.3 0)
+			(layer "F.SilkS")
+			(uuid "513a7379-9692-475a-a1a7-f4899b3c9e29")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "SDM20U40-7"
+			(at 0 1.4 0)
+			(layer "F.Fab")
+			(uuid "39055595-ce63-4a3b-adc0-c5fbee0d4677")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dd6171d5-a248-4f90-8c9a-ef3c95e48667")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Schottky diode, small symbol, filled shape"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cbf214fd-302a-4f88-a77f-f78c419b35f9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
+		(path "/2b71a53e-4a43-4bc8-a314-937e96c041a6/5dd09494-980e-4d84-bedc-6baef242cfe6/6694fe21-a05a-4321-a051-7d8c0d270345")
+		(sheetname "/Back PCB/Solar/")
+		(sheetfile "solar.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.26 -0.6)
+			(end -1.26 0.6)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "a53dde9b-ae1b-4ff9-a946-4598c440c2ea")
+		)
+		(fp_line
+			(start 0.7 -0.6)
+			(end -1.26 -0.6)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "50327a3f-961e-4f8f-99d7-52558df882b0")
+		)
+		(fp_line
+			(start 0.7 0.6)
+			(end -1.26 0.6)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "8b2860ea-05d7-446f-b211-8231512b147d")
+		)
+		(fp_line
+			(start -1.25 -0.7)
+			(end 1.25 -0.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "e9364990-784a-4dda-b9bd-58f49025fa60")
+		)
+		(fp_line
+			(start -1.25 0.7)
+			(end -1.25 -0.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "75398417-fe56-49ac-9fa0-ca0d13a10a8a")
+		)
+		(fp_line
+			(start 1.25 -0.7)
+			(end 1.25 0.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "5efc56ee-d920-40fa-a84a-8b3e56bdc58b")
+		)
+		(fp_line
+			(start 1.25 0.7)
+			(end -1.25 0.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "2df09c73-7f81-4340-b60d-996b8809f5bc")
+		)
+		(fp_line
+			(start -0.65 -0.45)
+			(end 0.65 -0.45)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "95c72dbb-3af3-4276-bb24-2a00aefcea21")
+		)
+		(fp_line
+			(start -0.65 0.45)
+			(end -0.65 -0.45)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "6a023fc5-71f6-49ea-b34f-52f81c2c1f33")
+		)
+		(fp_line
+			(start -0.2 0)
+			(end -0.35 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "682fbf43-4958-4096-b0c1-b186d8238200")
+		)
+		(fp_line
+			(start -0.2 0)
+			(end 0.1 0.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "c0228b03-4b0a-44da-83cc-463767366acc")
+		)
+		(fp_line
+			(start -0.2 0.2)
+			(end -0.2 -0.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "65104612-b8a5-4092-a9d1-f82046959e0f")
+		)
+		(fp_line
+			(start 0.1 -0.2)
+			(end -0.2 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "cc1de020-8677-46e7-bd58-828ef85286f2")
+		)
+		(fp_line
+			(start 0.1 0)
+			(end 0.25 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "5dad44f5-1817-4e67-a3c0-f152434b3740")
+		)
+		(fp_line
+			(start 0.1 0.2)
+			(end 0.1 -0.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "713eed8b-0167-4f9b-8d68-6bc8438bcf66")
+		)
+		(fp_line
+			(start 0.65 -0.45)
+			(end 0.65 0.45)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "2bffda3a-202d-4d0b-953d-6e0987b5a431")
+		)
+		(fp_line
+			(start 0.65 0.45)
+			(end -0.65 0.45)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "1f6cb7f2-2206-47f8-9f70-fb00091e4e3d")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 -1.3 0)
+			(layer "F.Fab")
+			(uuid "1186220f-f06e-4d05-a8f9-069c4f1fe5c5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -0.7 0 180)
+			(size 0.6 0.7)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "+Solar")
+			(pinfunction "K_1")
+			(pintype "passive")
+			(uuid "75a79ec2-9a4d-4698-8608-ed18333463e4")
+		)
+		(pad "2" smd roundrect
+			(at 0.7 0 180)
+			(size 0.6 0.7)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "Net-(D7-A)")
+			(pinfunction "A_2")
+			(pintype "passive")
+			(uuid "a849b11f-f275-4f9e-b1b6-bdf2372b283f")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-523.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Diode_SMD:D_SOD-523"
+		(layer "F.Cu")
+		(uuid "5083593c-8007-4622-b658-a6e572f48085")
+		(at 148.82 116.725)
+		(descr "http://www.diodes.com/datasheets/ap02001.pdf p.144")
+		(tags "Diode SOD523")
+		(property "Reference" "D2"
+			(at 0 -1.3 0)
+			(layer "F.SilkS")
+			(uuid "354e125e-613a-498b-8d8c-82bb594f28ff")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "SDM20U40-7"
+			(at 0 1.4 0)
+			(layer "F.Fab")
+			(uuid "e78663f3-a39e-482e-a461-7735a7bf0439")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "95cc0a38-1156-442b-8eaf-5836d1ad7857")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Schottky diode, small symbol, filled shape"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "40586770-296f-4787-ae8f-a3679c37facc")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
+		(path "/2b71a53e-4a43-4bc8-a314-937e96c041a6/5dd09494-980e-4d84-bedc-6baef242cfe6/daaea5a4-8572-4729-9260-435b4074b45d")
+		(sheetname "/Back PCB/Solar/")
+		(sheetfile "solar.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.26 -0.6)
+			(end -1.26 0.6)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "7cf9248d-bcb4-48a5-9eab-b68804a7a15a")
+		)
+		(fp_line
+			(start 0.7 -0.6)
+			(end -1.26 -0.6)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "031056d4-6e42-475b-8ec9-2748e659476c")
+		)
+		(fp_line
+			(start 0.7 0.6)
+			(end -1.26 0.6)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "245df969-8038-49c2-af20-1e58eadd04c7")
+		)
+		(fp_line
+			(start -1.25 -0.7)
+			(end 1.25 -0.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "f5bd6b8c-f432-40ab-b111-a2149fbf3ee2")
+		)
+		(fp_line
+			(start -1.25 0.7)
+			(end -1.25 -0.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "08929be1-bd2a-4c09-895a-31c5ba372faf")
+		)
+		(fp_line
+			(start 1.25 -0.7)
+			(end 1.25 0.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "c4aa65ca-a895-4ba1-a616-dfcb35704e09")
+		)
+		(fp_line
+			(start 1.25 0.7)
+			(end -1.25 0.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "5ac56c8f-aed6-4a1e-b4bc-c2c27e4eea09")
+		)
+		(fp_line
+			(start -0.65 -0.45)
+			(end 0.65 -0.45)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "a8a71fca-5b4d-4af8-bfc1-30997f77b0e3")
+		)
+		(fp_line
+			(start -0.65 0.45)
+			(end -0.65 -0.45)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "7f20a19f-d1bd-4d14-be42-946d9f977e5e")
+		)
+		(fp_line
+			(start -0.2 0)
+			(end -0.35 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "3025332b-ecdc-4941-8479-5d2634c44547")
+		)
+		(fp_line
+			(start -0.2 0)
+			(end 0.1 0.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "5f7fa39b-d357-4105-ba3f-7b65d516c248")
+		)
+		(fp_line
+			(start -0.2 0.2)
+			(end -0.2 -0.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "fb4f2472-6352-4dcb-bfe3-c380ca19f2d7")
+		)
+		(fp_line
+			(start 0.1 -0.2)
+			(end -0.2 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "07feeb72-7763-46bf-8797-51b39ad1f899")
+		)
+		(fp_line
+			(start 0.1 0)
+			(end 0.25 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "d9ce56d3-0ecb-4e1b-89e1-810420408e3a")
+		)
+		(fp_line
+			(start 0.1 0.2)
+			(end 0.1 -0.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "6407913c-553b-4543-9278-bb9bd40f3786")
+		)
+		(fp_line
+			(start 0.65 -0.45)
+			(end 0.65 0.45)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "de323b20-e9ba-4e9b-873f-8c292f4f3dc2")
+		)
+		(fp_line
+			(start 0.65 0.45)
+			(end -0.65 0.45)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "68f7fac8-8244-459f-a773-84a38c867236")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 -1.3 0)
+			(layer "F.Fab")
+			(uuid "7da7adc1-8abe-48ca-a5fb-da6c43545f07")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -0.7 0 180)
+			(size 0.6 0.7)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "+Solar")
+			(pinfunction "K_1")
+			(pintype "passive")
+			(uuid "d0af36ce-a40e-47d2-ac92-43b421e6cb6e")
+		)
+		(pad "2" smd roundrect
+			(at 0.7 0 180)
+			(size 0.6 0.7)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "Net-(D2-A)")
+			(pinfunction "A_2")
+			(pintype "passive")
+			(uuid "8afc0130-bca4-4652-9eef-db05f9575702")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-523.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3707,7 +4826,6 @@
 			)
 		)
 		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
-		(path "/2b71a53e-4a43-4bc8-a314-937e96c041a6/5dd09494-980e-4d84-bedc-6baef242cfe6/f04dd852-66f7-452c-9090-5f3971f5f1a3")
 		(sheetname "/Back PCB/Solar/")
 		(sheetfile "solar.kicad_sch")
 		(units
@@ -5856,7 +6974,6 @@
 			)
 		)
 		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
-		(path "/2b71a53e-4a43-4bc8-a314-937e96c041a6/5dd09494-980e-4d84-bedc-6baef242cfe6/253eac33-466d-4f68-8cbf-8516e1ccc452")
 		(sheetname "/Back PCB/Solar/")
 		(sheetfile "solar.kicad_sch")
 		(units
@@ -6612,6 +7729,286 @@
 		)
 		(embedded_fonts no)
 	)
+	(footprint "Diode_SMD:D_SOD-523"
+		(layer "F.Cu")
+		(uuid "bc9d4b64-9539-4069-a265-1d49739d88d9")
+		(at 148.82 121.625)
+		(descr "http://www.diodes.com/datasheets/ap02001.pdf p.144")
+		(tags "Diode SOD523")
+		(property "Reference" "D5"
+			(at 0 -1.3 0)
+			(layer "F.SilkS")
+			(uuid "4906477f-b37c-4e99-93bb-6bb9775250fc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "SDM20U40-7"
+			(at 0 1.4 0)
+			(layer "F.Fab")
+			(uuid "36d8b77b-323e-4de7-9e8a-6877ef2172ed")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f1f17d0d-3284-426b-a7b4-655c49aa679f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Schottky diode, small symbol, filled shape"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "193385f5-7bfb-4371-a8f8-ca95c8fbafdf")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
+		(path "/2b71a53e-4a43-4bc8-a314-937e96c041a6/5dd09494-980e-4d84-bedc-6baef242cfe6/d14e3fa7-c385-43b3-aeb6-b131dc3c3a3f")
+		(sheetname "/Back PCB/Solar/")
+		(sheetfile "solar.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -1.26 -0.6)
+			(end -1.26 0.6)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "d6e5e9d5-641d-4276-9d14-b138fb097fe3")
+		)
+		(fp_line
+			(start 0.7 -0.6)
+			(end -1.26 -0.6)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "ba4aa6bf-9f06-4fb1-942e-a462b970f575")
+		)
+		(fp_line
+			(start 0.7 0.6)
+			(end -1.26 0.6)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "aa9aaa21-1980-41d7-81df-33c6b7c60509")
+		)
+		(fp_line
+			(start -1.25 -0.7)
+			(end 1.25 -0.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "17f4b04e-e8ab-4dba-b7ed-f4f04701b1d9")
+		)
+		(fp_line
+			(start -1.25 0.7)
+			(end -1.25 -0.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "e7fe1975-3351-452e-b7a4-983197ad502f")
+		)
+		(fp_line
+			(start 1.25 -0.7)
+			(end 1.25 0.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "a980d167-1c85-44d9-91bb-99879b159cf2")
+		)
+		(fp_line
+			(start 1.25 0.7)
+			(end -1.25 0.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "c3f22ca1-8e2b-412c-b417-99c2d5b40940")
+		)
+		(fp_line
+			(start -0.65 -0.45)
+			(end 0.65 -0.45)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "6ea208cd-6177-4ff7-aaaf-e0ddd846a569")
+		)
+		(fp_line
+			(start -0.65 0.45)
+			(end -0.65 -0.45)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "24631bf3-0e3c-4b99-8b79-ad6e72271646")
+		)
+		(fp_line
+			(start -0.2 0)
+			(end -0.35 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "309a5aa8-ca25-44b6-854a-a35b6a9bdab8")
+		)
+		(fp_line
+			(start -0.2 0)
+			(end 0.1 0.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "90a1a30f-3a78-43b3-9742-7a05098edd92")
+		)
+		(fp_line
+			(start -0.2 0.2)
+			(end -0.2 -0.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "57545e4a-41a4-4cb2-a323-50e67a387985")
+		)
+		(fp_line
+			(start 0.1 -0.2)
+			(end -0.2 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "ea86dd23-8152-47f5-b802-705a5c49a6ad")
+		)
+		(fp_line
+			(start 0.1 0)
+			(end 0.25 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "21d9701b-64c0-475f-8f4c-f1425e4247c5")
+		)
+		(fp_line
+			(start 0.1 0.2)
+			(end 0.1 -0.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "14918cd7-1e4f-4613-877b-3a6459686b95")
+		)
+		(fp_line
+			(start 0.65 -0.45)
+			(end 0.65 0.45)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "07d7dd06-166c-471f-8620-a16a5c1ebac4")
+		)
+		(fp_line
+			(start 0.65 0.45)
+			(end -0.65 0.45)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "94c9e1ff-bfd9-4fe9-9852-85c596f20a56")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 -1.3 0)
+			(layer "F.Fab")
+			(uuid "88093bce-4306-4312-8dea-174939594fa8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd roundrect
+			(at -0.7 0 180)
+			(size 0.6 0.7)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "+Solar")
+			(pinfunction "K_1")
+			(pintype "passive")
+			(uuid "1b5af180-1291-4d28-af04-38f961d9d52a")
+		)
+		(pad "2" smd roundrect
+			(at 0.7 0 180)
+			(size 0.6 0.7)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "Net-(D5-A)")
+			(pinfunction "A_2")
+			(pintype "passive")
+			(uuid "56d0e538-8d9b-4ce5-8271-86fb529ec581")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-523.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "LED_SMD:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"
 		(layer "F.Cu")
 		(uuid "d83f9578-3236-4376-abe1-ee966ae4e98e")
@@ -6980,7 +8377,6 @@
 			)
 		)
 		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
-		(path "/2b71a53e-4a43-4bc8-a314-937e96c041a6/5dd09494-980e-4d84-bedc-6baef242cfe6/1d577872-d41a-4b29-baa0-691a79ea4ebc")
 		(sheetname "/Back PCB/Solar/")
 		(sheetfile "solar.kicad_sch")
 		(units
@@ -7811,14 +9207,14 @@
 			)
 		)
 	)
-	(footprint "Diode_SMD:D_SOD-123"
+	(footprint "Diode_SMD:D_SOD-523"
 		(layer "F.Cu")
 		(uuid "efcc114b-2793-4641-aefd-ce8db0af00f4")
 		(at 153.67 129.54)
-		(descr "SOD-123")
-		(tags "SOD-123")
-		(property "Reference" "D4"
-			(at 0 -2 0)
+		(descr "http://www.diodes.com/datasheets/ap02001.pdf p.144")
+		(tags "Diode SOD523")
+		(property "Reference" "D1"
+			(at 0 -1.3 0)
 			(layer "F.SilkS")
 			(uuid "2cf2ec44-980e-47b3-a8d1-6f2801589ee6")
 			(effects
@@ -7828,8 +9224,8 @@
 				)
 			)
 		)
-		(property "Value" "1N5819HW-FDICT"
-			(at 0 2.1 0)
+		(property "Value" "SDM20U40-7"
+			(at 0 1.4 0)
 			(layer "F.Fab")
 			(uuid "1f9664e4-5497-4e50-b6be-79f83e18f182")
 			(effects
@@ -7878,18 +9274,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -2.36 -1)
-			(end -2.36 1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "f7d45cfa-8070-45bf-bb54-fd10a28863e1")
-		)
-		(fp_line
-			(start -2.36 -1)
-			(end 1.65 -1)
+			(start -1.26 -0.6)
+			(end -1.26 0.6)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -7898,8 +9284,8 @@
 			(uuid "6b58607a-9915-4fc4-998b-e7739bcc20c9")
 		)
 		(fp_line
-			(start -2.36 1)
-			(end 1.65 1)
+			(start 0.7 -0.6)
+			(end -1.26 -0.6)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -7908,8 +9294,18 @@
 			(uuid "c9274871-c4bb-4651-9439-d32a2ab17179")
 		)
 		(fp_line
-			(start -2.35 -1.15)
-			(end -2.35 1.15)
+			(start 0.7 0.6)
+			(end -1.26 0.6)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "f7d45cfa-8070-45bf-bb54-fd10a28863e1")
+		)
+		(fp_line
+			(start -1.25 -0.7)
+			(end 1.25 -0.7)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -7918,18 +9314,8 @@
 			(uuid "35317d41-e4c5-4834-8903-9e72d6e67072")
 		)
 		(fp_line
-			(start -2.35 -1.15)
-			(end 2.35 -1.15)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "be4446af-2de1-4a0c-83ff-c58ca047e299")
-		)
-		(fp_line
-			(start 2.35 -1.15)
-			(end 2.35 1.15)
+			(start -1.25 0.7)
+			(end -1.25 -0.7)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -7938,8 +9324,8 @@
 			(uuid "d20dfebf-d461-4554-a5cc-845a4bcde2a7")
 		)
 		(fp_line
-			(start 2.35 1.15)
-			(end -2.35 1.15)
+			(start 1.25 -0.7)
+			(end 1.25 0.7)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -7948,8 +9334,28 @@
 			(uuid "65c0b9c0-203c-4ff4-8a95-c716aa846026")
 		)
 		(fp_line
-			(start -1.4 -0.9)
-			(end 1.4 -0.9)
+			(start 1.25 0.7)
+			(end -1.25 0.7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "be4446af-2de1-4a0c-83ff-c58ca047e299")
+		)
+		(fp_line
+			(start -0.65 -0.45)
+			(end 0.65 -0.45)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "0f1ac4c5-cf71-441e-b623-ee24f3a63286")
+		)
+		(fp_line
+			(start -0.65 0.45)
+			(end -0.65 -0.45)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -7958,17 +9364,7 @@
 			(uuid "299c99e2-f066-48a0-bf58-6618b296e56f")
 		)
 		(fp_line
-			(start -1.4 0.9)
-			(end -1.4 -0.9)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "cf55e9c3-781d-451f-b576-fb688d2fbe90")
-		)
-		(fp_line
-			(start -0.75 0)
+			(start -0.2 0)
 			(end -0.35 0)
 			(stroke
 				(width 0.1)
@@ -7978,28 +9374,8 @@
 			(uuid "18417b58-8246-4797-afb5-8a0292279b95")
 		)
 		(fp_line
-			(start -0.35 0)
-			(end -0.35 -0.55)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "0f1ac4c5-cf71-441e-b623-ee24f3a63286")
-		)
-		(fp_line
-			(start -0.35 0)
-			(end -0.35 0.55)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "60ab7275-d7f8-4254-8dc6-2a6a3f3cedac")
-		)
-		(fp_line
-			(start -0.35 0)
-			(end 0.25 -0.4)
+			(start -0.2 0)
+			(end 0.1 0.2)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -8008,28 +9384,18 @@
 			(uuid "9b1b801b-8eb7-4161-b5ec-376969a7c8a6")
 		)
 		(fp_line
-			(start 0.25 -0.4)
-			(end 0.25 0.4)
+			(start -0.2 0.2)
+			(end -0.2 -0.2)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "d7dbea9f-2560-4691-9414-8d181d544fde")
+			(uuid "60ab7275-d7f8-4254-8dc6-2a6a3f3cedac")
 		)
 		(fp_line
-			(start 0.25 0)
-			(end 0.75 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.Fab")
-			(uuid "ad48e8ad-252c-4130-8f04-938c74beee4d")
-		)
-		(fp_line
-			(start 0.25 0.4)
-			(end -0.35 0)
+			(start 0.1 -0.2)
+			(end -0.2 0)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -8038,8 +9404,18 @@
 			(uuid "61a98bee-0f79-45ec-8564-78f4446b7b62")
 		)
 		(fp_line
-			(start 1.4 -0.9)
-			(end 1.4 0.9)
+			(start 0.1 0)
+			(end 0.25 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "cf55e9c3-781d-451f-b576-fb688d2fbe90")
+		)
+		(fp_line
+			(start 0.1 0.2)
+			(end 0.1 -0.2)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -8048,8 +9424,18 @@
 			(uuid "27330559-b7b3-47e4-bfd1-6f07479d10bf")
 		)
 		(fp_line
-			(start 1.4 0.9)
-			(end -1.4 0.9)
+			(start 0.65 -0.45)
+			(end 0.65 0.45)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "d7dbea9f-2560-4691-9414-8d181d544fde")
+		)
+		(fp_line
+			(start 0.65 0.45)
+			(end -0.65 0.45)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -8058,7 +9444,7 @@
 			(uuid "0a1dc50c-93d7-47a6-a1c3-a874a2c79fae")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 -2 0)
+			(at 0 -1.3 0)
 			(layer "F.Fab")
 			(uuid "b678d9a5-57a3-49e4-8483-876b6d5a2fcb")
 			(effects
@@ -8069,8 +9455,8 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -1.65 0)
-			(size 0.9 1.2)
+			(at -0.7 0 180)
+			(size 0.6 0.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+Solar")
@@ -8079,17 +9465,17 @@
 			(uuid "d08b5bd7-7e11-4c10-a995-92a582f199d2")
 		)
 		(pad "2" smd roundrect
-			(at 1.65 0)
-			(size 0.9 1.2)
+			(at 0.7 0 180)
+			(size 0.6 0.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(D4-A)")
+			(net "Net-(D1-A)")
 			(pinfunction "A_2")
 			(pintype "passive")
 			(uuid "806d2fbb-f8a5-413b-a678-ea5edeed18ad")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123.step"
+		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-523.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8859,7 +10245,6 @@
 			)
 		)
 		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
-		(path "/2b71a53e-4a43-4bc8-a314-937e96c041a6/5dd09494-980e-4d84-bedc-6baef242cfe6/47fdea79-d3d7-4af8-9af7-ee363f74d5d0")
 		(sheetname "/Back PCB/Solar/")
 		(sheetfile "solar.kicad_sch")
 		(units
@@ -9153,7 +10538,6 @@
 			)
 		)
 		(property ki_fp_filters "Adafruit*Feather*")
-		(path "/402c8c5f-ad4a-46d2-a42e-eba9c7fe5855/b4ed9f56-4b8c-49fc-800d-53324a3043cf")
 		(sheetname "/Front PCB/")
 		(sheetfile "Front PCB.kicad_sch")
 		(units
@@ -14250,7 +15634,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(roundrect_rratio 0.147059)
-			(net "Net-(D4-A)")
+			(net "Net-(D1-A)")
 			(pinfunction "Pin_1_1")
 			(pintype "passive")
 			(uuid "8f555db1-50cd-4703-88d3-829dbc315d7b")
@@ -14272,7 +15656,7 @@
 			(drill 0.95)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(D5-A)")
+			(net "Net-(D2-A)")
 			(pinfunction "Pin_3_3")
 			(pintype "passive")
 			(uuid "8d0aa143-bcc2-4eda-8edb-8442360e0ed6")
@@ -14294,7 +15678,7 @@
 			(drill 0.95)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(D6-A)")
+			(net "Net-(D4-A)")
 			(pinfunction "Pin_5_5")
 			(pintype "passive")
 			(uuid "0ab822d7-93b3-4dd3-ad64-433ede34355a")
@@ -14316,7 +15700,7 @@
 			(drill 0.95)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(D7-A)")
+			(net "Net-(D5-A)")
 			(pinfunction "Pin_7_7")
 			(pintype "passive")
 			(uuid "7a32488f-e00f-4787-9f47-cc8c8e354006")
@@ -14338,7 +15722,7 @@
 			(drill 0.95)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(D8-A)")
+			(net "Net-(D6-A)")
 			(pinfunction "Pin_9_9")
 			(pintype "passive")
 			(uuid "eb2f4dde-42bd-45df-b222-f61e8f40194a")
@@ -14360,7 +15744,7 @@
 			(drill 0.95)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "Net-(D9-A)")
+			(net "Net-(D7-A)")
 			(pinfunction "Pin_11_11")
 			(pintype "passive")
 			(uuid "8deaa6c6-cef3-4c12-9a58-30a58b07be99")
