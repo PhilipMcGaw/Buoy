@@ -1,4 +1,4 @@
-﻿# Phase 1 — Requirements and Source Review
+# Phase 1 — Requirements and Source Review
 
 Date: 2026-12-08
 Scope: Phase 1 only. No detailed schematic, GPIO assignment, component selection, or architecture freeze has been made.
@@ -22,7 +22,7 @@ The self-contained prompt supplied for this task is the complete project baselin
 | microSD | Provide a card interface | Confirmed function; SPI vs other interface and card/socket details unresolved |
 | RS-485 | Provide physical-layer interface and 5.2 V DC supply for external RS-485 devices; expected combined external-device load is unlikely to exceed 500 mA | Interface, rail target and estimated load recorded; 2-wire/4-wire, confirmed maximum current, isolation and bus envelope unresolved |
 | Addressable status LEDs | Fit up to 8 PCB-mounted, chained NeoPixel-compatible LEDs for visible-at-distance buoy status; populate them on other board variants for status indication | Requirement confirmed: PCB-mounted addressable LEDs, maximum 8; pixel type, actual count/population, power budget, control pin and signaling/power compatibility unresolved |
-| CAN | Passive provision; transceiver may be populated as required, termination/protection to be selected | Confirmed provision; implementation unresolved |
+| CAN | Deferred from the initial design; do not allocate pins or include CAN circuitry at this stage | Confirmed by user; may be reconsidered later |
 | Digital field I/O | Protected digital inputs and outputs | Confirmed future capability; auxiliary I/O deferred from initial design; counts/envelopes unresolved |
 | Analogue field I/O | Protected analogue inputs | Confirmed future capability; auxiliary I/O deferred from initial design; ranges/accuracy/bandwidth/ADC unresolved |
 | Bridge stages | Support half-bridge and full-bridge capability; pairing/configuration not yet frozen | Confirmed future capability; bridge loads/stages deferred from initial design; topology and ratings unresolved |
@@ -66,7 +66,7 @@ Revision-robustness constraint from user: procurement may supply different R2 V4
 4. Source use cases are confirmed: 5 V DC bench PSU; Li-ion cells plus solar for nominal use; and a Poka-Yoke field input accepting 5–24 V DC or a 24 V AC doorbell-style supply regardless of wire orientation/polarity. A 5.2 V DC rail is required for external RS-485 devices: boost the Li-ion cell supply as needed, and condition external PSU input to the same rail. Also define PSU current limit, battery chemistry/cell count and charge strategy, solar panel envelope, AC voltage tolerance/current rating, concurrent-source behavior, fault/transient envelope and power-domain boundaries. Input conditioning is to include bridge rectification, smoothing and hold-up. The field input must accept either DC polarity and 50–60 Hz AC regardless of wire orientation, then provide the 5.2 V rail from the 5 V DC minimum input. The estimated combined RS-485 external-device load is unlikely to exceed 500 mA; treat this as a planning estimate, not a guaranteed maximum. Budget PCB-mounted NeoPixel current separately; maximum chain length is 8 pixels, with actual population and brightness/current limits still to be defined. Confirm the rail current limit and hold-up duration; transient envelope, detailed filtering and regulation targets remain open.
 5. Bridge loads and stages are deferred from the initial design. Reopen their load class, supply/current range, duty cycle, switching frequency, cooling, braking and fault-response requirements before selecting/allocating the future bridge circuitry.
 6. Auxiliary digital/analogue I/O is deferred from the initial design. Reopen channel counts, thresholds/ranges, load current, source impedance, bandwidth, accuracy, resolution and sample rate before allocating those future functions.
-7. Define RS-485 and CAN needs: channel count, 2-/4-wire where applicable, bit rates/protocol expectations, connector/cable environment, termination/biasing, isolation and protection threats.
+7. Define RS-485 needs: channel count, 2-/4-wire, bit rates/protocol expectations, connector/cable environment, termination/biasing, isolation and protection threats. CAN is deferred from the initial design and is not an active Phase 1 question.
 8. Decide Ethernet requirements and physical connector/magnetics arrangement, link expectations and whether optional circuitry is W5500 or another approach.
 9. Define microSD capacity/use, card-detect requirement and interface preference.
 10. Define operating temperature, enclosure, connector and mounting/mechanical constraints, isolation/safety requirements, applicable EMC environment and intended test plan.
