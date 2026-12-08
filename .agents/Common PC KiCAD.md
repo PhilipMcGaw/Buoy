@@ -18,7 +18,7 @@
 ## Technical discipline
 
 - Do not invent voltage/current ratings, channel counts, pinouts, accuracy, isolation, protection levels, or component selections.
-- Verify the exact Heltec variant, PCB revision, pinout, and schematic from authoritative manufacturer documentation before allocating GPIO. Because procurement revision is uncertain, a pin is usable only if its availability is guaranteed across every in-scope hardware revision. Treat any pin without that guarantee as unavailable, including pins that are spare only on some revisions. Treat conflicting manufacturer documents as unresolved until reconciled; do not freeze affected assignments.
+- Verify the exact Heltec variant, PCB revision, pinout, and schematic from authoritative manufacturer documentation before allocating GPIO. The supported controller scope is WiFi LoRa 32 V3, V4 R2 and V4 R8. A pin is usable only if its availability is guaranteed across every in-scope model and hardware revision. Treat any pin without that guarantee as unavailable, including pins that are spare only on some variants. Treat conflicting manufacturer documents as unresolved until reconciled; do not freeze affected assignments.
 - Check onboard LoRa, OLED, GNSS, battery sensing, USB, boot-strapping, and reserved signals, plus SPI host/chip-select use.
 - Keep physical interfaces distinct from higher-level protocols. Provide known-safe reset and power-up states; outputs and bridge stages default disabled until firmware enables them.
 - Consider power domains, return-current paths, EMC, RF/GNSS susceptibility, transient protection, serviceability, and test access where relevant. Do not import automotive or other unrequested qualification requirements.
