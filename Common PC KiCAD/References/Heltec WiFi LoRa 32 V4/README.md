@@ -15,6 +15,8 @@ Downloaded from manufacturer/primary sources on 2026-12-08. The PDFs and PNG wer
 ## Revision and pin-allocation cautions
 
 - The user-provided board image identifies an R2 OLED version with the 8-pin GNSS interface, but does not reveal PCB revision.
-- Heltec's V4.3.1 hardware update log says GPIO5 was reassigned as FEM control and GPIO46 became available for user applications. This conflicts with the pin map included in the V4.3.1-named datasheet and the supplied pin-map image. Treat GPIO5 as unavailable pending revision-specific confirmation. GPIO46 remains masked as unavailable by user direction.
+- V4.2 uses GPIO5 as ADC and GPIO46 for FEM_PA. The V4.3 schematic and V4.3.1 update log move FEM control to GPIO5 and release GPIO46. The V4.3.1-named datasheet pin map still shows the older mapping and appears stale for these nets. Reserve GPIO5 across revisions; GPIO46 remains masked by user direction.
 - To tolerate uncertain R2 board revisions, current conservative candidate GPIOs are GPIO4, GPIO6, GPIO26, GPIO47 and GPIO48, pending schematic review. GNSS, LoRa, OLED, USB, power-control, battery-sense, UART and boot-strapping functions remain reserved/conditional as recorded in the Phase 1 review.
 - This reference set does not establish support for the separate V4-R8 variant. Reassess if R8 is a procurement possibility.
+
+
