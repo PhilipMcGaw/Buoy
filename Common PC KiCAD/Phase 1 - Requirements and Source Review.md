@@ -14,7 +14,7 @@ The self-contained prompt supplied for this task is the complete project baselin
 | Controller | Carrier for Heltec WiFi LoRa 32 V4; retain onboard Wi-Fi and LoRa | Confirmed function; exact board variant/revision unresolved |
 | Applications | Smart buoy, LoRa-to-Internet bridge, and general instrumentation/robotics/ROV/embedded control | Confirmed intended applications |
 | Wi-Fi / Ethernet | Wi-Fi required for buoy; Ethernet optional/population-selectable | Confirmed function |
-| GNSS | Optional support using the connector/module arrangement applicable to exact Heltec variant | Confirmed function; receiver/module details unresolved |
+| GNSS | Populate GNSS using the connector/module arrangement applicable to exact Heltec variant | Confirmed by user; receiver/module part number and exact pin mapping remain unresolved |
 | microSD | Provide a card interface | Confirmed function; SPI vs other interface and card/socket details unresolved |
 | RS-485 | Provide physical-layer interface | Confirmed function; 2-wire/4-wire, isolation and bus envelope unresolved |
 | CAN | Passive provision; transceiver may be populated as required, termination/protection to be selected | Confirmed provision; implementation unresolved |
@@ -31,12 +31,16 @@ The self-contained prompt supplied for this task is the complete project baselin
 | Isolation | Optional isolation for fieldbus and I/O | Proposed; system isolation requirements needed |
 | Ratings and validation | No electrical ratings, channel counts, pin allocations, schematics, PCB/layout, thermal, firmware, EMC or electrical-safety performance is specified or validated | Confirmed project status |
 
+See [GPIO conflicts and assignments.md](GPIO%20conflicts%20and%20assignments.md) for the pin-by-pin evidence table and provisional candidate set. It distinguishes onboard assignments and revision conflicts from carrier allocation.
+
 ## Heltec hardware/source review
 
-The user-provided product-details image identifies an OLED-equipped WiFi LoRa 32 V4 with an ESP32-S3R2 and an 8-pin GNSS interface. This supports the R2 variant (not R8) and confirms the depicted GNSS connector arrangement. The image only labels the hardware `V4`; it does not establish whether the physical PCB is V4.2, V4.3, or another revision. Heltec's current product materials distinguish WiFi LoRa 32 V4.3 R2 (ESP32-S3R2) and V4.3 R8 (ESP32-S3R8). The general V4 download directory lists a V4.3 schematic (`HTIT-WB32LAF_V4.3.pdf`) and `V4_pinmap.png`; the separate R8 product/download path is distinct. No GPIO/resource map is made until the physical PCB revision is confirmed and the matching pinout/schematic is verified.
+The user-provided product-details image identifies an OLED-equipped WiFi LoRa 32 V4 with an ESP32-S3R2 and an 8-pin GNSS interface. This supports the R2 variant (not R8) and confirms the depicted GNSS connector arrangement. The user has confirmed GNSS will be used, so reserve the GNSS interface and related supply/control signals in the populated design. The image only labels the hardware `V4`; it does not establish whether the physical PCB is V4.2, V4.3, or another revision. Heltec's current product materials distinguish WiFi LoRa 32 V4.3 R2 (ESP32-S3R2) and V4.3 R8 (ESP32-S3R8). The general V4 download directory lists a V4.3 schematic (`HTIT-WB32LAF_V4.3.pdf`) and `V4_pinmap.png`; the separate R8 product/download path is distinct. No GPIO/resource map is made until the physical PCB revision is confirmed and the matching pinout/schematic is verified.
 
 The manufacturer-hosted V4.2 datasheet PDF is readable and identifies the V4.2 design as ESP32-S3R2. It includes a board pin map showing onboard functions, including LoRa, OLED and GNSS-related signals. This is useful evidence for V4.2 only; it is not used to assign GPIOs for the unknown physical unit.
 The user-provided pin-map image confirms the R2-style board representation and makes several onboard resource conflicts visible: LoRa uses GPIO8–14; the OLED uses GPIO17/18/21; USB uses GPIO19/20; GPIO1 is battery sensing; GPIO0 is the user/program button; GNSS functions use GPIO38–42 plus related control; and GPIO34/35/36/37/46 show control/LED/ADC functions. The map shows GPIO5 as ADC-capable and GPIO46 as FEM_PA. Heltec's V4.3.1 hardware update log instead says GPIO5 is reassigned as FEM control and GPIO46 is available to the user. Per user instruction, GPIO46 is masked as unavailable for carrier allocation regardless of this documentation discrepancy. GPIO5 remains unresolved pending revision-matched hardware evidence. Additional chip-level caution: Espressif identifies GPIO0, GPIO3, GPIO45 and GPIO46 as ESP32-S3 strapping pins sampled during reset. They can function as GPIO after reset, but carrier loads/pulls must not upset startup levels; GPIO0 is also the Heltec user/program button on this map. Keep these as restricted pending reset/boot review. GPIO19/20 are the USB Serial/JTAG pair and should remain reserved for the service-port function. GPIO43/44 are UART0 TX/RX and should remain reserved until the desired console/programming path is confirmed. The Heltec map also ties GPIO2/7 to FEM control, GPIO1 to battery sense, GPIO8–14 to LoRa, GPIO17/18/21 to OLED, GPIO34–37 to GNSS/power/LED/ADC control, and GPIO38–42 to GNSS/JTAG functions. Treat these as board-reserved or conditionally shareable, not automatically free. No resource allocation has otherwise been made.
+
+Revision-robustness constraint from user: procurement may supply different R2 V4 PCB revisions, so do not rely on revision-specific GPIO functions. Reserve GPIO5 as unavailable because its role differs in published V4.3.1 notes versus the supplied/general pin map; GPIO46 remains unavailable per user instruction. Keep a conservative candidate pool of GPIO4, GPIO6, GPIO26, GPIO47 and GPIO48 only, subject to checking the actual selected revision schematic before architecture freeze. The assumption is the R2 OLED/GNSS form shown in the supplied images; the distinct V4-R8 variant is outside this assumption and would require a separate pin/resource review.
 
 ### Sources consulted
 
@@ -53,7 +57,7 @@ The user-provided pin-map image confirms the R2-style board representation and m
 
 1. Confirm the physical PCB revision (for example V4.2 vs V4.3) and RF band/power option. The supplied product-details image supports the R2 OLED-equipped V4 with 8-pin GNSS interface, but it is not a revision-marked photo of the physical board.
 2. Obtain the exact matching manufacturer's schematic, pinout and relevant component documentation. Verify header pins, reserved/strapping/USB/battery functions, onboard display, LoRa and GNSS circuitry before making a resource map.
-3. Confirm whether GNSS receiver hardware is included/required, and its part number or interface, supply and antenna assumptions.
+3. Select/confirm the GNSS receiver module part number and its supply, antenna, and connector compatibility. GNSS use is confirmed; the receiver is not identified yet.
 4. Define input power sources, normal/minimum/maximum voltage, reverse-polarity and credible transient/fault conditions, plus power-domain boundaries.
 5. Define each intended bridge load class and supply range, continuous/peak/stall current, duty cycle, switching frequency, ambient/cooling, braking behavior and fault response.
 6. Define field I/O channel counts and ranges: digital thresholds/voltage/current and loads; analogue voltage/current, source impedance, bandwidth, accuracy, resolution and sample rate.
@@ -66,6 +70,12 @@ The user-provided pin-map image confirms the R2-style board representation and m
 ## Phase 1 exit
 
 The functional baseline is recorded, and the supplied image narrows the module to the OLED-equipped R2 variant with an 8-pin GNSS interface. The physical PCB revision remains unresolved, and the V4.3 schematic PDF could not be opened through the available web reader. No pin/resource allocation or detailed circuit design has been started. Do not freeze architecture until the exact revision and electrical envelopes above are supplied or agreed.
+
+
+
+
+
+
 
 
 
