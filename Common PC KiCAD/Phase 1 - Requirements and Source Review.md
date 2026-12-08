@@ -14,7 +14,7 @@ The self-contained prompt supplied for this task is the complete project baselin
 | Controller | Carrier for Heltec WiFi LoRa 32 V4; retain onboard Wi-Fi and LoRa | Confirmed function; exact board variant/revision unresolved |
 | Applications | Smart buoy, LoRa-to-Internet bridge, and general instrumentation/robotics/ROV/embedded control | Confirmed intended applications |
 | Wi-Fi / Ethernet | Wi-Fi required for buoy; Ethernet optional/population-selectable | Confirmed function |
-| GNSS | Populate GNSS using the connector/module arrangement applicable to exact Heltec variant | Confirmed by user; receiver/module part number and exact pin mapping remain unresolved |
+| GNSS | Use the Heltec-supplied receiver module on the underside 1.25 mm pitch, 8-way connector | Confirmed by user; exact accessory part number and revision-specific connector orientation/pin numbering remain to verify |
 | microSD | Provide a card interface | Confirmed function; SPI vs other interface and card/socket details unresolved |
 | RS-485 | Provide physical-layer interface | Confirmed function; 2-wire/4-wire, isolation and bus envelope unresolved |
 | CAN | Passive provision; transceiver may be populated as required, termination/protection to be selected | Confirmed provision; implementation unresolved |
@@ -57,7 +57,7 @@ Revision-robustness constraint from user: procurement may supply different R2 V4
 
 1. Confirm the physical PCB revision (for example V4.2 vs V4.3) and RF band/power option. The supplied product-details image supports the R2 OLED-equipped V4 with 8-pin GNSS interface, but it is not a revision-marked photo of the physical board.
 2. Obtain the exact matching manufacturer's schematic, pinout and relevant component documentation. Verify header pins, reserved/strapping/USB/battery functions, onboard display, LoRa and GNSS circuitry before making a resource map.
-3. Select/confirm the GNSS receiver module part number and its supply, antenna, and connector compatibility. GNSS use is confirmed; the receiver is not identified yet.
+3. Verify the Heltec GNSS accessory part number, mating/orientation drawing, pin order, supply behavior and antenna details. The supplied receiver and 1.25 mm pitch 8-way underside connector are confirmed.
 4. Define input power sources, normal/minimum/maximum voltage, reverse-polarity and credible transient/fault conditions, plus power-domain boundaries.
 5. Define each intended bridge load class and supply range, continuous/peak/stall current, duty cycle, switching frequency, ambient/cooling, braking behavior and fault response.
 6. Define field I/O channel counts and ranges: digital thresholds/voltage/current and loads; analogue voltage/current, source impedance, bandwidth, accuracy, resolution and sample rate.
@@ -70,6 +70,7 @@ Revision-robustness constraint from user: procurement may supply different R2 V4
 ## Phase 1 exit
 
 The functional baseline is recorded, and the supplied image narrows the module to the OLED-equipped R2 variant with an 8-pin GNSS interface. The physical PCB revision remains unresolved, and the V4.3 schematic PDF could not be opened through the available web reader. No pin/resource allocation or detailed circuit design has been started. Do not freeze architecture until the exact revision and electrical envelopes above are supplied or agreed.
+
 
 
 

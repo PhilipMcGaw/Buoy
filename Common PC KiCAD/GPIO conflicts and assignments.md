@@ -1,7 +1,10 @@
 ﻿# Heltec V4 GPIO assignments and conflicts
 
-Scope: Phase 1 evidence table, not a carrier GPIO allocation. Target assumption is the ESP32-S3R2 OLED/GNSS form shown in the supplied images, across uncertain R2 PCB revisions. GPIO46 is masked unavailable by user direction. GNSS use is confirmed. Do not freeze a pin assignment until the exact board schematic is checked.
+Scope: Phase 1 evidence table, not a carrier GPIO allocation. Target assumption is the ESP32-S3R2 OLED/GNSS form shown in the supplied images, across uncertain R2 PCB revisions. GPIO46 is masked unavailable by user direction. GNSS use is confirmed: the Heltec-supplied receiver module mates through the underside 1.25 mm pitch, 8-way connector. Do not freeze a pin assignment until the exact board schematic is checked.
 
+## GNSS connector information
+
+The accessible Heltec datasheet labels the 8-position connector as: pin 1 GND; pin 2 GPIO37 / VEXT_CTRL; pin 3 5V; pin 4 GPIO39 / GNSS_TX; pin 5 GPIO38 / GNSS_RX; pin 6 GPIO40 / GNSS_Wake; pin 7 GPIO41 / GNSS_PPS; pin 8 GPIO42 / GNSS_RST. This is a datasheet-reported map, not yet a production pinout release: verify pin-1 orientation and view direction against the matching schematic and accessory drawing. GPIO37 is also labeled ADC_Ctrl on the side header, so its shared role requires revision-specific verification.
 ## Pin-by-pin table
 
 | GPIO | Heltec location | Published onboard function(s) / alternate label(s) | Conflict or uncertainty | Conservative carrier status |
@@ -49,3 +52,4 @@ Five pins remain provisional candidates across the assumed R2 revisions: **GPIO4
 - Heltec's [V4.3.1-named datasheet pin map](https://s.heltec.cn/download/WiFi_LoRa_32_V4/datasheet/WiFi_LoRa_32_V4.3.1_Datasheet.pdf#page=8) shows the older GPIO5 ADC / GPIO46 FEM_PA assignments. The mismatch remains unresolved; design conservatively reserves both.
 - Espressif's [ESP32-S3 strapping-pin guidance](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html) identifies GPIO0, GPIO3, GPIO45 and GPIO46 as reset-sampled strapping pins.
 - The datasheet/pin map itself has potentially shared/ambiguous GPIO37 labeling (ADC_Ctrl vs GNSS connector VEXT_CTRL). Confirm against the matching schematic before electrical design.
+
