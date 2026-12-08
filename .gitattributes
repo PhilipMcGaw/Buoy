@@ -1,5 +1,8 @@
 # Auto detect text files and perform LF normalization
-* text=auto
+* text=auto eol=lf
+*.bat text eol=crlf
+*.pdf binary
+
 
 # KiCAD things for the languages list on GitHub
 *.kicad_pcb linguist-detectable=true

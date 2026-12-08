@@ -51,7 +51,10 @@ The V4.2 and V4.3 pin maps show these five pins consistently as exposed without 
 - Heltec's [V4.3 schematic](https://resource.heltec.cn/download/WiFi_LoRa_32_V4/Schematic/HTIT-WB32LAF_V4.3.pdf) and [V4.3.1 hardware update log](https://wiki.heltec.org/docs/devices/open-source-hardware/esp32-series/lora-32/wifi-lora-32-v4/hardware-update-log) agree that GPIO5 is FEM control and GPIO46 is released for user applications; V4.2 schematic uses GPIO46 for FEM_PA.
 - Heltec's [V4.3.1-named datasheet pin map](https://s.heltec.cn/download/WiFi_LoRa_32_V4/datasheet/WiFi_LoRa_32_V4.3.1_Datasheet.pdf#page=8) shows the older GPIO5 ADC / GPIO46 FEM_PA assignments. The V4.3.1 datasheet pin-map appears stale for these two nets. Reserve GPIO5 across revisions; GPIO46 remains masked by user direction.
 - Espressif's [ESP32-S3 strapping-pin guidance](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html) identifies GPIO0, GPIO3, GPIO45 and GPIO46 as reset-sampled strapping pins.
+- The V4.2 datasheet is internally inconsistent about OLED GPIOs: its pin-map figure labels GPIO15/16 as OLED_SDA/SCL, while its pin-description table assigns OLED_SDA/SCL to GPIO17/18 and lists GPIO15/16 as XTAL_32K_P/N. Resolve this against the matching board schematic and physical revision before finalizing any GPIO availability.
 - The datasheet/pin map itself has potentially shared/ambiguous GPIO37 labeling (ADC_Ctrl vs GNSS connector VEXT_CTRL). Confirm against the matching schematic before electrical design.
+
+
 
 
 

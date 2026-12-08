@@ -1,39 +1,61 @@
 {
-  "eslint.format.enable": true,
-  "eslint.lintTask.enable": true,
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "explicit",
-    "source.fixAll.markdownlint": "explicit"
-  },
-  
-	// The number of spaces a tab is equal to. This setting is overridden
-	// based on the file contents when `editor.detectIndentation` is true.
-	"editor.tabSize": 2,
-
-	// Insert spaces when pressing Tab. This setting is overriden
-	// based on the file contents when `editor.detectIndentation` is true.
-	"editor.insertSpaces": true,
-
-	// When opening a file, `editor.tabSize` and `editor.insertSpaces`
-	// will be detected based on the file contents. Set to false to keep
-	// the values you've explicitly set, above.
-	"editor.detectIndentation": false
-	
-	"editor.formatOnPaste": true,
-	"editor.formatOnSave": true,
-	"editor.cursorBlinking": "smooth",
-	
-	"editor.rulers": [80,120],
-
-  "[markdown]": {
-    "editor.formatOnSave": true,
+    "files.eol": "\n",
+    "files.exclude": {},
+    "files.watcherExclude": {},
+    "search.exclude": {},
+    "editor.rulers": [
+        88,
+        120
+    ],
+    "editor.trimAutoWhitespace": true,
+    "files.trimTrailingWhitespace": true,
     "editor.wordWrap": "on",
-    "editor.renderWhitespace": "all",
-    "editor.acceptSuggestionOnEnter": "off"
-  }
-
-  "[python]": {
-    "editor.tabSize": 4
-  },
+    "chat.tools.terminal.autoApprove": {
+        "awk": true,
+        "mkdir": true,
+        "cp": true,
+        "true": true
+    },
+    "better-todo-tree.tree.hideCompletedItems": true,
+    "better-todo-tree.tree.defaultExpandedFolders": [
+        "/"
+    ],
+    "better-todo-tree.highlights.highlightDelay": 500,
+    "better-todo-tree.regex": {
+        "default": "([^\\w\\s]|^)\\s*(TODO|FIXME|NOTE|HACK|BUG|XXX|ROADMAP)\\s*:?\\s*(.*)$"
+    },
+    "better-todo-tree.highlights": {
+        "TODO": {
+            "foreground": "#A6E3A1",
+            "type": "text"
+        },
+        "FIXME": {
+            "foreground": "#F38BA8",
+            "type": "text"
+        },
+        "BUG": {
+            "foreground": "#EBA0AC",
+            "type": "text"
+        },
+        "HACK": {
+            "foreground": "#F9E2AF",
+            "type": "text"
+        },
+        "NOTE": {
+            "foreground": "#89B4FA",
+            "type": "text"
+        },
+        "XXX": {
+            "foreground": "#EBA0AC",
+            "fontStyle": "bold",
+            "type": "text"
+        },
+        "ROADMAP": {
+            "foreground": "#CBA6F7",
+            "type": "text"
+        }
+    },
+    "better-todo-tree.tree.excludeFolders": [
+        "site"
+    ]
 }

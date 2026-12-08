@@ -15,12 +15,13 @@ The self-contained prompt supplied for this task is the complete project baselin
 | Applications | Smart buoy, LoRa-to-Internet bridge, and general instrumentation/robotics/ROV/embedded control | Confirmed intended applications |
 | Wi-Fi / Ethernet | Wi-Fi required for buoy; Ethernet optional/population-selectable | Confirmed function |
 | GNSS | Use Heltec-supplied receiver on the underside 1.25 mm pitch, 8-way connector | Confirmed by user; Heltec L76K is a manufacturer-listed compatible candidate; exact accessory variant/orientation still to confirm |
-| Bench power | 5 V DC from a bench PSU | Confirmed use case; current limit/tolerance and input path unresolved |
-| Battery/solar power | Li-ion cells and solar for nominal installed use | Confirmed use case; cell count/chemistry, charge path, panel envelope and power sharing unresolved |
-| Gateway field-power input | Poka-Yoke, non-polarized input accepting 5–24 V DC or a 24 V AC doorbell-style supply, with either wire orientation | Confirmed user requirement; AC range/frequency, current/power rating, transient envelope and rectification/regulation topology unresolved |
+| Bench power | 5 V DC from a bench PSU, conditioned to the 5.2 V DC external-device rail | Confirmed use case and rail target; current limit/tolerance and conversion path unresolved |
+| Battery/solar power | Li-ion cells and solar for nominal installed use; boost cell supply to the 5.2 V DC external-device rail | Confirmed use case and rail target; cell count/chemistry, charge path, panel envelope and power sharing unresolved |
+| Gateway field-power input | Poka-Yoke, non-polarized input accepting 5–24 V DC or a 24 V AC doorbell-style supply, with either wire orientation; AC frequency 50–60 Hz; input conditioning includes bridge rectification, smoothing and hold-up; conditioned external supply provides the 5.2 V DC external-device rail | Input behavior, AC frequency, conditioning functions and 5.2 V rail target confirmed; current/power rating, transient envelope, hold-up target, filtering implementation and regulation remain unresolved |
 
 | microSD | Provide a card interface | Confirmed function; SPI vs other interface and card/socket details unresolved |
-| RS-485 | Provide physical-layer interface | Confirmed function; 2-wire/4-wire, isolation and bus envelope unresolved |
+| RS-485 | Provide physical-layer interface and 5.2 V DC supply for external RS-485 devices; expected combined external-device load is unlikely to exceed 500 mA | Interface, rail target and estimated load recorded; 2-wire/4-wire, confirmed maximum current, isolation and bus envelope unresolved |
+| Addressable status LEDs | Fit up to 8 PCB-mounted, chained NeoPixel-compatible LEDs for visible-at-distance buoy status; populate them on other board variants for status indication | Requirement confirmed: PCB-mounted addressable LEDs, maximum 8; pixel type, actual count/population, power budget, control pin and signaling/power compatibility unresolved |
 | CAN | Passive provision; transceiver may be populated as required, termination/protection to be selected | Confirmed provision; implementation unresolved |
 | Digital field I/O | Protected digital inputs and outputs | Confirmed future capability; auxiliary I/O deferred from initial design; counts/envelopes unresolved |
 | Analogue field I/O | Protected analogue inputs | Confirmed future capability; auxiliary I/O deferred from initial design; ranges/accuracy/bandwidth/ADC unresolved |
@@ -62,7 +63,7 @@ Revision-robustness constraint from user: procurement may supply different R2 V4
 1. Establish the revision-compatibility scope for procurement: support the R2 OLED/GNSS V4 form across revisions that may be supplied. Compare V4.2 and V4.3 schematics/pin maps and identify any earlier production revision that must also be supported. Confirm RF band/power option when purchasing; the physical PCB revision is not guaranteed.
 2. Obtain the exact matching manufacturer's schematic, pinout and relevant component documentation. Verify header pins, reserved/strapping/USB/battery functions, onboard display, LoRa and GNSS circuitry before making a resource map.
 3. Confirm whether the supplied accessory is Heltec L76K and verify its mating/orientation drawing and pin order. Heltec lists the L76K as compatible with WiFi LoRa 32 V4 and specifies 1.25 mm 8-pin interface, 2.8–4.3 V supply, 40 mA consumption, and ceramic antenna.
-4. Source use cases are confirmed: 5 V DC bench PSU; Li-ion cells plus solar for nominal use; and a Poka-Yoke field input accepting 5–24 V DC or a 24 V AC doorbell-style supply regardless of wire orientation/polarity. Still define PSU current limit, battery chemistry/cell count and charge strategy, solar panel envelope, AC frequency/tolerance/current rating, concurrent-source behavior, fault/transient envelope and power-domain boundaries. The front end must preserve usable output from the 5 V DC minimum, accept either DC polarity, and rectify AC without depending on wire orientation; topology and component choices remain open.
+4. Source use cases are confirmed: 5 V DC bench PSU; Li-ion cells plus solar for nominal use; and a Poka-Yoke field input accepting 5–24 V DC or a 24 V AC doorbell-style supply regardless of wire orientation/polarity. A 5.2 V DC rail is required for external RS-485 devices: boost the Li-ion cell supply as needed, and condition external PSU input to the same rail. Also define PSU current limit, battery chemistry/cell count and charge strategy, solar panel envelope, AC voltage tolerance/current rating, concurrent-source behavior, fault/transient envelope and power-domain boundaries. Input conditioning is to include bridge rectification, smoothing and hold-up. The field input must accept either DC polarity and 50–60 Hz AC regardless of wire orientation, then provide the 5.2 V rail from the 5 V DC minimum input. The estimated combined RS-485 external-device load is unlikely to exceed 500 mA; treat this as a planning estimate, not a guaranteed maximum. Budget PCB-mounted NeoPixel current separately; maximum chain length is 8 pixels, with actual population and brightness/current limits still to be defined. Confirm the rail current limit and hold-up duration; transient envelope, detailed filtering and regulation targets remain open.
 5. Bridge loads and stages are deferred from the initial design. Reopen their load class, supply/current range, duty cycle, switching frequency, cooling, braking and fault-response requirements before selecting/allocating the future bridge circuitry.
 6. Auxiliary digital/analogue I/O is deferred from the initial design. Reopen channel counts, thresholds/ranges, load current, source impedance, bandwidth, accuracy, resolution and sample rate before allocating those future functions.
 7. Define RS-485 and CAN needs: channel count, 2-/4-wire where applicable, bit rates/protocol expectations, connector/cable environment, termination/biasing, isolation and protection threats.
@@ -73,7 +74,16 @@ Revision-robustness constraint from user: procurement may supply different R2 V4
 
 ## Phase 1 exit
 
-The functional baseline and user scope decisions are recorded: R2 OLED/GNSS form, revision-agnostic procurement, GNSS use, power source contexts, and deferral of bridge loads/auxiliary I/O. The V4.2/V4.3 pin/resource differences have been checked at the published-map level; a final review of exact schematics and the procurement scope for earlier R2 production revisions remains. No individual GPIO allocation or detailed circuit design has been frozen.
+The functional baseline and user scope decisions are recorded: R2 OLED/GNSS form, revision-agnostic procurement, GNSS use, power source contexts, and deferral of bridge loads/auxiliary I/O. The V4.2/V4.3 pin/resource differences have been checked at the published-map level; an internal OLED GPIO conflict in the V4.2 datasheet remains to be resolved against the exact schematic, as does procurement scope for earlier R2 production revisions. No individual GPIO allocation or detailed circuit design has been frozen.
+
+
+
+
+
+
+
+
+
 
 
 
