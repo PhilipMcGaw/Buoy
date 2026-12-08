@@ -1,6 +1,6 @@
-﻿# Heltec V4 GPIO assignments and conflicts
+# Heltec V4 GPIO assignments and conflicts
 
-Scope: Phase 1 evidence table, not a carrier GPIO allocation. Target assumption is the ESP32-S3R2 OLED/GNSS form shown in the supplied images, across uncertain R2 PCB revisions. GPIO46 is masked unavailable by user direction. GNSS use is confirmed: the Heltec-supplied receiver module mates through the underside 1.25 mm pitch, 8-way connector. Do not freeze a pin assignment until the exact board schematic is checked.
+Scope: Phase 1 evidence table, not a carrier GPIO allocation. Target assumption is the ESP32-S3R2 OLED/GNSS form shown in the supplied images, across uncertain R2 PCB revisions. User requirement: a GPIO may be considered available only when its availability is guaranteed across every in-scope hardware revision. If evidence does not establish common availability, treat the pin as unavailable; revision-specific spare pins are not candidates. GPIO46 is masked unavailable by user direction. GNSS use is confirmed: the Heltec-supplied receiver module mates through the underside 1.25 mm pitch, 8-way connector. Do not freeze a pin assignment until matching sources have been checked across the full revision scope.
 
 ## GNSS connector information
 
@@ -13,9 +13,9 @@ The accessible Heltec datasheet labels the 8-position connector as: pin 1 GND; p
 | 1 | J3 pin 12 | VBAT_Read; ADC1_CH0 | Onboard battery sensing | Reserved |
 | 2 | J3 pin 13 | FEM_EN | LoRa front-end control | Reserved |
 | 3 | J3 pin 14 | ADC1_CH2, TOUCH3 | ESP32-S3 strapping pin; preserve reset level | Exclude from initial candidate pool |
-| 4 | J3 pin 15 | ADC1_CH3, TOUCH4 | No additional board function shown in provided map; revision schematic still needs check | Candidate only; not allocated |
+| 4 | J3 pin 15 | ADC1_CH3, TOUCH4 | No additional board function shown in provided map; revision schematic still needs check | Unavailable pending proof of common availability across all in-scope revisions |
 | 5 | J3 pin 16 | V4.2: ADC1_CH4, TOUCH5. V4.3 schematic: PA_CTX/FEM control; V4.3.1 log confirms reassignment. The V4.3.1 datasheet pin-map still shows the older ADC label. | Role changes by revision; reserve across revisions | Reserved across revisions |
-| 6 | J3 pin 17 | ADC1_CH5, TOUCH6 | No additional board function shown in provided map; revision schematic still needs check | Candidate only; not allocated |
+| 6 | J3 pin 17 | ADC1_CH5, TOUCH6 | No additional board function shown in provided map; revision schematic still needs check | Unavailable pending proof of common availability across all in-scope revisions |
 | 7 | J3 pin 18 | VFEM_Ctrl | LoRa front-end power/control | Reserved |
 | 8–14 | Internal LoRa interface | LoRa NSS/SCK/MOSI/MISO/RST/BUSY/DIO1 | Required by onboard radio; not spare resources for carrier peripherals | Reserved |
 | 17 | OLED connection | OLED_SDA | Onboard display bus | Reserved |
@@ -23,7 +23,7 @@ The accessible Heltec datasheet labels the 8-position connector as: pin 1 GND; p
 | 19 | J2 pin 18 | USB_D− / USB Serial-JTAG | Native USB-C service interface | Reserved for service USB |
 | 20 | J2 pin 17 | USB_D+ / USB Serial-JTAG | Native USB-C service interface | Reserved for service USB |
 | 21 | J2 pin 16 | OLED_RST | Onboard display reset | Reserved |
-| 26 | J2 pin 15 | SPICS1 | No onboard peripheral use shown in supplied map; verify loading and exact revision schematic | Candidate only; not allocated |
+| 26 | J2 pin 15 | SPICS1 | No onboard peripheral use shown in supplied map; verify loading and exact revision schematic | Unavailable pending proof of common availability across all in-scope revisions |
 | 33 | J2 pin 12 | SPIIO4, FSPIHD, SUBSPIHD | High-speed memory/SPI alternate functions; not treated as free without schematic confirmation | Hold / unresolved |
 | 34 | J2 pin 11 | VGNSS_Ctrl; SPIIO5, FSPICS0, SUBSPICS0 | GNSS power/control function; GNSS use confirmed | Reserved for GNSS / board control |
 | 35 | J2 pin 10 | LED_Write; SPIIO6, FSPID, SUBSPID | Onboard LED control | Reserved |
@@ -38,12 +38,12 @@ The accessible Heltec datasheet labels the 8-position connector as: pin 1 GND; p
 | 44 | J2 pin 5 | U0RXD | UART0 console/download path may be needed for service/debug | Reserved pending service-interface decision |
 | 45 | J3 pin 6 | No extra function shown on Heltec map | ESP32-S3 strapping pin; preserve reset level | Exclude from initial candidate pool |
 | 46 | J3 pin 5 | V4.2: FEM_PA. V4.3 schematic/update log: released for user applications; still an ESP32-S3 boot strap and masked by user direction. | ESP32-S3 strapping pin; V4.2 used for FEM_PA, V4.3 released it; user explicitly masks it | Unavailable by user direction |
-| 47 | J2 pin 13 | No extra function shown on Heltec map | Confirm exact revision schematic before use | Candidate only; not allocated |
-| 48 | J2 pin 14 | No extra function shown on Heltec map | Confirm exact revision schematic before use | Candidate only; not allocated |
+| 47 | J2 pin 13 | No extra function shown on Heltec map | Confirm exact revision schematic before use | Unavailable pending proof of common availability across all in-scope revisions |
+| 48 | J2 pin 14 | No extra function shown on Heltec map | Confirm exact revision schematic before use | Unavailable pending proof of common availability across all in-scope revisions |
 
-## Conservative screening summary
+## Revision-common availability screening
 
-The V4.2 and V4.3 pin maps show these five pins consistently as exposed without an identified onboard function; they remain provisional pending final revision-source review: **GPIO4, GPIO6, GPIO26, GPIO47 and GPIO48**. The user has deferred bridge loads and auxiliary I/O, so do not allocate these candidates in the initial design. A possible future one-VNH7100BASTR implementation for two half-bridge legs would budget four digital control signals (IN_A, IN_B, PWM, SEL0) and one ADC input for CS sense/diagnostics, consuming all five candidates. This is only a future planning note; no individual GPIO assignment is approved. GPIO5 is excluded because its published role differs by revision; GPIO46 is excluded by user direction. GPIO0/3/45 are omitted because they are strapping pins. GNSS pins and board-control functions are reserved because GNSS use is confirmed.
+The V4.2 and V4.3 pin maps show these five pins consistently as exposed without an identified onboard function: **GPIO4, GPIO6, GPIO26, GPIO47 and GPIO48**. This screening covers only those two published revisions. Earlier R2 production revisions have not been fully compared, so none of these pins is confirmed available across the complete procurement scope; under the user requirement, treat all as unavailable for allocation until common availability is proven. The user has deferred bridge loads and auxiliary I/O, so do not allocate pins to them in the initial design. A possible future one-VNH7100BASTR implementation for two half-bridge legs would budget four digital control signals (IN_A, IN_B, PWM, SEL0) and one ADC input for CS sense/diagnostics, but depends on five pins being proven common and available; this is a future planning note only. GPIO5 is excluded because its published role differs by revision; GPIO46 is excluded by user direction. GPIO0/3/45 are omitted because they are strapping pins. GNSS pins and board-control functions are reserved because GNSS use is confirmed.
 
 ## Evidence and limitations
 
