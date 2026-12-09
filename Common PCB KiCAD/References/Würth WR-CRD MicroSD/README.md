@@ -21,5 +21,4 @@ Preferred candidate for the Common PCB project: WR-CRD horizontal push-push micr
 - RS lists 0.9 mm pitch. The user has explicitly allowed microSD card-holder contact pitch to deviate below 1.27 mm; the general 1.27 mm minimum remains for other connectors/components.
 - microSD up to 32 GB is a system requirement. Confirm the selected card, formatting, and firmware/library support during implementation. Whether microSD must work during V3 development remains open.
 - Molex 47219-2001 is an evaluated alternative socket. Its 1.10 mm termination pitch is permitted by the user-approved card-holder pitch exception; it has no detect switch.
-
-The DFRobot DFR0229 module is not selected; its earlier evaluation is retained in [the DFR0229 reference note](../DFRobot%20DFR0229/README.md).
+`n
