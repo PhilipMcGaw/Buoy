@@ -77,7 +77,7 @@ The user has deferred bridge loads/stages and auxiliary I/O, so do not allocate 
 
 ## Back to back analysis
 
-This comparison transcribes the manufacturer pin maps for V3.2, V4 R2 (V4.2/V4.3 sources), and V4 R8 (V4.3.2). V4's two extra 2-pin headers are omitted because the user has said they will not be populated. The `Same?` column describes the published header assignments only: `Yes` means the named signal/function matches; `Partial` means the GPIO/pin is shared but board-specific use or control assignment differs. Neither status confirms a GPIO is available for carrier use across every production revision.
+This comparison transcribes the manufacturer pin maps for V3.2, V4 R2 (V4.2/V4.3 sources), and V4 R8 (V4.3.2). The V4 auxiliary 2-pin headers are listed separately below; the user has said these headers will not be populated. The `Same?` column describes the published header assignments only: `Yes` means the named signal/function matches; `Partial` means the GPIO/pin is shared but board-specific use or control assignment differs. Neither status confirms a GPIO is available for carrier use across every production revision.
 
 ### J2 - right-side 18-pin header
 
@@ -126,3 +126,12 @@ This comparison transcribes the manufacturer pin maps for V3.2, V4 R2 (V4.2/V4.3
 | J3.18 | GPIO7 / TOUCH7 / ADC1_CH6 | GPIO7 / VFEM_Ctrl / TOUCH7 / ADC1_CH6 | GPIO7 / VFEM_Ctrl (pull-up) / TOUCH7 / ADC1_CH6 | Partial - VFEM_Ctrl is shown on V4 R2/R8 maps, not V3.2 |
 
 The V3.2 schematic/pin map, V4.2 and V4.3 R2 sources, and V4 R8 4.3.2 schematic/pin map are indexed in the [Evidence and limitations](#evidence-and-limitations) section. The V4 R2 column preserves revision differences instead of implying one fixed pin map for every R2 board.
+
+### Additional V4 2-pin headers
+
+The V4.2 and V4 R8 schematics show two additional 2-pin headers (P4 and P5). The pin maps show the following GPIO pairs. V3.2 has no equivalent top 2-pin headers. These V4 headers are not populated, per user direction.
+
+| Header GPIO pair | Heltec WiFi LoRa 32 V3.2 | Heltec WiFi LoRa 32 V4 R2 | Heltec WiFi LoRa 32 V4 R8 | Notes |
+|---|---|---|---|---|
+| GPIO15 / GPIO16 | No equivalent top 2-pin header | GPIO15 / GPIO16 | GPIO15 / GPIO16 | V4 R2 pin map labels GPIO15 as OLED_SDA and GPIO16 as OLED_SCL |
+| GPIO17 / GPIO18 | No equivalent top 2-pin header | GPIO17 / GPIO18 | GPIO17 / GPIO18 | Separate 2-pin header pair |
