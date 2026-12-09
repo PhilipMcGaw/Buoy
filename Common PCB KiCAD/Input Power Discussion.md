@@ -9,7 +9,7 @@ The user supplied two inline schematic screenshots in the project discussion on 
 1. An initial DC input-protection sketch with a Vishay SQJ479EP P-channel MOSFET, two BZX84B12 zeners, input/output capacitors, and an Infineon TLF80511TF V50 5 V linear regulator.
 2. A revised sketch that adds two ST LDP01-33AY TVS diodes at the raw input and larger capacitors. The user proposed putting a bridge rectifier between the input TVS pair and TR1.
 
-The original images were sent inline and are not present as files in the workspace attachments. Their pixels could not be copied into this record. The descriptions below preserve the reviewed topology and discussion; add the original image files to this folder if visual copies are required.
+The user-provided screenshots are stored in [Protection Circuit Examples](References/Protection%20Circuit%20Examples/): [MOSFET and LDO example](References/Protection%20Circuit%20Examples/Input%20Power%20Protection%20MOSFET%20and%20LDO%20Example.png) and [TVS and bridge proposal](References/Protection%20Circuit%20Examples/Input%20Power%20Protection%20TVS%20and%20Bridge%20Proposal.png). The descriptions below preserve the reviewed topology and discussion.
 
 ## Discussion record
 
