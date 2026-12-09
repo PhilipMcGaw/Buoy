@@ -1,6 +1,6 @@
 # Würth Elektronik WR-CRD microSD socket
 
-Selected by the user for the Common PCB project: WR-CRD horizontal push-push microSD socket, order code 693071030811.
+Preferred candidate for the Common PCB project: WR-CRD horizontal push-push microSD socket, order code 693071030811. The user is open to a similar compatible socket that meets the project's assembly constraint.
 
 ## Sources
 
@@ -16,7 +16,7 @@ Selected by the user for the Common PCB project: WR-CRD horizontal push-push mic
 - Includes card detect. Manufacturer pin assignment labels the switch CD; the switch is open with the card removed and closed with the card inserted.
 - The socket is a passive connector. The PCB must provide the card's supply, decoupling, and signal connections; it does not translate logic levels.
 - SPI mode uses CLK, CMD/MOSI, DAT0/MISO, and DAT3/chip-select. Card-detect can use a separate ESP GPIO. SPI vs SDMMC mode is not yet selected.
-- RS lists 0.9 mm pitch. This is below the project's earlier 1.27 mm minimum. The user selected this part, so record the fine-pitch assembly exception/process before implementation; do not assume hand solderability.
+- RS lists 0.9 mm pitch. This is below the project's 1.27 mm minimum. Compare similar compatible sockets to find one that meets the assembly constraint; do not assume hand solderability for this candidate.
 - microSD up to 32 GB is a system requirement. Confirm the selected card, formatting, and firmware/library support during implementation. Whether microSD must work during V3 development remains open.
 
 The DFRobot DFR0229 module is not selected; its earlier evaluation is retained in [the DFR0229 reference note](../DFRobot%20DFR0229/README.md).
