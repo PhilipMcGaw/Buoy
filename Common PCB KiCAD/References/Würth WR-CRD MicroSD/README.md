@@ -13,6 +13,7 @@ Preferred candidate for the Common PCB project: WR-CRD horizontal push-push micr
 
 ## Project notes
 
+- **Module alternative:** Adafruit PID 4682 is a complete microSD SPI/SDIO breakout, not the socket's manufacturer part number. The user reports its host header pitch as 2.45 mm, which meets the 1.27 mm hand-soldering threshold at the module interface; the socket is factory-mounted on the breakout. Adafruit's [guide](https://cdn-learn.adafruit.com/downloads/pdf/adafruit-microsd-spi-sdio.pdf) describes 3.3 V-only operation, SPI or SDIO signals, and card-detect with an onboard 4.7 kΩ pull-up. The board has no regulator or level shifter. Check mounting, header population, and ESP support before selecting it. The [Adafruit CAD parts directory](https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/4682%20Micro%20SD%20Breakout) contains 3D models; the [PCB repository](https://github.com/adafruit/Adafruit-MicroSD-SPI-or-SDIO-card-breakout-PCB) contains EagleCAD schematic and board files.
 - 8 microSD card contacts; push-push horizontal insertion.
 - Includes card detect. Manufacturer pin assignment labels the switch CD; the switch is open with the card removed and closed with the card inserted.
 - The socket is a passive connector. The PCB must provide the card's supply, decoupling, and signal connections; it does not translate logic levels.
