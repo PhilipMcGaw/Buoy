@@ -3,7 +3,7 @@
 ## Current context
 
 - The active project folder is `Common PCB KiCAD/`.
-- Work is in Phase 1 - Requirements and Source Review. No architecture, individual GPIO allocation, detailed circuit, or schematic is frozen.
+- Phase 2 - Architecture and Resource Allocation is underway. The draft [Phase 2 architecture and resource allocation](../Common%20PCB%20KiCAD/Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md) is for engineering review; no architecture or GPIO mapping is frozen, and no detailed circuit or schematic has started.
 - Confirmed application/service baseline: smart buoy, LoRa-to-Internet bridge, and general instrumentation/robotics/ROV/embedded control; Wi-Fi is required for the buoy; use each Heltec USB-C as the engineer service port; outputs and bridge stages default disabled until firmware enables them.
 - Follow the phase gates and evidence rules in [Common PCB KiCAD project rules](Common%20PCB%20KiCAD.md) and the user-supplied KiCad generation prompt. The live records are [Phase 1 - Requirements and Source Review](../Common%20PCB%20KiCAD/Phase%201%20-%20Requirements%20and%20Source%20Review.md), [Design notes](../Common%20PCB%20KiCAD/Design%20notes.md), [GPIO conflicts and assignments](../Common%20PCB%20KiCAD/GPIO%20conflicts%20and%20assignments.md), and [Heltec reference index](../Common%20PCB%20KiCAD/References/Heltec%20WiFi%20LoRa%2032%20V4/README.md).
 

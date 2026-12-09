@@ -5,7 +5,7 @@
 - Use the user's "KiCad schematic-generation prompt - reusable embedded control platform" and later explicit user clarifications as the project requirements baseline. A later explicit clarification supersedes an earlier working assumption.
 - Keep confirmed requirements, proposed design choices, assumptions, and unresolved decisions distinct. Do not silently fill gaps with plausible values.
 - Work only within the phase the user has authorised. Present phase outputs and decisions that need approval; do not cross an approval gate on an assumption.
-- The current recorded state is Phase 1. Do not create a detailed schematic until the required later phases and approvals are complete.
+- Phase 2 - Architecture and Resource Allocation is underway. Do not freeze the architecture or create a detailed schematic until the required decisions and approvals are complete.
 
 ## Phase requirements
 

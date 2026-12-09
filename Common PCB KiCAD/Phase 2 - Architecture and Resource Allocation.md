@@ -1,0 +1,141 @@
+# Phase 2 - Architecture and Resource Allocation
+
+Status: draft proposal for engineering review. No interface, GPIO mapping, power path, or carrier footprint is frozen. Phase 2 defines architecture and resource boundaries only; it does not contain detailed circuits or a schematic.
+
+## Basis and scope
+
+This proposal carries forward the recorded Phase 1 requirements for WiFi LoRa 32 V3, V4 R2, and V4 R8 support. V3 development must support RS-485; it does not need GNSS, Ethernet, or solar/battery operation. V4-only auxiliary headers P4/P5 may support functions not required on V3. GPIO17/18 on those headers share the OLED bus. Common J2/J3 GPIOs remain candidates only until the exact supported hardware revisions are verified. See [Phase 1 requirements](Phase%201%20-%20Requirements%20and%20Source%20Review.md) and [GPIO conflicts and assignments](GPIO%20conflicts%20and%20assignments.md).
+
+In scope for the first architecture: Heltec module host interface, input power-domain boundaries, one RS-485 port, microSD logging, a modular Ethernet interface, and up to eight on-board NeoPixel-compatible status LEDs. GNSS remains on the Heltec V4 second header. Bridge loads, auxiliary field I/O, and CAN remain deferred.
+
+## Proposed functional architecture
+
+```mermaid
+flowchart LR
+    subgraph Controller[Heltec controller module - one supported variant fitted]
+        ESP[ESP32-S3 and onboard LoRa/OLED]
+    end
+
+    subgraph Carrier[Common PCB functions]
+        HOST[Variant-specific module host interface]
+        RS485[3.3 V half-duplex RS-485 transceiver]
+        JST[JST field connector - A/B and power/return]
+        SD[microSD socket or breakout]
+        ETH[Ethernet module interface]
+        PIX[Up to 8 chained status pixels]
+        PWR[Input conditioning and power-domain conversion]
+        EXT[5.2 V external-device rail]
+    end
+
+    ESP --- HOST
+    ESP -->|UART TX/RX and direction| RS485
+    RS485 --- JST
+    ESP <-->|SPI or SDMMC - mode open| SD
+    ESP <-->|Module host interface - selection open| ETH
+    ESP -->|One-wire pixel data| PIX
+    PWR --> HOST
+    PWR --> EXT
+    EXT --> JST
+```
+
+The diagram is a functional boundary view. It does not prescribe a complete power circuit, module connector pinout, electrical protection circuit, or final bus pin mapping.
+
+### Controller and mechanical interface
+
+| Item | Draft architecture | Status / constraint |
+|---|---|---|
+| V3 host | 36-pin interface for the V3 development module | Mechanical location and exact mating connector/footprint remain open. V3 validation target is RS-485 and common status indication. |
+| V4 R2/R8 host | 40-pin interface for either supported V4 variant, plus populated P4/P5 auxiliary header connections where used | Confirm connector and physical compatibility between R2 and R8 revisions. Do not assume the V4 R2 and R8 pin maps are identical. |
+| Carrier implementation | Reuse the same functional architecture, with V3 and V4 host-interface footprints/mappings treated as separate population variants | Preferred proposal; confirm whether this is one PCB with mutually-exclusive module footprints or separate carrier PCB variants after mechanical drawings and the under-100 mm outline are checked. |
+| Service | Keep each Heltec USB-C accessible as the engineer service port | Preserve Heltec USB routing and reset/programming behaviour. Avoid carrier connections to GPIO19/20 USB D+/D- and GPIO43/44 UART0 service signals. |
+| GNSS | Connect the Heltec's own underside SH1.25-8Pin GNSS interface on V4 R2/R8; no carrier-side GNSS connector | No V3 GNSS provision. Check R2/R8 control-signal differences against exact revisions. |
+
+## Preliminary resource map
+
+All entries below are proposals or screened candidates, not confirmed allocations. The current cross-variant table identifies GPIO4, GPIO6, GPIO26, GPIO47, and GPIO48 as map-level candidates, but exact production-revision coverage is not yet proven. The V4-only header exception provides GPIO15/16 and conditionally GPIO17/18; the latter pair is connected to the V4 OLED bus.
+
+| Function | Proposed resource | Variant scope | State and conflict check |
+|---|---|---|---|
+| RS-485 TX | GPIO4 | Common V3/V4 candidate | Draft only; verify every included hardware revision and reset behaviour. |
+| RS-485 RX | GPIO6 | Common V3/V4 candidate | Draft only; verify every included hardware revision. |
+| RS-485 DE/RE direction | GPIO26 | Common V3/V4 candidate | Draft only; require disabled state during reset and before firmware configures the pin. A single direction signal is proposed for half-duplex control; transceiver timing remains circuit/firmware work. |
+| Status pixel data | GPIO47 | Common V3/V4 candidate | Draft only; verify all revisions and ensure the LED interface does not drive the ESP pin during reset. Pixel count and power remain open. |
+| Common reserve | GPIO48 | Common V3/V4 candidate | Keep unassigned in this proposal; availability still requires revision proof. |
+| Ethernet / microSD | No GPIO assignment proposed | Likely V4-capable functions; microSD V3 requirement unresolved | Current common candidate budget is insufficient for this with the draft RS-485 and status allocations. See resource-fit analysis below. |
+| V4-only GPIOs | GPIO15/16 first; GPIO17/18 conditional | V4 only | Do not assign GPIO17/18 until the OLED sharing is resolved. The four pins may be used only for functions not required on V3. |
+| Mechanical card detect | No GPIO | All variants | Not required: firmware will probe the card at power-up, and powered card removal is not expected. |
+
+### Resource-fit analysis
+
+The preliminary V3/common allocation uses four candidate common GPIOs: three for RS-485 and one for status pixels. This leaves one candidate common GPIO. A shared SPI connection for Ethernet and microSD needs at least SCLK, MOSI, MISO, and separate chip-selects for each device - five ESP GPIO signals before any Ethernet reset or interrupt signal. Therefore the current candidate pool does not establish a complete allocation for RS-485, status pixels, Ethernet, and microSD together.
+
+V4 P4/P5 add four GPIOs only for V4-specific functions, but GPIO17/18 share the OLED bus. If those two pins cannot be repurposed without disrupting the OLED, GPIO15/16 alone do not close the remaining SPI resource gap. No pin map should be frozen until the team selects a resource strategy and verifies production-revision availability.
+
+Options to evaluate before architecture approval:
+
+1. Confirm whether microSD logging must operate during V3 development. If not, treat microSD as V4-only, but this alone does not close the current V4 SPI pin budget.
+2. Decide whether the V4 OLED may be disabled or electrically isolated to make GPIO17/18 available for V4-only functions.
+3. Select an Ethernet module/interface with a lower host GPIO requirement, or a combined Ethernet/storage module if one meets the requirements.
+4. Complete exact-revision schematic review for any additional usable GPIO, without weakening the user's all-supported-revisions availability rule for common functions.
+
+No option is selected by this draft.
+
+## Bus and interface boundaries
+
+| Interface | Draft boundary | Open architecture choice |
+|---|---|---|
+| RS-485 | ESP UART logic -> 3.3 V half-duplex transceiver -> off-board two-wire bus at JST | Exact transceiver, connector family/pinout, biasing, protection, isolation, baud range, and field cable envelope. Preserve the confirmed onboard 120 Ω termination with bridged-by-default solder jumper. |
+| microSD | Card connected directly to ESP through a socket or complete breakout; probe presence at power-up | SPI versus SDMMC; V3 development support; exact part/module and card/firmware compatibility to 32 GB. If SPI is selected, consider sharing the host bus with Ethernet only after module compatibility and serialized access are confirmed. |
+| Ethernet | External module connected to ESP through its native host interface | Module and interface are not selected. WIZ820io/W5200 is documented as an evaluated, not preferred, candidate due to lifecycle/support concerns. Pin budget must be recalculated for the selected module's CS, reset, interrupt, and power pins. |
+| Status LEDs | ESP one-wire data to a PCB-mounted chain of up to eight pixels | Pixel type, population, brightness/current limit, logic level, supply rail, and exact data GPIO. Keep inside the 500 mA at 5 V system-plus-transducer cap. |
+| GNSS | Heltec receiver on its variant-specific underside header | No carrier connection. Record R2/R8 pin differences in the host-interface mapping. |
+
+## Power-domain proposal
+
+The boundaries below organise the power discussion but are not a source-selection or circuit design decision.
+
+| Domain / source boundary | Role | Status / unresolved details |
+|---|---|---|
+| Field input | Poka-Yoke two-wire input accepting 5-24 V DC or 24 V AC at 50-60 Hz with either wire orientation; rectification, smoothing, and hold-up are required. Use up to 48 V peak before 5 V regulation as the design assumption. | Input current/power rating, AC tolerance, transient envelope, hold-up time, EMI filtering, and source selection remain open. Mains conversion stays external. |
+| Bench input | 5 V DC PSU for development | Input path and safe relationship to Heltec USB-C power are unresolved; prevent unintended back-feed between the carrier and Heltec USB source. |
+| Solar / cell | Solar plus Li-ion cell source for installed use; V4 host supports the relevant Heltec interfaces | Cell chemistry/count, charge controller interface, panel range, protection, source priority, and V3 exclusion remain open. |
+| Conditioned system rail | Regulated carrier/Heltec rail after input conditioning | Nominal voltage, topology, load allocation, and interaction with module 5 V/3V3 pins require circuit design. |
+| External-device rail | 5.2 V DC for RS-485 devices; accept conditioned external PSU input and boost cell source as needed | Combined PCB and all RS-485 transducers are limited to 500 mA at 5 V DC (2.5 W). Clarify allocation and ensure conversion losses fit the whole-system budget. |
+| Heltec 3V3 | Logic supply for the selected 3.3 V RS-485 transceiver and direct microSD interface | Source (module 3V3 versus carrier regulation), peak-current budget, and back-power conditions remain to be resolved. |
+
+Keep any high-voltage/raw input, conditioned system rail, Heltec logic rail, and external 5.2 V rail as distinct schematic net classes/domains. Do not assume simultaneous operation of mains-derived AC input, bench supply, solar, cell, and USB until source arbitration is defined.
+
+## Proposed functional sheet hierarchy
+
+Use these as Phase 2 block names, not final KiCad sheet names. Reconcile the eventual sheet hierarchy with the user's original schematic-generation prompt before Phase 4.
+
+1. **Top-level system and variant interface** - V3/V4 module connectors, variant notes, block-level nets, service access, and no detailed circuit implementation.
+2. **Input power and conditioning** - external DC/AC terminal, polarity-independent rectification, filtering/hold-up boundary, and protected raw input.
+3. **Power domains** - system rail, external 5.2 V rail, solar/cell boundary, and source-interaction placeholder.
+4. **RS-485 field interface** - transceiver boundary, JST connector, termination resistor/jumper, and bus protection placeholder.
+5. **Ethernet module interface** - selected module host interface, supply, reset/interrupt signals if required, and connector.
+6. **microSD logging interface** - selected socket/module, SPI or SDMMC signals, and local supply/decoupling boundary; no card-detect GPIO.
+7. **Status LEDs** - pixel data, chain, supply boundary, and current-budget note.
+
+No separate GNSS circuit sheet is proposed because the receiver uses the Heltec's own interface. Do not add sheets for deferred bridge stages, auxiliary field I/O, or CAN in this phase.
+
+## Reset, boot, and safe-state constraints
+
+- Preserve the ESP32-S3 strap/reset requirements for GPIO0, GPIO3, and GPIO45; GPIO46 remains unavailable by user direction and is also a strap pin. Reserve GPIO5 because its role changes across supported Heltec revisions.
+- Keep Heltec USB D+/D- (GPIO19/20), UART0 service pins (GPIO43/44), onboard LoRa pins, OLED pins, board power/control, battery-sense, and GNSS functions reserved as recorded in the cross-variant table.
+- Do not drive RS-485 DE active during reset, boot, or firmware setup. Hardware and firmware default state must keep the external bus driver disabled until deliberately enabled.
+- Keep SPI chip-selects inactive and prevent external modules from back-driving controller pins while the Heltec or carrier is unpowered. Resolve module reset and power-up states with the selected module datasheets.
+- Software card probe occurs at power-up. If the card is missing or initialisation fails, firmware should report logging unavailable without blocking controller boot. No powered card removal is expected.
+- Pixel data must not cause unintended light output or load a strapping pin during reset; confirm the selected pixel input behaviour and power-up state in circuit design.
+
+## Decisions required before freezing Phase 2
+
+1. Approve the physical carrier strategy: one PCB with mutually-exclusive V3/V4 connector footprints or separate mechanical carrier variants using one functional architecture.
+2. Decide whether microSD must be usable on the V3 development carrier.
+3. Decide whether to preserve the Heltec OLED when using GPIO17/18 for V4-only functions.
+4. Select the Ethernet module/interface path and resolve the five-common-GPIO resource shortfall with Ethernet and microSD included.
+5. Confirm whether the proposed RS-485 GPIO4/6/26 and NeoPixel GPIO47 mapping is acceptable as a candidate pending exact-revision proof; GPIO48 remains reserve.
+6. Define power-source arbitration boundaries, especially bench/carrier 5 V versus Heltec USB-C, and how external 5.2 V load fits the combined 500 mA cap.
+7. Confirm operating microSD interface mode and whether SPI bus sharing with Ethernet is desired once both module interfaces are known.
+
+After review, update the architecture and cross-variant allocation tables with approved choices and return for engineering approval. Do not freeze resource assignments or start detailed circuit/schematic work until the Phase 2 decisions are approved.
