@@ -160,12 +160,12 @@ This module is a pin-pitch and integration candidate, but it is not selected: [W
 
 The preferred candidate is the Würth Elektronik WR-CRD 8-way horizontal push-push microSD socket, MPN 693071030811 (RS Stock No. 201-9071; Distrelec Article No. 304-39-960), or a similar compatible socket that meets the assembly constraint. The [manufacturer datasheet](https://www.we-online.com/components/products/datasheet/693071030811.pdf) specifies eight card contacts and a mechanical card-detect switch. Its switch is open with no card and closed when a card is inserted. The socket itself contains no 5 V regulator or logic-level conversion; use the required microSD supply and interface directly from the ESP design. [RS lists the connector pitch as 0.9 mm](https://uk.rs-online.com/web/p/memory-card-connectors/2019071).
 
-In SPI mode, the card uses CLK, CMD/MOSI, DAT0/MISO, and DAT3/chip-select; the separate detect switch can use an additional GPIO if retained. SPI vs SDMMC mode, the need for logging on V3, and firmware/card compatibility up to 32 GB remain open. No GPIO assignment is frozen.
+In SPI mode, the card uses CLK, CMD/MOSI, DAT0/MISO, and DAT3/chip-select; the mechanical detect switch is optional because firmware will probe presence at power-up and powered removal is not expected; no detect GPIO is needed. SPI vs SDMMC mode, the need for logging on V3, and firmware/card compatibility up to 32 GB remain open. No GPIO assignment is frozen.
 
 The manufacturer's recommended SMT footprint is fine pitch, and the RS listing gives 0.9 mm pitch. The user has approved microSD card-holder contact pitch below 1.27 mm as a specific assembly exception; this does not apply to other components.
 
 
-Molex part 47219-2001 is an evaluated alternative. Molex describes it as an 8-contact, 1.10 mm-pitch, surface-mount hinged microSD socket with no card-detect switch. Its pitch is permitted by the user-approved microSD card-holder exception; see the [Molex reference note](References/Molex%2047219-2001%20microSD%20Card%20Holder/README.md). Confirm whether the absence of card detect is acceptable.
+Molex part 47219-2001 is an evaluated alternative. Molex describes it as an 8-contact, 1.10 mm-pitch, surface-mount hinged microSD socket with no card-detect switch. Its pitch is permitted by the user-approved microSD card-holder exception; see the [Molex reference note](References/Molex%2047219-2001%20microSD%20Card%20Holder/README.md). Mechanical card detect is not required under the agreed power-up probe approach.
 
 ### Adafruit 4682 microSD breakout module
 

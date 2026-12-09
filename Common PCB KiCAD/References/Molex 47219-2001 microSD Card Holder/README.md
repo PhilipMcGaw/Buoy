@@ -13,6 +13,6 @@ Evaluated alternative for the Common PCB microSD interface. The user identified 
 ## Project notes
 
 - 8-contact, 1.10 mm pitch, surface-mount, hinged microSD holder.
-- No card-detect switch. Card detect is desirable in the project, so this is a trade-off against the Würth WR-CRD socket.
+- No card-detect switch. This is acceptable under the user-confirmed power-up software probe approach; powered card removal is not expected.
 - Its fine contact pitch is allowed by the user's explicit microSD card-holder pitch exception; the 1.27 mm minimum remains for other connectors and components.
-- Selection remains open. Confirm card retention style, whether card detect is needed, exact footprint/land pattern, and assembly process during architecture and circuit design.
+- Selection remains open. Confirm card retention style, exact footprint/land pattern, and assembly process during architecture and circuit design.
