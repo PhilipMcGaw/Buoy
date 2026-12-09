@@ -1,4 +1,4 @@
-# Common PC KiCAD - Project rules
+# Common PCB KiCAD - Project rules
 
 ## Governing specification and phase gates
 
@@ -27,5 +27,5 @@
 
 ## Records
 
-- Keep project-specific rules in this file and durable project context in `.agents/Common PC KiCAD-memories.md`.
-- Keep detailed requirements, source evidence, GPIO conflicts, and design decisions in the project records under `Common PC KiCAD/`; link to those records from memory instead of duplicating them in full.
+- Keep project-specific rules in this file and durable project context in `.agents/Common PCB KiCAD-memories.md`.
+- Keep detailed requirements, source evidence, GPIO conflicts, and design decisions in the project records under `Common PCB KiCAD/`; link to those records from memory instead of duplicating them in full.

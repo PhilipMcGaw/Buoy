@@ -6,7 +6,7 @@ Scope: Phase 1 evidence table, not a carrier GPIO allocation. The user has confi
 
 V4 R2 uses an underside 1.25 mm, 8-way GNSS connector. The V4 R2 pin map lists: pin 1 GND; pin 2 GPIO34 / VGNSS_Ctrl; pin 3 3V3; pin 4 GPIO39 / GNSS_TX; pin 5 GPIO38 / GNSS_RX; pin 6 GPIO40 / GNSS_Wake; pin 7 GPIO41 / GNSS_PPS; pin 8 GPIO42 / GNSS_RST. Confirm orientation and exact accessory mating details from the board/accessory drawings.
 
-V4 R8 also has an 8-way GNSS interface, but its map changes pin 2 to GPIO42 / VGNSS_Ctrl and removes GNSS_RST from pin 8. V3 has no native GNSS connector, so the carrier must provide a compatible SH1.25-8Pin GNSS interface for V3. Connector placement and host signal mapping remain open. The exact receiver model is not fixed; Heltec lists the L76K as one compatible example ([manufacturer source](https://heltec.org/project/l76-gnss-module/)).
+V4 R8 also has an 8-way GNSS interface, but its map changes pin 2 to GPIO42 / VGNSS_Ctrl and removes GNSS_RST from pin 8. V3 has no native GNSS connector, and V3 development does not require a GNSS interface. For V4 R2/R8, GNSS is interfaced through the second board header; verify the header and control-pin mapping per variant. No separate carrier-side GNSS connector is needed for V4. The exact receiver model is not fixed; Heltec lists the L76K as one compatible example ([manufacturer source](https://heltec.org/project/l76-gnss-module/)).
 
 ## Cross-variant comparison
 
@@ -16,7 +16,7 @@ V4 R8 also has an 8-way GNSS interface, but its map changes pin 2 to GPIO42 / VG
 | WiFi LoRa 32 V4 R2 (V4.2/V4.3 sources) | ESP32-S3R2; 2 MB PSRAM; 16 MB external flash | 40-pin peripheral interface; native USB path; solar and 8-pin GNSS. GPIO5 changes from ADC (V4.2) to FEM control (V4.3); GPIO46 FEM_PA on V4.2 and released on V4.3 |
 | WiFi LoRa 32 V4 R8 (V4.3.2 source) | ESP32-S3R8; 8 MB PSRAM; 16 MB external flash | Solar and 8-pin GNSS. Vext_Ctrl moves GPIO36 to GPIO40; VGNSS_Ctrl GPIO34 to GPIO42; LED GPIO35 to GPIO46; PA_CTX is on GPIO5; GNSS_RST and ADC_Ctrl are removed |
 
-Treat this table as the cross-variant index; the detailed pin-by-pin table below describes the V4 R2 map and must not be applied directly to V3 or R8. The 36-pin/40-pin mounting arrangement and a V3 GNSS connection remain open.
+Treat this table as the cross-variant index; the detailed pin-by-pin table below describes the V4 R2 map and must not be applied directly to V3 or R8. The 36-pin/40-pin mounting arrangement remains open. V3 GNSS is not required for development.
 
 ## V4 R2 pin-by-pin table
 

@@ -44,7 +44,7 @@ The design process is deliberately staged:
 
 Proposals, confirmed requirements, assumptions, and unresolved decisions should remain clearly distinguished. Do not treat a provisional schematic or pin choice as an approved design.
 
-See the project records under `Common PC KiCAD/` for the current requirements, source review, and Heltec GPIO conflict assessment.
+See the project records under `Common PCB KiCAD/` for the current requirements, source review, and Heltec GPIO conflict assessment.
 
 ## External reference
 

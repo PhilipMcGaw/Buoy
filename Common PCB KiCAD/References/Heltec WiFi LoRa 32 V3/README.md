@@ -11,4 +11,4 @@ Product documentation: https://wiki.heltec.org/docs/devices/open-source-hardware
 
 ## Compatibility notes
 
-The V3 is in the user-confirmed carrier support scope. Heltec compares it with V4 as an ESP32-S3FN8 board with a 36-pin peripheral interface, CP2102 USB-to-serial, and no native solar or GNSS interface. The carrier-side SH1.25-8Pin GNSS interface is required for V3; connector placement and host signal mapping remain unresolved. Fit against V4's 40-pin interface also remains unresolved. These files cover V3.2; verify any other supplied V3 hardware revision before treating GPIO availability as guaranteed.
+The V3 is in the user-confirmed carrier support scope. Heltec compares it with V4 as an ESP32-S3FN8 board with a 36-pin peripheral interface, CP2102 USB-to-serial, and no native solar or GNSS interface. V3 development is for RS-485 and does not require a GNSS interface. Fit against V4's 40-pin interface also remains unresolved. These files cover V3.2; verify any other supplied V3 hardware revision before treating GPIO availability as guaranteed.

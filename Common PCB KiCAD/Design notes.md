@@ -1,0 +1,9 @@
+# Design notes
+
+Carry these constraints into the schematic and PCB layout:
+
+- **Pre-regulation voltage:** Assume a maximum of 48 V peak before 5 V regulation.
+- **Passive component ratings:** Rate all passive components to accommodate the 48 V peak maximum, including applicable component derating. Set derating factors and confirm ratings from each component datasheet during circuit design.
+- **Copper and routing:** Use 1 oz copper and the current-based trace-width classes and voltage-based creepage/clearance rules recorded in [Phase 1 - Requirements and Source Review](Phase%201%20-%20Requirements%20and%20Source%20Review.md).
+- **Board environmental protection:** The project team will apply conformal coating after prototyping for production boards. This protects the PCB assembly but does not establish the enclosure IP rating; validate the complete enclosure to the IPX9 design target with derating to IPX8.
+- **Clearance:** Do not reduce creepage/clearance based on coating unless the selected coating system is qualified under the applicable IEC 60664-3 method.
