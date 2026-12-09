@@ -16,7 +16,7 @@ V4 R8 also has an 8-way GNSS interface, but its map changes pin 2 to GPIO42 / VG
 | WiFi LoRa 32 V4 R2 (V4.2/V4.3 sources) | ESP32-S3R2; 2 MB PSRAM; 16 MB external flash | 40-pin peripheral interface; native USB path; solar and 8-pin GNSS. GPIO5 changes from ADC (V4.2) to FEM control (V4.3); GPIO46 FEM_PA on V4.2 and released on V4.3 |
 | WiFi LoRa 32 V4 R8 (V4.3.2 source) | ESP32-S3R8; 8 MB PSRAM; 16 MB external flash | Solar and 8-pin GNSS. Vext_Ctrl moves GPIO36 to GPIO40; VGNSS_Ctrl GPIO34 to GPIO42; LED GPIO35 to GPIO46; PA_CTX is on GPIO5; GNSS_RST and ADC_Ctrl are removed |
 
-Treat this table as the cross-variant index; the detailed pin-by-pin table below describes the V4 R2 map and must not be applied directly to V3 or R8. The 36-pin/40-pin mounting arrangement remains open. V3 GNSS is not required for development.
+The preceding table is a cross-variant summary. The following pin-by-pin table describes the V4 R2 map only; the side-by-side J2/J3 comparison is in the Back to back analysis section at the end of this file. The 36-pin/40-pin mounting arrangement remains open. V3 GNSS is not required for development.
 
 ## V4 R2 pin-by-pin table
 
@@ -75,9 +75,54 @@ The user has deferred bridge loads/stages and auxiliary I/O, so do not allocate 
 - Heltec V3.2 schematic and pin map, V4.2 schematic, V4.3 R2 schematic, and V4 R8 4.3.2 schematic/pin map are now included in the cross-variant evidence set. Local copies of the newly supplied V3 and R8 files are stored in their separate References folders.
 
 
+## Back to back analysis
 
+This comparison transcribes the manufacturer pin maps for V3.2, V4 R2 (V4.2/V4.3 sources), and V4 R8 (V4.3.2). V4's two extra 2-pin headers are omitted because the user has said they will not be populated. The `Same?` column describes the published header assignments only: `Yes` means the named signal/function matches; `Partial` means the GPIO/pin is shared but board-specific use or control assignment differs. Neither status confirms a GPIO is available for carrier use across every production revision.
 
+### J2 - right-side 18-pin header
 
+| Pin | Heltec WiFi LoRa 32 V3.2 | Heltec WiFi LoRa 32 V4 R2 | Heltec WiFi LoRa 32 V4 R8 | Same? |
+|---:|---|---|---|---|
+| J2.1 | GND | GND | GND | Yes |
+| J2.2 | 5V | 5V | 5V | Yes |
+| J2.3 | Ve (3.3 V output) | Ve (3.3 V output) | Ve (3.3 V output) | Yes |
+| J2.4 | Ve (3.3 V output) | Ve (3.3 V output) | Ve (3.3 V output) | Yes |
+| J2.5 | U0RXD / GPIO44 / CP2102_TX | U0RXD / GPIO44 | U0RXD / GPIO44 | Partial - V3 connects this UART signal to its CP2102; V4 does not |
+| J2.6 | U0TXD / GPIO43 / CP2102_RX | U0TXD / GPIO43 | U0TXD / GPIO43 | Partial - V3 connects this UART signal to its CP2102; V4 does not |
+| J2.7 | RST / RST_SW | RST / RST_SW | RST / RST_SW | Yes |
+| J2.8 | GPIO0 / USER_SW (pull-up) | GPIO0 / USER_SW (pull-up) | GPIO0 / USER_SW (pull-up) | Yes |
+| J2.9 | GPIO36 / Vext_Ctrl / SPIIO7 / FSPICLK / SUBSPICLK | GPIO36 / Vext_Ctrl / SPIIO7 / FSPICLK / SUBSPICLK | GPIO36 / SPIIO7 / FSPICLK / SUBSPICLK | Partial - Vext_Ctrl moves to GPIO40 on R8 |
+| J2.10 | GPIO35 / LED_Write / SPIIO6 / FSPID / SUBSPID | GPIO35 / LED_Write / SPIIO6 / FSPID / SUBSPID | GPIO35 / SPIIO6 / FSPID / SUBSPID | Partial - LED_Write moves to GPIO46 on R8 |
+| J2.11 | GPIO34 / SPIIO5 / FSPICS0 / SUBSPICS0 | GPIO34 / VGNSS_Ctrl / SPIIO5 / FSPICS0 / SUBSPICS0 | GPIO34 / SPIIO5 / FSPICS0 / SUBSPICS0 | Partial - VGNSS_Ctrl moves to GPIO42 on R8; V3 has no native GNSS interface |
+| J2.12 | GPIO33 / SPIIO4 / FSPIHD / SUBSPIHD | GPIO33 / SPIIO4 / FSPIHD / SUBSPIHD | GPIO33 / SPIIO4 / FSPIHD / SUBSPIHD | Yes |
+| J2.13 | GPIO47 | GPIO47 | GPIO47 | Yes |
+| J2.14 | GPIO48 | GPIO48 | GPIO48 | Yes |
+| J2.15 | GPIO26 / SPICS1 | GPIO26 / SPICS1 | GPIO26 / SPICS1 | Yes |
+| J2.16 | GPIO21 / OLED_RST | GPIO21 / OLED_RST | GPIO21 / OLED_RST | Yes |
+| J2.17 | GPIO20 / U1CTS / ADC2_CH9 / CLK_OUT1 / USB_D+ | GPIO20 / U1CTS / ADC2_CH9 / CLK_OUT1 / USB_D+ | GPIO20 / U1CTS / ADC2_CH9 / CLK_OUT1 / USB_D+ | Yes |
+| J2.18 | GPIO19 / U1RST / ADC2_CH9 / CLK_OUT2 / USB_D- | GPIO19 / U1RST / ADC2_CH9 / CLK_OUT2 / USB_D- | GPIO19 / U1RST / ADC2_CH9 / CLK_OUT2 / USB_D- | Yes |
 
+### J3 - left-side 18-pin header
 
+| Pin | Heltec WiFi LoRa 32 V3.2 | Heltec WiFi LoRa 32 V4 R2 | Heltec WiFi LoRa 32 V4 R8 | Same? |
+|---:|---|---|---|---|
+| J3.1 | GND | GND | GND | Yes |
+| J3.2 | 3V3 | 3V3 | 3V3 | Yes |
+| J3.3 | 3V3 | 3V3 | 3V3 | Yes |
+| J3.4 | GPIO37 / ADC_Ctrl / SUBSPIQ / FSPIQ / SPIDQS | GPIO37 / ADC_Ctrl / SUBSPIQ / FSPIQ / SPIDQS | GPIO37 / SUBSPIQ / FSPIQ / SPIDQS | Partial - ADC_Ctrl is absent on R8 |
+| J3.5 | GPIO46 | GPIO46 (V4.2: FEM_PA; V4.3: released for user applications) | GPIO46 / LED_Write (pull-down) | Partial - board use differs; GPIO46 is masked unavailable by user direction |
+| J3.6 | GPIO45 | GPIO45 | GPIO45 | Yes |
+| J3.7 | GPIO42 / MTMS | GPIO42 / GPS_RST | GPIO42 / VGNSS_Ctrl (pull-up) | Partial - R8 uses this for GNSS power control |
+| J3.8 | GPIO41 / MTDI | GPIO41 / GPS_PPS | GPIO41 / GNSS_PPS | Partial - GNSS signal assignment differs from V3 alternate function |
+| J3.9 | GPIO40 / MTDO | GPIO40 / GPS_Wakeup | GPIO40 / Vext_Ctrl (pull-up) | Partial - R8 uses this for switched external power |
+| J3.10 | GPIO39 / MTCK | GPIO39 / GPS_TX | GPIO39 / GNSS_TX | Partial - GNSS signal assignment differs from V3 alternate function |
+| J3.11 | GPIO38 / SUBSPIWP / FSPIWP | GPIO38 / GPS_RX / SUBSPIWP / FSPIWP | GPIO38 / GNSS_RX / SUBSPIWP / FSPIWP | Partial - GNSS signal assignment differs from V3 alternate function |
+| J3.12 | GPIO1 / TOUCH1 / VBAT_Read / ADC1_CH0 | GPIO1 / TOUCH1 / VBAT_Read / ADC1_CH0 | GPIO1 / TOUCH1 / VBAT_Read / ADC1_CH0 | Yes |
+| J3.13 | GPIO2 / TOUCH2 / ADC1_CH1 | GPIO2 / FEM_EN / TOUCH2 / ADC1_CH1 | GPIO2 / FEM_EN / TOUCH2 / ADC1_CH1 | Partial - FEM_EN is shown on V4 R2/R8 maps, not V3.2 |
+| J3.14 | GPIO3 / TOUCH3 / ADC1_CH2 | GPIO3 / TOUCH3 / ADC1_CH2 | GPIO3 / TOUCH3 / ADC1_CH2 | Yes |
+| J3.15 | GPIO4 / TOUCH4 / ADC1_CH3 | GPIO4 / TOUCH4 / ADC1_CH3 | GPIO4 / TOUCH4 / ADC1_CH3 | Yes |
+| J3.16 | GPIO5 / TOUCH5 / ADC1_CH4 | GPIO5 (V4.2: TOUCH5 / ADC1_CH4; V4.3: PA_CTX) | GPIO5 / PA_CTX (pull-down) / TOUCH5 / ADC1_CH4 | Partial - GPIO5 role changes across revisions; reserve it |
+| J3.17 | GPIO6 / TOUCH6 / ADC1_CH5 | GPIO6 / TOUCH6 / ADC1_CH5 | GPIO6 / TOUCH6 / ADC1_CH5 | Yes |
+| J3.18 | GPIO7 / TOUCH7 / ADC1_CH6 | GPIO7 / VFEM_Ctrl / TOUCH7 / ADC1_CH6 | GPIO7 / VFEM_Ctrl (pull-up) / TOUCH7 / ADC1_CH6 | Partial - VFEM_Ctrl is shown on V4 R2/R8 maps, not V3.2 |
 
+The V3.2 schematic/pin map, V4.2 and V4.3 R2 sources, and V4 R8 4.3.2 schematic/pin map are indexed in the [Evidence and limitations](#evidence-and-limitations) section. The V4 R2 column preserves revision differences instead of implying one fixed pin map for every R2 board.
