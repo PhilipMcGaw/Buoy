@@ -6,8 +6,8 @@ Reference notes for evaluating the WIZnet WIZ820io module (RS Stock No. 758-1032
 
 | Document | Source | Notes |
 |---|---|---|
-| W5200 Datasheet v1.2.6 | [RS Online PDF](https://docs.rs-online.com/b59d/0900766b810f305a.pdf) | Chip-level electrical, SPI, and TCP/IP controller details. |
-| WIZ820io User Manual v1.0 | [RS Online PDF](https://docs.rs-online.com/5632/0900766b810f36ab.pdf) | Module pinout, dimensions, connector pitch, reset timing, and module-level functions. |
+| [W5200 Datasheet v1.2.6.pdf](W5200%20Datasheet%20v1.2.6.pdf) | [RS Online PDF](https://docs.rs-online.com/b59d/0900766b810f305a.pdf) | Chip-level electrical, SPI, and TCP/IP controller details. |
+| [WIZ820io User Manual v1.0.pdf](WIZ820io%20User%20Manual%20v1.0.pdf) | [RS Online PDF](https://docs.rs-online.com/5632/0900766b810f36ab.pdf) | Module pinout, dimensions, connector pitch, reset timing, and module-level functions. |
 | RS product listing, stock 758-1032 | [WIZ820io Networking Module](https://uk.rs-online.com/web/p/networking-modules/7581032) | RS identifies the product as WIZ820io based on W5200, with integrated RJ45 MAG-JACK and 3.3 V supply. |
 | WIZnet lifecycle and support notice | [WIZ820io product page](https://docs.wiznet.io/Product/Modules/Ethernet-Module/wiz820io) | WIZnet says the module is not recommended for new designs and technical support has ended. |
 | WIZnet driver repository | [ioLibrary_Driver](https://github.com/Wiznet/ioLibrary_Driver) | Repository lists W5200 support; this conflicts with the WIZ820io product-page statement that W5200 is not supported by ioLibrary. Verify against the selected firmware stack. |
@@ -23,4 +23,4 @@ Reference notes for evaluating the WIZnet WIZ820io module (RS Stock No. 758-1032
 
 ## Local file status
 
-The RS Online PDFs are linked above but were not downloaded into this folder. Direct HTTPS downloads from the execution environment failed because Windows could not complete the certificate revocation check. Certificate validation was not disabled. The source links and extracted reference details are retained here pending a verified local copy.
+Both PDFs are stored in this folder under descriptive filenames. Their filenames were matched to the RS Online source URLs above.
