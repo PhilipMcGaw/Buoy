@@ -97,13 +97,13 @@ The boundaries below organise the power discussion but are not a source-selectio
 | Domain / source boundary | Role | Status / unresolved details |
 |---|---|---|
 | Field input | Poka-Yoke two-wire input accepting 5-24 V DC or 24 V AC at 50-60 Hz with either wire orientation; rectification, smoothing, and hold-up are required. Use up to 48 V peak before 5 V regulation as the design assumption. | Input current/power rating, AC tolerance, transient envelope, hold-up time, EMI filtering, and source selection remain open. Mains conversion stays external. |
-| Bench input | 5 V DC PSU for development | Input path and safe relationship to Heltec USB-C power are unresolved; prevent unintended back-feed between the carrier and Heltec USB source. |
+| Bench input | Minimum 10 V DC PSU for development | The user raised the bench minimum to 10 V DC so an input bridge need not preserve regulation headroom from a 5 V supply. Input path and safe relationship to Heltec USB-C power remain unresolved; prevent unintended back-feed between the carrier and Heltec USB source. |
 | Solar / cell | Solar plus Li-ion cell source for installed use; V4 host supports the relevant Heltec interfaces | Cell chemistry/count, charge controller interface, panel range, protection, source priority, and V3 exclusion remain open. |
 | Conditioned system rail | Regulated carrier/Heltec rail after input conditioning | Nominal voltage, topology, load allocation, and interaction with module 5 V/3V3 pins require circuit design. |
 | External-device rail | 5.2 V DC for RS-485 devices; accept conditioned external PSU input and boost cell source as needed | Combined PCB and all RS-485 transducers are limited to 500 mA at 5 V DC (2.5 W). Clarify allocation and ensure conversion losses fit the whole-system budget. |
 | Heltec 3V3 | Logic supply for the selected 3.3 V RS-485 transceiver and direct microSD interface | Source (module 3V3 versus carrier regulation), peak-current budget, and back-power conditions remain to be resolved. |
 
-Keep any high-voltage/raw input, conditioned system rail, Heltec logic rail, and external 5.2 V rail as distinct schematic net classes/domains. Do not assume simultaneous operation of mains-derived AC input, bench supply, solar, cell, and USB until source arbitration is defined.
+Keep any high-voltage/raw input, conditioned system rail, Heltec logic rail, and external 5.2 V rail as distinct schematic net classes/domains. Do not assume simultaneous operation of mains-derived AC input, bench supply, solar, cell, and USB until source arbitration is defined. The user proposed placing a bridge rectifier after the input TVS pair and before the reverse-polarity MOSFET shown in the discussion sketch. This is a topology proposal only: after a bridge, the MOSFET's reverse-polarity role may be redundant and must be reviewed. A wide-input switching regulator may replace the example TLF80511TF; no part is selected. See [Input power discussion](Input%20Power%20Discussion.md) for the annotated sketch review. The field-input 5 V DC lower limit remains distinct from the 10 V DC bench minimum and still needs a compatible regulation path.
 
 ## Proposed functional sheet hierarchy
 
@@ -135,7 +135,7 @@ No separate GNSS circuit sheet is proposed because the receiver uses the Heltec'
 3. Decide whether to preserve the Heltec OLED when using GPIO17/18 for V4-only functions.
 4. Select the Ethernet module/interface path and resolve the five-common-GPIO resource shortfall with Ethernet and microSD included.
 5. Confirm whether the proposed RS-485 GPIO4/6/26 and NeoPixel GPIO47 mapping is acceptable as a candidate pending exact-revision proof; GPIO48 remains reserve.
-6. Define power-source arbitration boundaries, especially bench/carrier 5 V versus Heltec USB-C, and how external 5.2 V load fits the combined 500 mA cap.
+6. Define power-source arbitration boundaries, especially bench/carrier input versus Heltec USB-C, and how the external 5.2 V load fits the combined 500 mA cap. Resolve how the field-input 5 V DC lower bound is supported alongside the 10 V DC bench minimum.
 7. Confirm operating microSD interface mode and whether SPI bus sharing with Ethernet is desired once both module interfaces are known.
 
 After review, update the architecture and cross-variant allocation tables with approved choices and return for engineering approval. Do not freeze resource assignments or start detailed circuit/schematic work until the Phase 2 decisions are approved.
