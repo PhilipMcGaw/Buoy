@@ -135,3 +135,17 @@ The V4.2 and V4 R8 schematics show two additional 2-pin headers (P4 and P5), car
 |---|---|---|---|---|---|
 | GPIO15 / GPIO16 | No equivalent top 2-pin header | GPIO15 / GPIO16 | GPIO15 / GPIO16 | V4-only header pair; no OLED signal shown on these GPIOs in the V4 pin map | V4-specific functions permitted; populate P4/P5 on V4. No V3 support required; function TBD. |
 | GPIO17 / GPIO18 | No equivalent top 2-pin header | GPIO17 / GPIO18 | GPIO17 / GPIO18 | V4-only header pair; shared with OLED_SDA / OLED_SCL on the V4 pin maps | V4-specific functions permitted only with OLED bus sharing accounted for; populate P4/P5 on V4. No V3 support required; function TBD. |
+
+## Initial common-function GPIO proposal - not frozen
+
+The following is a resource-allocation proposal for review, not a confirmed assignment. GPIO4, GPIO6, GPIO26, GPIO47 and GPIO48 are exposed on the reviewed V3.2, V4 R2 and V4 R8 pin maps without an identified onboard function, but exact production-revision coverage is still pending. Do not treat the proposed signals as available for schematic or PCB implementation until that evidence gap is closed.
+
+| Proposed GPIO | Function | Why it is in the first-pass proposal | Status / constraint |
+|---:|---|---|---|
+| GPIO4 | RS-485 UART TX | Candidate common pin for the transceiver's driver input | Provisional; verify across exact supported board revisions and check boot/reset behaviour. |
+| GPIO6 | RS-485 UART RX | Candidate common pin for the transceiver's receiver output | Provisional; verify across exact supported board revisions. |
+| GPIO26 | RS-485 direction control (DE and /RE tied together) | Allows software-controlled 2-wire half-duplex direction with one GPIO | Provisional; assumes the selected 3.3 V transceiver exposes compatible DE and /RE controls. |
+| GPIO47 | NeoPixel data | Keeps the status LED data signal on a common header pin so V3 can support status indication | Provisional; verify across exact supported board revisions and check signal-level/power compatibility during circuit design. |
+| GPIO48 | Unallocated reserve | Retain one screened common candidate for later needs | Not assigned. |
+
+This draft uses four of the five screened common candidates for RS-485 and the required common status-LED function. microSD and the Ethernet module are not assigned yet. A shared SPI bus could reduce pin use if both interfaces use SPI, but each device still needs its own chip-select and the module host interface is not selected. The four V4-only header GPIOs provide a separate option for functions that do not need to operate during V3 development; GPIO17/18 remain OLED-shared. The next allocation step depends on whether microSD must operate on V3 as well as V4.

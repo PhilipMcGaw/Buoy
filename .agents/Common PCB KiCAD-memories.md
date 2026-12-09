@@ -12,6 +12,7 @@
 ### 2026-12-09
 
 - **V4 auxiliary GPIO headers:** The user confirmed P4/P5, the two additional 2-pin headers on V4 modules, will be populated. GPIO15/16/17/18 may therefore support V4-specific functions that are not required on V3. GPIO17/18 share the V4 OLED SDA/SCL bus, so any use must account for that connection. Record the allocation in [GPIO conflicts and assignments](../Common%20PCB%20KiCAD/GPIO%20conflicts%20and%20assignments.md). The V3 common-header availability rule continues to apply to J2/J3 functions.
+- **Initial GPIO allocation proposal:** A non-frozen draft in the GPIO record proposes GPIO4/6/26 for RS-485 TX/RX/direction and GPIO47 for NeoPixel data, leaving GPIO48 unallocated. These are still screened candidates only; exact production-revision availability is unverified. microSD and Ethernet remain unallocated. Resolve whether microSD must work on V3 before finishing the common resource map.
 
 ### 2026-12-08
 
