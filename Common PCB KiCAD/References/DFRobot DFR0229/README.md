@@ -1,6 +1,6 @@
 # DFRobot DFR0229 microSD module
 
-Evaluation note for RS Stock No. 216-3754, manufacturer part DFR0229.
+Historical evaluation note for RS Stock No. 216-3754, manufacturer part DFR0229. The user later rejected this module in favour of a Würth WR-CRD microSD socket. This folder is retained for decision history and source provenance; DFR0229 is not an active candidate.
 
 ## Sources
 
