@@ -162,10 +162,10 @@ The preferred candidate is the Würth Elektronik WR-CRD 8-way horizontal push-pu
 
 In SPI mode, the card uses CLK, CMD/MOSI, DAT0/MISO, and DAT3/chip-select; the separate detect switch can use an additional GPIO if retained. SPI vs SDMMC mode, the need for logging on V3, and firmware/card compatibility up to 32 GB remain open. No GPIO assignment is frozen.
 
-The manufacturer's recommended SMT footprint is fine pitch, and the RS listing gives 0.9 mm pitch, below the earlier 1.27 mm connector pitch minimum. Compare similar compatible sockets to find one that meets the assembly constraint; do not assume hand solderability for the Würth candidate. The DFRobot DFR0229 5 V module was rejected by user direction and is no longer an active candidate; see the [historical DFR0229 reference note](References/DFRobot%20DFR0229/README.md).
+The manufacturer's recommended SMT footprint is fine pitch, and the RS listing gives 0.9 mm pitch. The user has approved microSD card-holder contact pitch below 1.27 mm as a specific assembly exception; this does not apply to other components. The DFRobot DFR0229 5 V module was rejected by user direction and is no longer an active candidate; see the [historical DFR0229 reference note](References/DFRobot%20DFR0229/README.md).
 
 
-Molex part 47219-2001 is an evaluated alternative. Molex describes it as an 8-contact, 1.10 mm-pitch, surface-mount hinged microSD socket with no card-detect switch. The pitch is below the 1.27 mm assembly constraint; see the [Molex product page](https://www.molex.com/en-us/products/part-detail/0472192001) and [sales drawing](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/472/47219/472192001_sd.pdf?inline). It is not a confirmed compliant replacement.
+Molex part 47219-2001 is an evaluated alternative. Molex describes it as an 8-contact, 1.10 mm-pitch, surface-mount hinged microSD socket with no card-detect switch. Its pitch is permitted by the user-approved microSD card-holder exception; see the [Molex product page](https://www.molex.com/en-us/products/part-detail/0472192001) and [sales drawing](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/472/47219/472192001_sd.pdf?inline). Confirm whether the absence of card detect is acceptable.
 
 ### Adafruit 4682 microSD breakout module
 
