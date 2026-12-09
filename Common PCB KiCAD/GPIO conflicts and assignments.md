@@ -165,7 +165,7 @@ In SPI mode, the card uses CLK, CMD/MOSI, DAT0/MISO, and DAT3/chip-select; the s
 The manufacturer's recommended SMT footprint is fine pitch, and the RS listing gives 0.9 mm pitch. The user has approved microSD card-holder contact pitch below 1.27 mm as a specific assembly exception; this does not apply to other components.
 
 
-Molex part 47219-2001 is an evaluated alternative. Molex describes it as an 8-contact, 1.10 mm-pitch, surface-mount hinged microSD socket with no card-detect switch. Its pitch is permitted by the user-approved microSD card-holder exception; see the [Molex product page](https://www.molex.com/en-us/products/part-detail/0472192001) and [sales drawing](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/472/47219/472192001_sd.pdf?inline). Confirm whether the absence of card detect is acceptable.
+Molex part 47219-2001 is an evaluated alternative. Molex describes it as an 8-contact, 1.10 mm-pitch, surface-mount hinged microSD socket with no card-detect switch. Its pitch is permitted by the user-approved microSD card-holder exception; see the [Molex reference note](References/Molex%2047219-2001%20microSD%20Card%20Holder/README.md). Confirm whether the absence of card detect is acceptable.
 
 ### Adafruit 4682 microSD breakout module
 

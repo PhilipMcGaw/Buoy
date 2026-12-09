@@ -9,7 +9,6 @@ Preferred candidate for the Common PCB project: WR-CRD horizontal push-push micr
 | [Würth Elektronik datasheet](https://www.we-online.com/components/products/datasheet/693071030811.pdf) | Dimensions, recommended SMT land pattern, pin assignments, card-detect switch, and ratings. |
 | [Würth Elektronik product catalogue](https://www.we-online.com/en/components/products/em/connectors/input_output_connectors) | Product family, production status, and downloadable KiCad/library resources. |
 | [RS Online product listing](https://uk.rs-online.com/web/p/memory-card-connectors/2019071) | RS identifies stock number 201-9071 and MPN 693071030811; lists 0.9 mm pitch. |
-| [Molex 47219-2001 product page](https://www.molex.com/en-us/products/part-detail/0472192001) and [sales drawing](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/472/47219/472192001_sd.pdf?inline) | Evaluated alternative: 8 contacts, hinged, 1.10 mm pitch, SMT, and no card-detect switch. |
 
 ## Project notes
 
@@ -20,5 +19,3 @@ Preferred candidate for the Common PCB project: WR-CRD horizontal push-push micr
 - SPI mode uses CLK, CMD/MOSI, DAT0/MISO, and DAT3/chip-select. Card-detect can use a separate ESP GPIO. SPI vs SDMMC mode is not yet selected.
 - RS lists 0.9 mm pitch. The user has explicitly allowed microSD card-holder contact pitch to deviate below 1.27 mm; the general 1.27 mm minimum remains for other connectors/components.
 - microSD up to 32 GB is a system requirement. Confirm the selected card, formatting, and firmware/library support during implementation. Whether microSD must work during V3 development remains open.
-- Molex 47219-2001 is an evaluated alternative socket. Its 1.10 mm termination pitch is permitted by the user-approved card-holder pitch exception; it has no detect switch.
-`n
