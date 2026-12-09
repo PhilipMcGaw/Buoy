@@ -9,6 +9,10 @@
 
 ## Dated decisions and context
 
+### 2026-12-09
+
+- **V4 auxiliary GPIO headers:** The user confirmed P4/P5, the two additional 2-pin headers on V4 modules, will be populated. GPIO15/16/17/18 may therefore support V4-specific functions that are not required on V3. GPIO17/18 share the V4 OLED SDA/SCL bus, so any use must account for that connection. Record the allocation in [GPIO conflicts and assignments](../Common%20PCB%20KiCAD/GPIO%20conflicts%20and%20assignments.md). The V3 common-header availability rule continues to apply to J2/J3 functions.
+
 ### 2026-12-08
 
 - **Controller support scope:** the user has confirmed support for WiFi LoRa 32 V3, V4 R2 and V4 R8, and has a V3 board available for development. V3 development provision is desired for RS-485; V3 need not support or validate Ethernet or solar/battery interfaces. V3 development does not require a GNSS interface. V3 is useful for development on common ESP32-S3/SX1262 functions, but it is not established as interchangeable or drop-in equivalent: it has a 36-pin interface, different MCU memory, CP2102 USB-UART, and no native GNSS or solar connector. Treat V3 test results as evidence only for verified common signals and behaviours; do not use them to validate V4-specific GNSS, power, USB, or mechanical behaviour. The supplied image depicts the V4 R2 OLED/GNSS form; keep the variant references separate and do not assume pin compatibility.

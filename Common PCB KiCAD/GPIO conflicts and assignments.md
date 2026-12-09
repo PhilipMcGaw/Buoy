@@ -1,6 +1,6 @@
 # Heltec WiFi LoRa 32 GPIO conflicts and cross-variant availability
 
-Scope: Phase 1 evidence table, not a carrier GPIO allocation. The user has confirmed carrier support for WiFi LoRa 32 V3, V4 R2 and V4 R8. The supplied product image depicts the V4 R2 OLED/GNSS form. User requirement: a GPIO may be considered available only when its availability is guaranteed across every in-scope model and hardware revision. If evidence does not establish common availability, treat the pin as unavailable; variant-specific spare pins are not candidates. GPIO46 is masked unavailable by user direction. GNSS use is confirmed; V3 has no native GNSS connector, and the V4 R2/R8 connector pin maps differ. Do not freeze a pin assignment until matching sources have been checked across the full scope.
+Scope: Phase 1 evidence table, not a carrier GPIO allocation. The user has confirmed carrier support for WiFi LoRa 32 V3, V4 R2 and V4 R8. The supplied product image depicts the V4 R2 OLED/GNSS form. User requirement: a GPIO may be considered available only when its availability is guaranteed across every in-scope model and hardware revision. For the common J2/J3 interface, if evidence does not establish availability across the in-scope boards and revisions, treat the pin as unavailable. User-approved exception: the four GPIOs on V4-only auxiliary headers (GPIO15/16/17/18) may be used for functions not required on V3; GPIO17/18 share the V4 OLED bus and that conflict must be addressed. GPIO46 is masked unavailable by user direction. GNSS use is confirmed; V3 has no native GNSS connector, and the V4 R2/R8 connector pin maps differ. Do not freeze a pin assignment until matching sources have been checked across the full scope.
 
 ## GNSS connector information
 
@@ -77,7 +77,7 @@ The user has deferred bridge loads/stages and auxiliary I/O, so do not allocate 
 
 ## Back to back analysis
 
-This comparison transcribes the manufacturer pin maps for V3.2, V4 R2 (V4.2/V4.3 sources), and V4 R8 (V4.3.2). The V4 auxiliary 2-pin headers are listed separately below; the user has said these headers will not be populated. The `Common status / function allocation` column is the running allocation ledger: candidate rows are not free until exact production revisions are verified; once confirmed, replace the candidate status with the assigned function. The `Same?` column describes the published header assignments only: `Yes` means the named signal/function matches; `Partial` means the GPIO/pin is shared but board-specific use or control assignment differs. Neither status confirms a GPIO is available for carrier use across every production revision.
+This comparison transcribes the manufacturer pin maps for V3.2, V4 R2 (V4.2/V4.3 sources), and V4 R8 (V4.3.2). The V4 auxiliary 2-pin headers are listed separately below. The user has confirmed that these headers will be populated when using V4 modules, allowing V4-specific functions on their four GPIOs; V3 has no equivalent headers and does not need to support those functions. The `Common status / function allocation` column is the running allocation ledger: candidate rows are not free until exact production revisions are verified; once confirmed, replace the candidate status with the assigned function. The `Same?` column describes the published header assignments only: `Yes` means the named signal/function matches; `Partial` means the GPIO/pin is shared but board-specific use or control assignment differs. Neither status confirms a GPIO is available for carrier use across every production revision.
 
 ### J2 - right-side 18-pin header
 
@@ -129,9 +129,9 @@ The V3.2 schematic/pin map, V4.2 and V4.3 R2 sources, and V4 R8 4.3.2 schematic/
 
 ### Additional V4 2-pin headers
 
-The V4.2 and V4 R8 schematics show two additional 2-pin headers (P4 and P5). The pin maps show the following GPIO pairs. V3.2 has no equivalent top 2-pin headers. These V4 headers are not populated, per user direction.
+The V4.2 and V4 R8 schematics show two additional 2-pin headers (P4 and P5), carrying GPIO15/16 and GPIO17/18. The pin maps show GPIO17 and GPIO18 also serve the onboard OLED SDA/SCL signals. V3.2 has no equivalent top 2-pin headers. Populate P4/P5 when using a V4 module; these V4-only signals may be used for functions not required on V3. GPIO17/18 are shared with the OLED bus and are therefore conditional on the OLED interface being unused or otherwise accommodated.
 
 | Header GPIO pair | Heltec WiFi LoRa 32 V3.2 | Heltec WiFi LoRa 32 V4 R2 | Heltec WiFi LoRa 32 V4 R8 | Notes | Common status / function allocation |
 |---|---|---|---|---|---|
-| GPIO15 / GPIO16 | No equivalent top 2-pin header | GPIO15 / GPIO16 | GPIO15 / GPIO16 | V4 R2 pin map labels GPIO15 as OLED_SDA and GPIO16 as OLED_SCL | No - V4 headers unpopulated; no matching V3 header. |
-| GPIO17 / GPIO18 | No equivalent top 2-pin header | GPIO17 / GPIO18 | GPIO17 / GPIO18 | Separate 2-pin header pair | No - V4 headers unpopulated; no matching V3 header. |
+| GPIO15 / GPIO16 | No equivalent top 2-pin header | GPIO15 / GPIO16 | GPIO15 / GPIO16 | V4-only header pair; no OLED signal shown on these GPIOs in the V4 pin map | V4-specific functions permitted; populate P4/P5 on V4. No V3 support required; function TBD. |
+| GPIO17 / GPIO18 | No equivalent top 2-pin header | GPIO17 / GPIO18 | GPIO17 / GPIO18 | V4-only header pair; shared with OLED_SDA / OLED_SCL on the V4 pin maps | V4-specific functions permitted only with OLED bus sharing accounted for; populate P4/P5 on V4. No V3 support required; function TBD. |
