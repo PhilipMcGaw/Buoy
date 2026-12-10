@@ -13,6 +13,7 @@ The user-supplied prompt is the design baseline, updated by later explicit user 
 |---|---|---|
 | KiCad version | Use the latest stable KiCad release; as of 2026-12-09 this is KiCad 10.0.8. | Confirmed; recheck for a newer stable release before design work begins |
 | Electrical supply boundary | Power the PCB through an external supply; no direct mains connection to the PCB. | External-supply boundary confirmed; define input and source-selection details for the listed DC/AC, battery and solar paths |
+| Heltec Vext output | Vext at JP4.3/JP4.4 is available as a voltage output for carrier use | User-confirmed availability; voltage, current capacity, switch control, and V4 R2/R8 behavior require verification before assigning loads |
 | Controller | Carrier support for Heltec WiFi LoRa 32 V4 R2 and V4 R8 only; retain onboard Wi-Fi and LoRa. V3 is out of scope. | V4 R2/R8 support confirmed; exact supported hardware revisions and physical/electrical differences remain to be verified |
 | Applications | Smart buoy, LoRa-to-Internet bridge, and general instrumentation/robotics/ROV/embedded control | Confirmed intended applications |
 | Wi-Fi / Ethernet | Wi-Fi required for buoy; provide Ethernet through a module for the first iteration | Wi-Fi and module-based Ethernet direction confirmed; Ethernet module and carrier interface unresolved |
