@@ -61,8 +61,8 @@ All entries below are proposals or screened candidates, not confirmed allocation
 | RS-485 DE/RE direction | GPIO26 | Common V3/V4 candidate | Draft only; require disabled state during reset and before firmware configures the pin. A single direction signal is proposed for half-duplex control; transceiver timing remains circuit/firmware work. |
 | Status pixel data | GPIO47 | Common V3/V4 candidate | Draft only; verify all revisions and ensure the LED interface does not drive the ESP pin during reset. Pixel count and power remain open. |
 | Common reserve | GPIO48 | Common V3/V4 candidate | Keep unassigned in this proposal; availability still requires revision proof. |
-| Ethernet / microSD | No GPIO assignment proposed | Likely V4-capable functions; microSD V3 requirement unresolved | Current common candidate budget is insufficient for this with the draft RS-485 and status allocations. See resource-fit analysis below. |
-| V4-only GPIOs | GPIO15/16 first; GPIO17/18 conditional | V4 only | Do not assign GPIO17/18 until the OLED sharing is resolved. The four pins may be used only for functions not required on V3. |
+| Ethernet / microSD | Shared SPI is preferred for the two devices; signal pins remain unassigned | Ethernet is development-only on WIZ820io; V3 microSD is preferred if practical, not a hard compatibility requirement | Requires SCLK, MOSI, MISO and separate CS for the card and Ethernet (five GPIO signals). This does not fit the screened common pool after RS-485 and status LED candidates are reserved. |
+| V4-only GPIOs | GPIO15/16 available as V4-only candidates; GPIO17/18 conditional | V4 only | P4/P5 are DNP for V3. GPIO17/18 cannot be treated as free while the OLED shares that bus. |
 | Mechanical card detect | No GPIO | All variants | Not required: firmware will probe the card at power-up, and powered card removal is not expected. |
 
 ### Resource-fit analysis
@@ -71,11 +71,29 @@ The preliminary V3/common allocation uses four candidate common GPIOs: three for
 
 V4 P4/P5 add four GPIOs only for V4-specific functions, but GPIO17/18 share the OLED bus. If those two pins cannot be repurposed without disrupting the OLED, GPIO15/16 alone do not close the remaining SPI resource gap. No pin map should be frozen until the team selects a resource strategy and verifies production-revision availability.
 
+### Functional resource map proposal
+
+This is a pin-function proposal only; it does not define connector placement or physical layout. Common assignments are screened candidates until exact supported board revisions are verified.
+
+| Function | Candidate GPIO/function | Scope | Map status |
+|---|---|---|---|
+| RS-485 transmit | GPIO4, UART TX | Common V3/V4 | Candidate; confirm revision coverage and boot/reset state. |
+| RS-485 receive | GPIO6, UART RX | Common V3/V4 | Candidate; confirm revision coverage. |
+| RS-485 direction | GPIO26, transceiver DE and /RE control | Common V3/V4 | Candidate; hardware must hold the bus driver disabled through reset and firmware start-up. |
+| Status pixels | GPIO47, one-wire pixel data | Common V3/V4 | Candidate; firmware must enforce a per-pixel brightness cap below full output. |
+| Common reserve | GPIO48 | Common V3/V4 | Keep unassigned in the first-pass map. |
+| Shared Ethernet/microSD SPI | GPIO15=SCLK, GPIO16=MOSI, GPIO17=MISO, GPIO18=WIZ820io CS, GPIO48=microSD CS (illustrative only) | V4 only; GPIO15/16/17/18 are on P4/P5, which are DNP for V3 | Uses all four V4-only pins and gives GPIO48 a V4-only microSD function on the common header. Requires GPIO17/18 to be electrically freed from the OLED. If the 2x18 functional map must remain identical on V3 and V4, this mapping is not acceptable. No GPIO remains for WIZ820io controls. |
+| WIZ820io control | PWDN held low; nRESET shared with Heltec reset; nINT unconnected | V4 development function | Candidate no-GPIO approach only. Verify normal-mode strapping, reset timing, and whether firmware can poll without nINT before adopting. |
+| V3 microSD development | Temporary direct-wired SPI on alternate GPIOs while V3 is standalone | Development only; not the common carrier map | Could allow SD driver development without assigning carrier pins to SD on V3, but would not test simultaneous carrier operation. V3 card use remains a preference, not a hard compatibility requirement. |
+| V4-only auxiliary signals | GPIO15/16; GPIO17/18 only if OLED use is resolved | V4 only; P4/P5 DNP for V3 | Candidate resources for V4-only functions. |
+
+Under this proposal the common map carries RS-485 and status indication, with GPIO48 reserved. V3 microSD cannot be added to those common functions using the screened pins. For V4, an illustrative shared SPI map can use P4/P5 plus GPIO48, but it makes GPIO48's function variant-specific, requires the OLED-shared pair to be electrically freed, and leaves no spare GPIO. The proposed WIZ820io no-GPIO control handling also needs hardware verification. These are open decisions, not frozen assignments.
+
 Options to evaluate before architecture approval:
 
-1. Assess whether the desired microSD support during V3 code development fits the verified shared GPIO budget. V3 support is preferred for development if practical, but is not yet a hard carrier compatibility requirement. If it cannot fit, propose the trade-off for approval; excluding V3 alone does not close the current V4 SPI pin budget.
-2. Decide whether the V4 OLED may be disabled or electrically isolated to make GPIO17/18 available for V4-only functions.
-3. Check WIZ820io host/control-line requirements and whether reset or power-down can be shared or held inactive without consuming unnecessary GPIOs; keep its development-only status explicit.
+1. Decide whether temporary direct-wired microSD testing on a standalone V3 is sufficient for SD driver development, while the common carrier allocation prioritises RS-485 and status indication, or whether V3 microSD must work on the carrier. The latter requires another resource strategy; V3 carrier microSD is not a hard compatibility requirement today.
+2. Decide whether GPIO17/18 may be electrically freed from the V4 OLED for the illustrative V4 SPI map. Also decide whether a V4-only microSD chip-select on common-header GPIO48 is acceptable, or whether the J2/J3 function map must stay identical on V3 and V4.
+3. Verify whether WIZ820io PWDN can be held low, nRESET can share Heltec reset, and nINT can be left unconnected without consuming GPIOs; the manual documents PWDN low as normal mode and reset timing. Keep this as a proposal until hardware requirements are checked.
 4. Complete exact-revision schematic review for any additional usable GPIO, without weakening the user's all-supported-revisions availability rule for common functions.
 
 No GPIO resource strategy is selected by this draft. The development Ethernet module choice is recorded below; it does not resolve the GPIO budget.
