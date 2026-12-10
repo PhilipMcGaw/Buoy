@@ -4,9 +4,9 @@ Scope: Phase 1 evidence table and checked, provisional carrier GPIO allocation. 
 
 ## GNSS connector information
 
-V4 R2 uses an underside 1.25 mm, 8-way GNSS connector. The V4 R2 pin map lists: pin 1 GND; pin 2 GPIO34 / VGNSS_Ctrl; pin 3 3V3; pin 4 GPIO39 / GNSS_TX; pin 5 GPIO38 / GNSS_RX; pin 6 GPIO40 / GNSS_Wake; pin 7 GPIO41 / GNSS_PPS; pin 8 GPIO42 / GNSS_RST. Confirm orientation and exact accessory mating details from the board/accessory drawings.
+V4 R2 uses a Heltec-defined underside 1.25 mm, 8-way GNSS connector, and the user confirms the GNSS module comes with the V4. The V4 R2 pin map lists: pin 1 GND; pin 2 GPIO34 / VGNSS_Ctrl; pin 3 3V3; pin 4 GPIO39 / GNSS_TX; pin 5 GPIO38 / GNSS_RX; pin 6 GPIO40 / GNSS_Wake; pin 7 GPIO41 / GNSS_PPS; pin 8 GPIO42 / GNSS_RST. These are Heltec-side wiring references; the carrier does not need a separate GNSS interface. Confirm physical clearance/mounting only if the GNSS-equipped module is fitted.
 
-V4 R8 also has an 8-way GNSS interface, but its map changes pin 2 to GPIO42 / VGNSS_Ctrl and removes GNSS_RST from pin 8. For V4 R2/R8, GNSS is interfaced through the second board header; verify the header and control-pin mapping per variant. No separate carrier-side GNSS connector is needed. The exact receiver model is not fixed; Heltec lists the L76K as one compatible example ([manufacturer source](https://heltec.org/project/l76-gnss-module/)).
+V4 R8 also has a Heltec-defined 8-way GNSS interface, but its map changes pin 2 to GPIO42 / VGNSS_Ctrl and removes GNSS_RST from pin 8. The user confirms the GNSS module comes with the V4. These variant pin differences document Heltec's own module wiring and do not require carrier GPIO allocation or a separate carrier connector. Confirm physical clearance/mounting only if the GNSS-equipped module is fitted.
 
 ## Cross-variant comparison
 
