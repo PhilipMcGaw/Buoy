@@ -1,6 +1,6 @@
 # Heltec WiFi LoRa 32 GPIO conflicts and cross-variant availability
 
-Scope: Phase 1 evidence table and provisional carrier GPIO allocation. Current support is WiFi LoRa 32 V4 R2 and V4 R8 only; the user removed V3 support on 2026-12-10. The supplied product image depicts the V4 R2 OLED/GNSS form. A GPIO may be considered available for shared use only when availability is guaranteed across both supported variants and every included hardware revision. P4/P5 GPIO15/16/17/18 are available on both V4 variants; GPIO17/18 also share the OLED bus and that conflict must be addressed. GPIO46 is unavailable by user direction. GNSS use is confirmed; V4 R2/R8 connector pin maps differ. Do not freeze a pin assignment until matching sources have been checked across the full scope.
+Scope: Phase 1 evidence table and checked, provisional carrier GPIO allocation. Current support is WiFi LoRa 32 V4 R2 and V4 R8 only; the user removed V3 support on 2026-12-10. The supplied product image depicts the V4 R2 OLED/GNSS form. The current source check covers V4 R2 V4.2 and V4.3 and V4 R8 V4.3.2. A GPIO may be considered available for shared use only when availability is guaranteed across both supported variants and every included hardware revision. P4/P5 GPIO15/16/17/18 are available on both V4 variants; GPIO17/18 also share the OLED bus and that conflict must be addressed. GPIO46 is unavailable by user direction. GNSS use is confirmed; V4 R2/R8 connector pin maps differ. Confirm exact supported production revisions before freezing the allocation.
 
 ## GNSS connector information
 
@@ -26,9 +26,9 @@ The preceding table records available variant evidence; V3 is excluded from curr
 | 1 | J3 pin 12 | VBAT_Read; ADC1_CH0 | Onboard battery sensing | Reserved |
 | 2 | J3 pin 13 | FEM_EN | LoRa front-end control | Reserved |
 | 3 | J3 pin 14 | ADC1_CH2, TOUCH3 | ESP32-S3 strapping pin; preserve reset level | Exclude from initial candidate pool |
-| 4 | J3 pin 15 | ADC1_CH3, TOUCH4 | No additional board function shown in provided map; revision schematic still needs check | Unavailable pending proof of common availability across all in-scope revisions |
+| 4 | J3 pin 15 | ADC1_CH3, TOUCH4 | No onboard assignment identified in reviewed V4.2/V4.3 R2 and V4.3.2 R8 schematics | Checked common candidate; confirm exact included production revisions |
 | 5 | J3 pin 16 | V3/V4.2 R2: ADC1_CH4, TOUCH5; V4.3 R2/R8: PA_CTX/FEM control | Role changes across supported variants/revisions | Reserved across variants/revisions |
-| 6 | J3 pin 17 | ADC1_CH5, TOUCH6 | No additional board function shown in provided map; revision schematic still needs check | Unavailable pending proof of common availability across all in-scope revisions |
+| 6 | J3 pin 17 | ADC1_CH5, TOUCH6 | No onboard assignment identified in reviewed V4.2/V4.3 R2 and V4.3.2 R8 schematics | Checked common candidate; confirm exact included production revisions |
 | 7 | J3 pin 18 | VFEM_Ctrl | LoRa front-end power/control | Reserved |
 | 8–14 | Internal LoRa interface | LoRa NSS/SCK/MOSI/MISO/RST/BUSY/DIO1 | Required by onboard radio; not spare resources for carrier peripherals | Reserved |
 | 17 | OLED connection | OLED_SDA | Onboard display bus | Reserved |
@@ -36,7 +36,7 @@ The preceding table records available variant evidence; V3 is excluded from curr
 | 19 | J2 pin 18 | USB_D− / USB Serial-JTAG | Native USB-C service interface | Reserved for service USB |
 | 20 | J2 pin 17 | USB_D+ / USB Serial-JTAG | Native USB-C service interface | Reserved for service USB |
 | 21 | J2 pin 16 | OLED_RST | Onboard display reset | Reserved |
-| 26 | J2 pin 15 | SPICS1 | No onboard peripheral use shown in supplied map; verify loading and exact revision schematic | Unavailable pending proof of common availability across all in-scope revisions |
+| 26 | J2 pin 15 | SPICS1 | Alternate ESP function; no onboard peripheral use identified in reviewed V4.2/V4.3 R2 and V4.3.2 R8 schematics | Checked common candidate; confirm exact included production revisions |
 | 33 | J2 pin 12 | SPIIO4, FSPIHD, SUBSPIHD | High-speed memory/SPI alternate functions; not treated as free without schematic confirmation | Hold / unresolved |
 | 34 | J2 pin 11 | V4 R2: VGNSS_Ctrl; V4 R8 moves GNSS control to GPIO42 | Variant-specific GNSS control; V3 lacks the native GNSS connector | Unavailable as a common carrier GPIO |
 | 35 | J2 pin 10 | V3/V4 R2: LED_Write; V4 R8 moves LED control to GPIO46 | Variant-specific onboard indicator; GPIO46 is masked unavailable by user direction | Unavailable as a common carrier GPIO |
@@ -51,18 +51,18 @@ The preceding table records available variant evidence; V3 is excluded from curr
 | 44 | J2 pin 5 | V3: U0RXD to CP2102; V4 R2/R8: UART0 signal on header | Board service/debug path differs by variant | Reserved across variants for service/debug |
 | 45 | J3 pin 6 | No extra function shown on Heltec map | ESP32-S3 strapping pin; preserve reset level | Exclude from initial candidate pool |
 | 46 | J3 pin 5 across V3/V4 R2/R8 | V3/R8: LED control; V4.2: FEM_PA; V4.3 R2: released for user applications | ESP32-S3 strapping pin; user explicitly masks it across variants | Unavailable by user direction |
-| 47 | J2 pin 13 | No extra function shown on Heltec map | Confirm exact revision schematic before use | Unavailable pending proof of common availability across all in-scope revisions |
-| 48 | J2 pin 14 | No extra function shown on Heltec map | Confirm exact revision schematic before use | Unavailable pending proof of common availability across all in-scope revisions |
+| 47 | J2 pin 13 | No extra function shown on Heltec map | No onboard assignment identified in reviewed V4.2/V4.3 R2 and V4.3.2 R8 schematics | Checked common candidate; confirm exact included production revisions |
+| 48 | J2 pin 14 | No extra function shown on Heltec map | No onboard assignment identified in reviewed V4.2/V4.3 R2 and V4.3.2 R8 schematics | Checked common candidate; confirm exact included production revisions |
 
 ## Common-pin screening across supplied variants
 
-The V4.2 and V4.3 R2, and V4 R8 4.3.2 pin maps expose GPIO4, GPIO6, GPIO26, GPIO47 and GPIO48 without an identified onboard signal assignment. These are screened as candidate shared pins for V4 R2/R8 only. Do not allocate any pin until exact schematics and all included production revisions confirm availability across both supported variants. Earlier or unreviewed revisions are not covered by this source check.
+The V4.2 and V4.3 R2, and V4 R8 4.3.2 schematics and pin maps expose GPIO4, GPIO6, GPIO26, GPIO47 and GPIO48 without an identified onboard signal assignment. The checked proposal assigns GPIO4/6/26 to RS-485 TX/RX/direction, GPIO47 to status pixels, and GPIO48 to SPI MISO. The source check covers these documented revisions only. Confirm the exact production revisions in the carrier support scope before freezing the assignment; earlier or unreviewed revisions are not covered.
 
 ### Common J2/J3 pin-function conclusion
 
 The two 18-position J2/J3 headers provide the shared connector positions for V4 R2 and V4 R8. This does **not** make every GPIO functionally common: variant-specific onboard functions or loads appear on several shared positions, as shown in the tables above. For shared carrier functions, use only GPIOs proven unoccupied and equivalent across every supported revision.
 
-The current pin-map screening identifies GPIO4, GPIO6, GPIO26, GPIO47, and GPIO48 as same-numbered candidates with no identified onboard function across the reviewed V4 R2 and V4 R8 maps. Exact-revision schematic coverage is still pending. The proposed carrier allocation uses GPIO4/6/26 for RS-485, GPIO47 for status pixels, and GPIO15/16/48 for shared Ethernet/microSD SPI. An I2C expander on GPIO17/18 can provide chip selects and WIZ820io controls while preserving the OLED bus, subject to compatibility checks.
+The pin-map and schematic check confirms GPIO4, GPIO6, GPIO26, GPIO47, and GPIO48 have no identified onboard function across the reviewed V4 R2 V4.2/V4.3 and V4 R8 V4.3.2 documents. The checked carrier allocation uses GPIO4/6/26 for RS-485, GPIO47 for status pixels, and GPIO15/16/48 for shared Ethernet/microSD SPI. An I2C expander on GPIO17/18 can provide chip selects and WIZ820io controls while preserving the OLED bus. Exact supported production revisions and expander implementation remain to be confirmed.
 
 P4/P5 expose GPIO15/16 and GPIO17/18 on both supported V4 variants. GPIO17/18 also connect to the OLED bus. Populate P4/P5 in the carrier interface and account for the shared I2C use of GPIO17/18.
 
@@ -103,9 +103,9 @@ This retained comparison transcribes manufacturer pin maps for V3.2, V4 R2 (V4.2
 | J2.10 | GPIO35 / LED_Write / SPIIO6 / FSPID / SUBSPID | GPIO35 / LED_Write / SPIIO6 / FSPID / SUBSPID | GPIO35 / SPIIO6 / FSPID / SUBSPID | Partial - LED_Write moves to GPIO46 on R8 | No - LED_Write role differs; GPIO46 on R8. |
 | J2.11 | GPIO34 / SPIIO5 / FSPICS0 / SUBSPICS0 | GPIO34 / VGNSS_Ctrl / SPIIO5 / FSPICS0 / SUBSPICS0 | GPIO34 / SPIIO5 / FSPICS0 / SUBSPICS0 | Partial - VGNSS_Ctrl moves to GPIO42 on R8; V3 has no native GNSS interface | No - VGNSS_Ctrl role differs; moved to GPIO42 on R8. |
 | J2.12 | GPIO33 / SPIIO4 / FSPIHD / SUBSPIHD | GPIO33 / SPIIO4 / FSPIHD / SUBSPIHD | GPIO33 / SPIIO4 / FSPIHD / SUBSPIHD | Yes | No - hold for memory/SPI alternate functions. |
-| J2.13 | GPIO47 | GPIO47 | GPIO47 | Yes | Candidate only - full revision proof pending; not free yet; function TBD. |
-| J2.14 | GPIO48 | GPIO48 | GPIO48 | Yes | Candidate only - full revision proof pending; not free yet; function TBD. |
-| J2.15 | GPIO26 / SPICS1 | GPIO26 / SPICS1 | GPIO26 / SPICS1 | Yes | Candidate only - full revision proof pending; not free yet; function TBD. |
+| J2.13 | GPIO47 | GPIO47 | GPIO47 | Yes | Checked candidate in reviewed V4 documents; proposed status-pixel output; confirm exact production revisions. |
+| J2.14 | GPIO48 | GPIO48 | GPIO48 | Yes | Checked candidate in reviewed V4 documents; proposed shared SPI MISO; confirm exact production revisions. |
+| J2.15 | GPIO26 / SPICS1 | GPIO26 / SPICS1 | GPIO26 / SPICS1 | Yes | Checked candidate in reviewed V4 documents; proposed RS-485 DE/RE; confirm exact production revisions. |
 | J2.16 | GPIO21 / OLED_RST | GPIO21 / OLED_RST | GPIO21 / OLED_RST | Yes | No - OLED reset. |
 | J2.17 | GPIO20 / U1CTS / ADC2_CH9 / CLK_OUT1 / USB_D+ | GPIO20 / U1CTS / ADC2_CH9 / CLK_OUT1 / USB_D+ | GPIO20 / U1CTS / ADC2_CH9 / CLK_OUT1 / USB_D+ | Yes | No - USB service data. |
 | J2.18 | GPIO19 / U1RST / ADC2_CH9 / CLK_OUT2 / USB_D- | GPIO19 / U1RST / ADC2_CH9 / CLK_OUT2 / USB_D- | GPIO19 / U1RST / ADC2_CH9 / CLK_OUT2 / USB_D- | Yes | No - USB service data. |
@@ -128,9 +128,9 @@ This retained comparison transcribes manufacturer pin maps for V3.2, V4 R2 (V4.2
 | J3.12 | GPIO1 / TOUCH1 / VBAT_Read / ADC1_CH0 | GPIO1 / TOUCH1 / VBAT_Read / ADC1_CH0 | GPIO1 / TOUCH1 / VBAT_Read / ADC1_CH0 | Yes | No - battery sensing. |
 | J3.13 | GPIO2 / TOUCH2 / ADC1_CH1 | GPIO2 / FEM_EN / TOUCH2 / ADC1_CH1 | GPIO2 / FEM_EN / TOUCH2 / ADC1_CH1 | Partial - FEM_EN is shown on V4 R2/R8 maps, not V3.2 | No - FEM_EN board control on V4. |
 | J3.14 | GPIO3 / TOUCH3 / ADC1_CH2 | GPIO3 / TOUCH3 / ADC1_CH2 | GPIO3 / TOUCH3 / ADC1_CH2 | Yes | No - GPIO3 strap; excluded from candidate pool. |
-| J3.15 | GPIO4 / TOUCH4 / ADC1_CH3 | GPIO4 / TOUCH4 / ADC1_CH3 | GPIO4 / TOUCH4 / ADC1_CH3 | Yes | Candidate only - full revision proof pending; not free yet; function TBD. |
+| J3.15 | GPIO4 / TOUCH4 / ADC1_CH3 | GPIO4 / TOUCH4 / ADC1_CH3 | GPIO4 / TOUCH4 / ADC1_CH3 | Yes | Checked candidate in reviewed V4 documents; proposed RS-485 TX; confirm exact production revisions. |
 | J3.16 | GPIO5 / TOUCH5 / ADC1_CH4 | GPIO5 (V4.2: TOUCH5 / ADC1_CH4; V4.3: PA_CTX) | GPIO5 / PA_CTX (pull-down) / TOUCH5 / ADC1_CH4 | Partial - GPIO5 role changes across revisions; reserve it | No - GPIO5 role changes; reserve. |
-| J3.17 | GPIO6 / TOUCH6 / ADC1_CH5 | GPIO6 / TOUCH6 / ADC1_CH5 | GPIO6 / TOUCH6 / ADC1_CH5 | Yes | Candidate only - full revision proof pending; not free yet; function TBD. |
+| J3.17 | GPIO6 / TOUCH6 / ADC1_CH5 | GPIO6 / TOUCH6 / ADC1_CH5 | GPIO6 / TOUCH6 / ADC1_CH5 | Yes | Checked candidate in reviewed V4 documents; proposed RS-485 RX; confirm exact production revisions. |
 | J3.18 | GPIO7 / TOUCH7 / ADC1_CH6 | GPIO7 / VFEM_Ctrl / TOUCH7 / ADC1_CH6 | GPIO7 / VFEM_Ctrl (pull-up) / TOUCH7 / ADC1_CH6 | Partial - VFEM_Ctrl is shown on V4 R2/R8 maps, not V3.2 | No - VFEM_Ctrl board control on V4. |
 
 The V3.2 schematic/pin map, V4.2 and V4.3 R2 sources, and V4 R8 4.3.2 schematic/pin map are indexed in the [Evidence and limitations](#evidence-and-limitations) section. The V4 R2 column preserves revision differences instead of implying one fixed pin map for every R2 board.
@@ -141,22 +141,22 @@ The V4.2 and V4 R8 schematics show two additional 2-pin headers (P4 and P5), car
 
 | Header GPIO pair | Heltec WiFi LoRa 32 V3.2 | Heltec WiFi LoRa 32 V4 R2 | Heltec WiFi LoRa 32 V4 R8 | Notes | Common status / function allocation |
 |---|---|---|---|---|---|
-| GPIO15 / GPIO16 | No equivalent top 2-pin header | GPIO15 / GPIO16 | GPIO15 / GPIO16 | Auxiliary pair on both supported V4 variants; no OLED signal shown on these GPIOs in the V4 pin maps | Proposed shared SPI SCLK/MOSI; verify exact revisions and connector continuity. |
-| GPIO17 / GPIO18 | No equivalent top 2-pin header | GPIO17 / GPIO18 | GPIO17 / GPIO18 | Auxiliary pair on both supported variants; also OLED_SDA / OLED_SCL | Proposed I2C bus for OLED and expander; verify address and electrical compatibility. |
+| GPIO15 / GPIO16 | No equivalent top 2-pin header | GPIO15 / GPIO16 | GPIO15 / GPIO16 | Auxiliary pair on both supported V4 variants; no OLED signal shown on these GPIOs in the V4 pin maps | Checked proposed shared SPI SCLK/MOSI; confirm exact revisions and connector continuity. |
+| GPIO17 / GPIO18 | No equivalent top 2-pin header | GPIO17 / GPIO18 | GPIO17 / GPIO18 | Auxiliary pair on both supported variants; also OLED_SDA / OLED_SCL | Proposed I2C bus for OLED and expander; check address and electrical loading. |
 
 ## Initial common-function GPIO proposal - not frozen
 
-The following is a resource-allocation proposal for review, not a confirmed assignment. GPIO4, GPIO6, GPIO26, GPIO47 and GPIO48 are exposed on the reviewed V4 R2 and V4 R8 pin maps without an identified onboard function, but exact production-revision coverage is still pending. Do not treat the proposed signals as available for schematic or PCB implementation until that evidence gap is closed.
+The following is a checked resource-allocation proposal for review, not a frozen assignment. GPIO4, GPIO6, GPIO26, GPIO47 and GPIO48 have no identified onboard function in the reviewed V4.2/V4.3 R2 and V4.3.2 R8 sources. Confirm exact supported production revisions before schematic or PCB implementation.
 
 | Proposed GPIO | Function | Why it is in the first-pass proposal | Status / constraint |
 |---:|---|---|---|
-| GPIO4 | RS-485 UART TX | Candidate common pin for the transceiver's driver input | Provisional; verify across exact supported board revisions and check boot/reset behaviour. |
-| GPIO6 | RS-485 UART RX | Candidate common pin for the transceiver's receiver output | Provisional; verify across exact supported board revisions. |
-| GPIO26 | RS-485 direction control (DE and /RE tied together) | Allows software-controlled 2-wire half-duplex direction with one GPIO | Provisional; assumes the selected 3.3 V transceiver exposes compatible DE and /RE controls. |
-| GPIO47 | NeoPixel data | Common V4 R2/R8 status-pixel data candidate | Provisional; verify across exact supported board revisions and check signal-level/power compatibility during circuit design. |
-| GPIO48 | Shared SPI MISO | SPI MISO candidate across V4 R2/R8 | Candidate; verify exact revisions. |
+| GPIO4 | RS-485 UART TX | Checked common pin in reviewed V4 documents | Confirm exact supported revisions and reset behaviour. |
+| GPIO6 | RS-485 UART RX | Checked common pin in reviewed V4 documents | Confirm exact supported revisions. |
+| GPIO26 | RS-485 direction control (DE and /RE tied together) | Checked common pin in reviewed V4 documents | Confirm transceiver DE and /RE compatibility; exact supported revisions remain to confirm. |
+| GPIO47 | NeoPixel data | Checked common pin in reviewed V4 documents | Confirm exact supported revisions and signal-level/power compatibility during circuit design. |
+| GPIO48 | Shared SPI MISO | Checked common pin in reviewed V4 documents | Confirm exact supported revisions. |
 
-The proposed shared map uses GPIO4/6/26 for RS-485, GPIO47 for status indication, and GPIO15/16/48 for shared Ethernet/microSD SPI. An I2C expander on GPIO17/18 provides candidate chip selects and WIZ820io controls. See the [Phase 2 functional resource map](Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md). These assignments are proposals, not frozen; exact revision coverage and interface checks remain open.
+The checked shared map uses GPIO4/6/26 for RS-485, GPIO47 for status indication, and GPIO15/16/48 for shared Ethernet/microSD SPI. An I2C expander on GPIO17/18 provides proposed chip selects and WIZ820io controls. SPI sharing is electrically/protocol compatible in principle: WIZ820io supports modes 0/3, the microSD card supports SPI mode 0, both use 3.3 V signaling, and W5200 MISO releases after CS deassertion. Validate final signal integrity, expander chip-select timing and firmware. See the [Phase 2 functional resource map](Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md). The assignment is checked but not frozen; exact board revision scope remains open.
 
 ### GPIO-matrix pin assignment proposal - not frozen
 
@@ -164,7 +164,7 @@ The ESP32-S3 GPIO matrix can route peripheral signals such as SPI to available G
 
 | Profile | GPIO assignment | Scope / restriction |
 |---|---|---|
-| V4 R2/R8 carrier | GPIO4=RS-485 TX; GPIO6=RS-485 RX; GPIO26=RS-485 DE/RE; GPIO47=status pixel data; GPIO15=SCLK; GPIO16=MOSI; GPIO48=MISO | Candidate shared assignments, pending exact-revision proof. |
+| V4 R2/R8 carrier | GPIO4=RS-485 TX; GPIO6=RS-485 RX; GPIO26=RS-485 DE/RE; GPIO47=status pixel data; GPIO15=SCLK; GPIO16=MOSI; GPIO48=MISO | Checked against reviewed V4.2/V4.3 R2 and V4.3.2 R8 sources; confirm exact supported revisions before freezing. |
 | V4 shared SPI controls | MCP23017 GPA0=Ethernet CS and GPA1=microSD CS, on the GPIO17/18 OLED I2C bus | Additional proposed expander use: GPA2=nINT input (polled), GPA3=nRESET, GPA4=PWDN. Check OLED bus electrical compatibility, MCP23017 startup pulls/states, software-controlled CS timing, reset timing, and interrupt polling. |
 
 The GPIO matrix routes the proposed SPI peripheral to GPIO15/16/48. This does not propose an external analogue switch or hardware mux. All assignments remain provisional until board-revision checks and interface validation are complete.
@@ -177,9 +177,9 @@ The user selected this module for the development iteration until development is
 
 ### microSD socket: Würth Elektronik WR-CRD 693071030811
 
-The preferred candidate is the Würth Elektronik WR-CRD 8-way horizontal push-push microSD socket, MPN 693071030811 (RS Stock No. 201-9071; Distrelec Article No. 304-39-960), or a similar compatible socket that meets the assembly constraint. The [manufacturer datasheet](https://www.we-online.com/components/products/datasheet/693071030811.pdf) specifies eight card contacts and a mechanical card-detect switch. Its switch is open with no card and closed when a card is inserted. The socket itself contains no 5 V regulator or logic-level conversion; use the required microSD supply and interface directly from the ESP design. [RS lists the connector pitch as 0.9 mm](https://uk.rs-online.com/web/p/memory-card-connectors/2019071).
+The selected socket is the Würth Elektronik WR-CRD 8-way horizontal push-push microSD socket, MPN 693071030811 (RS Stock No. 201-9071; Distrelec Article No. 304-39-960). RS showed it in stock on 2026-12-10. The [manufacturer datasheet](https://www.we-online.com/components/products/datasheet/693071030811.pdf) specifies eight card contacts and a mechanical card-detect switch. Its switch is open with no card and closed when a card is inserted. The socket itself contains no 5 V regulator or logic-level conversion; use the required microSD supply and interface directly from the ESP design. [RS lists the connector pitch as 0.9 mm](https://uk.rs-online.com/web/p/memory-card-connectors/2019071).
 
-The user selected SPI mode. The card uses CLK, CMD/MOSI, DAT0/MISO, and DAT3/chip-select; the mechanical detect switch is optional because firmware will probe presence at power-up and powered removal is not expected; no detect GPIO is needed. Confirm electrical bus-sharing compatibility with Ethernet and firmware/card compatibility up to 32 GB. No GPIO assignment is frozen.
+The user selected SPI mode. The card uses CLK, CMD/MOSI, DAT0/MISO, and DAT3/chip-select; the mechanical detect switch is optional because firmware will probe presence at power-up and powered removal is not expected; no detect GPIO is needed. Shared SPI with WIZ820io is compatible in principle: mode 0 is common and the W5200 releases MISO after chip-select deassertion. Validate final carrier signal integrity and firmware/driver switching; confirm firmware/card compatibility up to 32 GB.
 
 The manufacturer's recommended SMT footprint is fine pitch, and the RS listing gives 0.9 mm pitch. The user has approved microSD card-holder contact pitch below 1.27 mm as a specific assembly exception; this does not apply to other components.
 
