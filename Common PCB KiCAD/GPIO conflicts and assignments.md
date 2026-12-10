@@ -62,9 +62,9 @@ The V4.2 and V4.3 R2, and V4 R8 4.3.2 schematics and pin maps expose GPIO4, GPIO
 
 The two 18-position J2/J3 headers provide the shared connector positions for V4 R2 and V4 R8. This does **not** make every GPIO functionally common: variant-specific onboard functions or loads appear on several shared positions, as shown in the tables above. For shared carrier functions, use only GPIOs proven unoccupied and equivalent across every supported revision.
 
-The pin-map and schematic check confirms GPIO4, GPIO6, GPIO26, GPIO47, and GPIO48 have no identified onboard function across the reviewed V4 R2 V4.2/V4.3 and V4 R8 V4.3.2 documents. The checked carrier allocation uses GPIO4/6/26 for RS-485, GPIO47 for status pixels, and GPIO15/16/48 for shared Ethernet/microSD SPI. An I2C expander on GPIO17/18 can provide chip selects and WIZ820io controls while preserving the OLED bus. Exact supported production revisions and expander implementation remain to be confirmed.
+The pin-map and schematic check confirms GPIO4, GPIO6, GPIO26, GPIO47, and GPIO48 have no identified onboard function across the reviewed V4 R2 V4.2/V4.3 and V4 R8 V4.3.2 documents. The checked carrier allocation uses GPIO4/6/26 for RS-485, GPIO47 for status pixels, and GPIO15/16/48 for shared Ethernet/microSD SPI. GPIO17/18 are proposed as direct SPI chip selects, sharing time with the OLED I2C bus because the display is only for debug/configuration. Confirm bus switching, OLED reset behavior, pulls, and startup safety; an expander is fallback only.
 
-P4/P5 expose GPIO15/16 and GPIO17/18 on both supported V4 variants. GPIO17/18 also connect to the OLED bus. Populate P4/P5 in the carrier interface and account for the shared I2C use of GPIO17/18.
+P4/P5 expose GPIO15/16 and GPIO17/18 on both supported V4 variants. GPIO17/18 also connect to the OLED bus. Populate P4/P5 in the carrier interface and account for the proposed time-multiplexed I2C/SPI use of GPIO17/18.
 
 The user has deferred bridge loads/stages and auxiliary I/O, so do not allocate pins to them in the initial design. A future single VNH7100BASTR implementation for two half-bridge legs could require four digital controls and one ADC sense input, but it remains deferred and is not an allocation target. GPIO5 is reserved across revisions; GPIO46 is unavailable by user direction. GPIO0/3/45 are ESP32-S3 strapping pins. Variant-specific GNSS, LoRa, OLED, USB, board-control, battery-sense and service functions remain reserved as applicable.
 
@@ -137,7 +137,7 @@ The V3.2 schematic/pin map, V4.2 and V4.3 R2 sources, and V4 R8 4.3.2 schematic/
 
 ### Additional V4 2-pin headers
 
-The V4.2 and V4 R8 schematics show two additional 2-pin headers (P4 and P5), carrying GPIO15/16 and GPIO17/18. The pin maps show GPIO17 and GPIO18 also serve the onboard OLED SDA/SCL signals. Populate P4/P5 on both supported variants. GPIO17/18 may be shared with an I2C expander if the OLED bus is electrically compatible.
+The V4.2 and V4 R8 schematics show two additional 2-pin headers (P4 and P5), carrying GPIO15/16 and GPIO17/18. The pin maps show GPIO17 and GPIO18 also serve the onboard OLED SDA/SCL signals. Populate P4/P5 on both supported variants. Proposed use is direct SPI chip selects on GPIO17/18, time-multiplexed with the debug/config OLED; validate electrical behavior before freezing.
 
 | Header GPIO pair | Heltec WiFi LoRa 32 V3.2 | Heltec WiFi LoRa 32 V4 R2 | Heltec WiFi LoRa 32 V4 R8 | Notes | Common status / function allocation |
 |---|---|---|---|---|---|
@@ -156,7 +156,7 @@ The following is a checked resource-allocation proposal for review, not a frozen
 | GPIO47 | NeoPixel data | Checked common pin in reviewed V4 documents | Confirm exact supported revisions and signal-level/power compatibility during circuit design. |
 | GPIO48 | Shared SPI MISO | Checked common pin in reviewed V4 documents | Confirm exact supported revisions. |
 
-The checked shared map uses GPIO4/6/26 for RS-485, GPIO47 for status indication, and GPIO15/16/48 for shared Ethernet/microSD SPI. An I2C expander on GPIO17/18 provides proposed chip selects and WIZ820io controls. SPI sharing is electrically/protocol compatible in principle: WIZ820io supports modes 0/3, the microSD card supports SPI mode 0, both use 3.3 V signaling, and W5200 MISO releases after CS deassertion. Validate final signal integrity, expander chip-select timing and firmware. See the [Phase 2 functional resource map](Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md). The assignment is checked but not frozen; exact board revision scope remains open.
+The checked shared map uses GPIO4/6/26 for RS-485, GPIO47 for status indication, and GPIO15/16/48 for shared Ethernet/microSD SPI. Because the OLED is only for debug/configuration, the current proposal uses GPIO17/18 directly as Ethernet/microSD chip selects at times when OLED I2C access is suspended; GPIO21 is the OLED reset signal. Validate reset polarity/behavior, bus switching, external CS pull-ups and startup safety. MCP23017 is not in the baseline; retain it only as a fallback if direct sharing or required WIZ820io controls prove impractical. SPI sharing is electrically/protocol compatible in principle: WIZ820io supports modes 0/3, the microSD card supports SPI mode 0, both use 3.3 V signaling, and W5200 MISO releases after CS deassertion. Validate final signal integrity and firmware bus switching. See the [Phase 2 functional resource map](Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md). The assignment is checked but not frozen; exact board revision scope remains open.
 
 ### GPIO-matrix pin assignment proposal - not frozen
 
@@ -165,7 +165,7 @@ The ESP32-S3 GPIO matrix can route peripheral signals such as SPI to available G
 | Profile | GPIO assignment | Scope / restriction |
 |---|---|---|
 | V4 R2/R8 carrier | GPIO4=RS-485 TX; GPIO6=RS-485 RX; GPIO26=RS-485 DE/RE; GPIO47=status pixel data; GPIO15=SCLK; GPIO16=MOSI; GPIO48=MISO | Checked against reviewed V4.2/V4.3 R2 and V4.3.2 R8 sources; confirm exact supported revisions before freezing. |
-| V4 shared SPI controls | MCP23017 GPA0=Ethernet CS and GPA1=microSD CS, on the GPIO17/18 OLED I2C bus | Additional proposed expander use: GPA2=nINT input (polled), GPA3=nRESET, GPA4=PWDN. Check OLED bus electrical compatibility, MCP23017 startup pulls/states, software-controlled CS timing, reset timing, and interrupt polling. |
+| V4 shared SPI controls | GPIO17=Ethernet CS and GPIO18=microSD CS, time-multiplexed with OLED SDA/SCL | OLED is debug/config only. Suspend I2C and use GPIO21 OLED reset as needed during SPI. Confirm polarity/behavior, CS pulls, transition timing, and boot states. MCP23017 is an optional fallback only. WIZ820io nINT polling and nRESET/PWDN safe wiring remain to be checked against hardware/driver requirements. |
 
 The GPIO matrix routes the proposed SPI peripheral to GPIO15/16/48. This does not propose an external analogue switch or hardware mux. All assignments remain provisional until board-revision checks and interface validation are complete.
 
