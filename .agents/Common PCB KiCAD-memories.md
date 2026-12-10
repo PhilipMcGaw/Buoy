@@ -19,6 +19,7 @@
 - **Firmware timing:** ESP32 firmware will be developed later. Do not make firmware implementation or driver-stack selection a prerequisite for Phase 3 hardware circuit design. Define electrical interfaces and hardware reset/default states from authoritative component documentation; record firmware-dependent initialisation, protocol, and export behaviour for later firmware work.
 - **RS-485 rate:** The user estimates the likely bus rate at 11,200 bit/s. Record this as provisional until confirmed; the software-configurable baud-rate range and remaining bus/cable details are still open. See [Phase 1 requirements](../Common%20PCB%20KiCAD/Phase%201%20-%20Requirements%20and%20Source%20Review.md) and [Phase 2 architecture](../Common%20PCB%20KiCAD/Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md).
 - **5 V rail clarification:** The user clarified that references to 5.2 V and 5 V describe the same rail. Use a single nominal +5 V DC rail in current records; do not model a separate 5.2 V rail.
+- **Power budget clarification:** The 500 mA at 5 V figure is a maximum combined PCB-plus-transducer draw, not a nominal operating target. The user expects nominal draw to be much lower; no numeric nominal estimate is set yet. Include normal and peak LED/transducer loads in later estimates.
 
 ### 2026-12-09
 
