@@ -40,13 +40,13 @@ flowchart LR
 
 The diagram is a functional boundary view. It does not prescribe a complete power circuit, module connector pinout, electrical protection circuit, or final bus pin mapping.
 
-### Controller and mechanical interface
+### Controller and common pin interface
 
 | Item | Draft architecture | Status / constraint |
 |---|---|---|
-| V3 host | 36-pin interface for the V3 development module | Mechanical location and exact mating connector/footprint remain open. V3 validation target is RS-485 and common status indication. |
-| V4 R2/R8 host | 40-pin interface for either supported V4 variant, plus populated P4/P5 auxiliary header connections where used | Confirm connector and physical compatibility between R2 and R8 revisions. Do not assume the V4 R2 and R8 pin maps are identical. |
-| Carrier implementation | Reuse the same functional architecture, with V3 and V4 host-interface footprints/mappings treated as separate population variants | Preferred proposal; confirm whether this is one PCB with mutually-exclusive module footprints or separate carrier PCB variants after mechanical drawings and the under-100 mm outline are checked. |
+| V3 host | J2/J3, each with 18 positions | Use the documented J2/J3 pin positions as the common functional interface. Only assign GPIOs whose availability and role are confirmed across every supported board revision. V3 development target includes RS-485 and common status indication; microSD is preferred if the GPIO budget permits. |
+| V4 R2/R8 host | Same J2/J3 18-position interfaces, plus V4-only P4/P5 carrying GPIO15/16 and GPIO17/18 | J2/J3 contain some variant-specific onboard functions; reserve affected GPIOs. P4/P5 are V4-only resources and cannot satisfy functions required on V3. GPIO17/18 share the OLED bus. |
+| Common/V4-only resource policy | Common functions use only verified, unoccupied J2/J3 GPIOs; V4-only functions may use P4/P5 | Treat the user's DNP-for-V3 proposal as a pin-function boundary: do not depend on P4/P5 for V3 operation. Preserve GPIO17/18 only if OLED sharing is explicitly handled. |
 | Service | Keep each Heltec USB-C accessible as the engineer service port | Preserve Heltec USB routing and reset/programming behaviour. Avoid carrier connections to GPIO19/20 USB D+/D- and GPIO43/44 UART0 service signals. |
 | GNSS | Connect the Heltec's own underside SH1.25-8Pin GNSS interface on V4 R2/R8; no carrier-side GNSS connector | No V3 GNSS provision. Check R2/R8 control-signal differences against exact revisions. |
 
@@ -130,8 +130,8 @@ No separate GNSS circuit sheet is proposed because the receiver uses the Heltec'
 
 ## Decisions required before freezing Phase 2
 
-1. Approve the physical carrier strategy: one PCB with mutually-exclusive V3/V4 connector footprints or separate mechanical carrier variants using one functional architecture.
-2. Decide whether microSD must be usable on the V3 development carrier.
+1. Confirm the common J2/J3 pin-function map across V3, V4 R2, and V4 R8. Mark any GPIO with a variant-specific onboard function as unavailable for common carrier use unless electrical compatibility is proven. Treat P4/P5 GPIO15/16/17/18 as V4-only and DNP for V3; decide whether GPIO17/18 may be used with the OLED connected.
+2. Check whether preferred V3 microSD development support fits the common GPIO budget; present a trade-off if it does not.
 3. Decide whether to preserve the Heltec OLED when using GPIO17/18 for V4-only functions.
 4. Select the Ethernet module/interface path and resolve the five-common-GPIO resource shortfall with Ethernet and microSD included.
 5. Confirm whether the proposed RS-485 GPIO4/6/26 and NeoPixel GPIO47 mapping is acceptable as a candidate pending exact-revision proof; GPIO48 remains reserve.

@@ -58,6 +58,14 @@ The preceding table is a cross-variant summary. The following pin-by-pin table d
 
 The V3.2, V4.2, V4.3 R2, and V4 R8 4.3.2 pin maps expose GPIO4, GPIO6, GPIO26, GPIO47 and GPIO48, with no identified onboard signal assignment on those maps. The current source set therefore screens these as possible common pins. The user's rule is stricter than a map-level screening: do not allocate any pin until exact schematics and all included production revisions confirm availability across V3, V4 R2 and V4 R8. Earlier or unreviewed revisions are not covered by this source check. Until that comparison is complete, none is confirmed available.
 
+### Common J2/J3 pin-function conclusion
+
+The two 18-position J2/J3 headers provide the common connector positions for V3, V4 R2, and V4 R8. This does **not** make every GPIO functionally common: variant-specific onboard functions or loads appear on several shared positions, as shown in the tables above. For common carrier functions, use only GPIOs proven unoccupied and equivalent across every supported revision.
+
+The current pin-map screening identifies GPIO4, GPIO6, GPIO26, GPIO47, and GPIO48 as same-numbered candidates with no identified onboard function across the reviewed V3.2, V4 R2, and V4 R8 maps. They remain unallocated pending exact-revision schematic coverage. The draft use of GPIO4/6/26 for RS-485 and GPIO47 for status pixels would leave only GPIO48 in this screened common pool. A shared SPI connection for Ethernet and microSD needs at least SCLK, MOSI, MISO, and one chip-select per device (five GPIOs total), before any Ethernet reset or interrupt signals. The present candidate set therefore does not establish enough common pins for all of these functions together.
+
+V4-only P4/P5 expose GPIO15/16 and GPIO17/18 and can support V4-only functions; they cannot provide resources for V3 operation. GPIO17/18 also connect to the V4 OLED bus. If the carrier-side P4/P5 connections are DNP for a V3 build, none of these four GPIOs is available in that build.
+
 The user has deferred bridge loads/stages and auxiliary I/O, so do not allocate pins to them in the initial design. A future single VNH7100BASTR implementation for two half-bridge legs could require four digital controls and one ADC sense input, but it remains deferred and is not an allocation target. GPIO5 is reserved across revisions; GPIO46 is unavailable by user direction. GPIO0/3/45 are ESP32-S3 strapping pins. Variant-specific GNSS, LoRa, OLED, USB, board-control, battery-sense and service functions remain reserved as applicable.
 
 ## Evidence and limitations
