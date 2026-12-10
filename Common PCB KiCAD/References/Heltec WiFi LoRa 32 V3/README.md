@@ -11,4 +11,4 @@ Product documentation: https://wiki.heltec.org/docs/devices/open-source-hardware
 
 ## Compatibility notes
 
-The V3 is in the user-confirmed carrier support scope. Heltec compares it with V4 as an ESP32-S3FN8 board with a 36-pin peripheral interface, CP2102 USB-to-serial, and no native solar or GNSS interface. V3 development is for RS-485 and does not require a GNSS interface. Fit against V4's 40-pin interface also remains unresolved. These files cover V3.2; verify any other supplied V3 hardware revision before treating GPIO availability as guaranteed.
+The V3 was previously included in the carrier scope, but the user removed V3 support on 2026-12-10. This folder is retained for historical reference only; it does not define current carrier compatibility. The current target variants are WiFi LoRa 32 V4 R2 and V4 R8.

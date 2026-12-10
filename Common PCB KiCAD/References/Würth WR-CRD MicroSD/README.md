@@ -18,4 +18,4 @@ Preferred candidate for the Common PCB project: WR-CRD horizontal push-push micr
 - The socket is a passive connector. The PCB must provide the card's supply, decoupling, and signal connections; it does not translate logic levels.
 - SPI mode uses CLK, CMD/MOSI, DAT0/MISO, and DAT3/chip-select. Card-detect can use a separate ESP GPIO. SPI vs SDMMC mode is not yet selected.
 - RS lists 0.9 mm pitch. The user has explicitly allowed microSD card-holder contact pitch to deviate below 1.27 mm; the general 1.27 mm minimum remains for other connectors/components.
-- microSD up to 32 GB is a system requirement. Confirm the selected card, formatting, and firmware/library support during implementation. Whether microSD must work during V3 development remains open.
+- microSD up to 32 GB is a system requirement. Confirm the selected card, formatting, and firmware/library support during implementation. V3 development is outside the current carrier scope.
