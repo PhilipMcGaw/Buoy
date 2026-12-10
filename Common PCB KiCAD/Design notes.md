@@ -4,6 +4,8 @@ Carry these constraints into the schematic and PCB layout:
 
 - **Schottky diode preference:** Prefer Vishay BAT54-family parts where electrically suitable. The family symbol/footprint mappings, exact order-code examples, ratings and pinout cautions, distributor details, and larger-current alternatives are recorded in [Schottky diode component research](References/Schottky%20Diodes/README.md). Verify ratings and exact pin connections against the selected part's datasheet during circuit design; the note is a research reference, not a component selection for a circuit.
 
+- **Status LED current planning:** Until the exact pixel is selected, use 50-60 mA per pixel as a provisional full-output allowance. [PJRC's measurements](https://www.pjrc.com/how-much-current-do-ws2812-neopixel-leds-really-use/) on two WS2812B products found about 33.5 mA and 52.5 mA maximum, and just under 1 mA per pixel when off; these measurements do not guarantee another product's current. The user expects normal operation to be much lower and is unlikely to run all pixels at full output. Include LED peak current within the 500 mA whole-system maximum and verify after selecting the pixel, population, and brightness limit.
+
 - **Pre-regulation voltage:** Assume a maximum of 48 V peak before 5 V regulation.
 - **Passive component ratings:** Rate all passive components to accommodate the 48 V peak maximum, including applicable component derating. Set derating factors and confirm ratings from each component datasheet during circuit design.
 - **Copper and routing:** Use 1 oz copper and the current-based trace-width classes and voltage-based creepage/clearance rules recorded in [Phase 1 - Requirements and Source Review](Phase%201%20-%20Requirements%20and%20Source%20Review.md).
