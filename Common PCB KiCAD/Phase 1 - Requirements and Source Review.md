@@ -5,7 +5,7 @@ Scope: Phase 1 only. No detailed schematic, approved GPIO assignment, or archite
 
 ## Specification basis
 
-The user-supplied prompt is the design baseline, updated by later explicit user decisions. Project records document those decisions and evidence; they are not a basis for inventing additional requirements. Manufacturer documentation is used to verify board and component facts. Functional requirements are listed as **confirmed**, candidate choices as **proposed**, and items needing user or hardware evidence as **unresolved**.
+The user-supplied prompt is the design baseline, updated by later explicit user decisions. The development bench supply has a 10 V DC minimum when used on the upstream input; alternatively, regulated 5 V may be injected at JP4.2 onto VUSB after the carrier regulator. Project records document those decisions and evidence; they are not a basis for inventing additional requirements. Manufacturer documentation is used to verify board and component facts. Functional requirements are listed as **confirmed**, candidate choices as **proposed**, and items needing user or hardware evidence as **unresolved**.
 
 ## Requirements and status
 
