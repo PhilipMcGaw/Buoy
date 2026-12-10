@@ -30,7 +30,7 @@ flowchart LR
     ESP --- HOST
     ESP -->|UART TX/RX and direction| RS485
     RS485 --- JST
-    ESP <-->|SPI or SDMMC - mode open| SD
+    ESP <-->|SPI mode selected| SD
     ESP <-->|Module host interface - selection open| ETH
     ESP -->|One-wire pixel data| PIX
     PWR --> HOST
@@ -97,7 +97,7 @@ This is a pin assignment proposal, not an approved or frozen resource strategy. 
 | Interface | Draft boundary | Open architecture choice |
 |---|---|---|
 | RS-485 | ESP UART logic -> 3.3 V half-duplex transceiver -> off-board two-wire bus at JST | Likely bus rate: 11,200 bit/s (provisional; confirm). Exact transceiver, connector family/pinout, biasing, protection, isolation, software-configurable baud range, and field cable envelope remain open. Preserve the confirmed onboard 120 Ω termination with bridged-by-default solder jumper. |
-| microSD | Card connected directly to ESP through a socket or complete breakout; card presence is expected to be probed at power-up. Persist the same data the device transmits and make it exportable as CSV either from the card on a computer or by download over Wi-Fi via the ESP32. | SPI is the current provisional preference: expected files are a few to a few tens of megabytes, so higher SDMMC throughput is not expected to be needed, and SPI may share signals with Ethernet. Confirm electrical bus-sharing constraints and 32 GB card/software support. Card logging, CSV formatting, and Wi-Fi download behaviour are later firmware work. |
+| microSD | Card connected directly to ESP through a socket or complete breakout in SPI mode; card presence is expected to be probed at power-up. Persist the same data the device transmits and make it exportable as CSV either from the card on a computer or by download over Wi-Fi via the ESP32. | SPI mode selected by the user. Confirm electrical bus-sharing compatibility with Ethernet and 32 GB card/software support. Card logging, CSV formatting, and Wi-Fi download behaviour are later firmware work. |
 | Ethernet | User-selected WIZnet WIZ820io for development, connected to ESP over SPI; integrated RJ45/magnetics | Development-only selection. Allocate shared SPI signals, chip select, interrupt, reset, and power-down from the module's hardware requirements. Firmware and driver-stack development will follow later; it is not a Phase 3 hardware-design prerequisite. WIZ820io lifecycle/support concerns remain; choose or confirm a production replacement before production design. |
 | Status LEDs | ESP one-wire data to a PCB-mounted chain of up to eight pixels | Firmware must enforce a per-pixel brightness cap below full output; choose the numeric cap after the pixel and other loads are known. For hardware sizing, use a provisional full-output allowance of 50-60 mA per pixel. PJRC measured about 33.5 mA and 52.5 mA maximum on two WS2812B products, and just under 1 mA per pixel when off; these results are product-specific, not guaranteed ([source](https://www.pjrc.com/how-much-current-do-ws2812-neopixel-leds-really-use/)). Eight pixels at the planning allowance would draw 400-480 mA; this is a sizing case, not the intended firmware operating mode. Measure off-state and maximum allowed firmware-pattern current on the prototype to refine the load budget. |
 | GNSS | Heltec receiver on its variant-specific underside header | No carrier connection. Record R2/R8 pin differences in the host-interface mapping. |
@@ -126,7 +126,7 @@ Use these as Phase 2 block names, not final KiCad sheet names. Reconcile the eve
 3. **Power domains** - raw/conditioned +5 V rail, Heltec logic rail, solar/cell boundary, and source-interaction placeholder.
 4. **RS-485 field interface** - transceiver boundary, JST connector, termination resistor/jumper, and bus protection placeholder.
 5. **Ethernet module interface** - selected module host interface, supply, reset/interrupt signals if required, and connector.
-6. **microSD logging interface** - selected socket/module, SPI or SDMMC signals, and local supply/decoupling boundary; no card-detect GPIO.
+6. **microSD logging interface** - selected socket/module, SPI signals, and local supply/decoupling boundary; no card-detect GPIO.
 7. **Status LEDs** - pixel data, chain, supply boundary, and current-budget note.
 
 No separate GNSS circuit sheet is proposed because the receiver uses the Heltec's own interface. Do not add sheets for deferred bridge stages, auxiliary field I/O, or CAN in this phase.
@@ -146,6 +146,6 @@ No separate GNSS circuit sheet is proposed because the receiver uses the Heltec'
 2. Verify the proposed V4 shared-SPI and MCP23017 allocation, including expander address, bus loading, startup safe states, chip-select timing, WIZ820io reset sequence, and nINT polling latency. The development module is selected; production replacement remains open.
 3. Complete exact-revision schematic review for proposed GPIO4/6/26/47/48/15/16 across V4 R2/R8. Do not freeze pins until availability is proven.
 4. Define power-source arbitration boundaries, especially bench/carrier input versus Heltec USB-C, and how the external-device load fits the combined 500 mA cap. Resolve how the field-input 5 V DC lower bound is supported alongside the 10 V DC bench minimum.
-5. Confirm the provisional SPI microSD preference and whether its bus can be shared with the selected Ethernet module. File size alone does not drive a need for 4-bit SDMMC; final choice depends on bus compatibility and the verified pin budget.
+5. Confirm that microSD and the selected Ethernet module can share the SPI bus electrically, and confirm 32 GB card/software support.
 
 After review, update the architecture and cross-variant allocation tables with approved choices and return for engineering approval. Do not freeze resource assignments or start detailed circuit/schematic work until the Phase 2 decisions are approved.

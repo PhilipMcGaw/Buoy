@@ -16,6 +16,6 @@ Preferred candidate for the Common PCB project: WR-CRD horizontal push-push micr
 - 8 microSD card contacts; push-push horizontal insertion.
 - Includes card detect. The mechanical switch is optional in this project: firmware will probe card presence at power-up, and powered card removal is not expected. No GPIO is required for card detect.
 - The socket is a passive connector. The PCB must provide the card's supply, decoupling, and signal connections; it does not translate logic levels.
-- SPI mode uses CLK, CMD/MOSI, DAT0/MISO, and DAT3/chip-select. Card-detect can use a separate ESP GPIO. SPI vs SDMMC mode is not yet selected.
+- The user selected SPI mode. Its signals are CLK, CMD/MOSI, DAT0/MISO, and DAT3/chip-select. Card-detect can use a separate ESP GPIO, but is not required under the power-up probe approach. Verify electrical bus-sharing compatibility with Ethernet and software/card support up to 32 GB.
 - RS lists 0.9 mm pitch. The user has explicitly allowed microSD card-holder contact pitch to deviate below 1.27 mm; the general 1.27 mm minimum remains for other connectors/components.
 - microSD up to 32 GB is a system requirement. Confirm the selected card, formatting, and firmware/library support during implementation. V3 development is outside the current carrier scope.
