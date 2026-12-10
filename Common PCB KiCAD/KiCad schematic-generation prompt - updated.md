@@ -24,7 +24,7 @@ The exact Heltec board variant/revision and its pinout must be confirmed from th
 
 The agreed direction is to retain the module's Wi-Fi and LoRa, provide PCB functions/provision for microSD, RS-485 and Ethernet, include passive CAN provision, protected digital and analogue field I/O, and support configurable half-bridge and full-bridge power stages. Ethernet is optional for the smart buoy, which is expected to use Wi-Fi. The existing Heltec USB-C connector remains an engineer's service port only.
 
-These are candidates, not final selections: W5500 SPI Ethernet controller; shared SPI bus with independent chip selects if validated; two half-bridge legs pairable as a full H-bridge; external ADC for precision analogue measurement; optional low-side MOSFET digital outputs; optional isolation for fieldbus and I/O. No electrical ratings, channel counts, component selections, pin allocation, bus topology, schematic, PCB layout, thermal design, firmware, EMC performance, or electrical safety performance has been specified or validated.
+These are candidates, not final selections: W5500 SPI Ethernet controller; shared SPI bus with independent chip selects if validated; two half-bridge legs pairable as a full H-bridge; external ADC for precision analogue measurement; optional low-side MOSFET digital outputs; optional isolation for fieldbus and I/O. No electrical ratings, channel counts, component selections, pin allocation, bus topology, schematic, PCB layout, thermal design, EMC performance, or electrical safety performance has been specified or validated. ESP32 firmware will be developed later; Phase 3 defines hardware interfaces and safe electrical behaviour without depending on completed firmware.
 
 ## Confirmed functional requirements
 

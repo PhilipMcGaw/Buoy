@@ -10,7 +10,7 @@ Reference notes for evaluating the WIZnet WIZ820io module (RS Stock No. 758-1032
 | [WIZ820io User Manual v1.0.pdf](WIZ820io%20User%20Manual%20v1.0.pdf) | [RS Online PDF](https://docs.rs-online.com/5632/0900766b810f36ab.pdf) | Module pinout, dimensions, connector pitch, reset timing, and module-level functions. |
 | RS product listing, stock 758-1032 | [WIZ820io Networking Module](https://uk.rs-online.com/web/p/networking-modules/7581032) | RS identifies the product as WIZ820io based on W5200, with integrated RJ45 MAG-JACK and 3.3 V supply. |
 | WIZnet lifecycle and support notice | [WIZ820io product page](https://docs.wiznet.io/Product/Modules/Ethernet-Module/wiz820io) | WIZnet says the module is not recommended for new designs and technical support has ended. |
-| WIZnet driver repository | [ioLibrary_Driver](https://github.com/Wiznet/ioLibrary_Driver) | Repository lists W5200 support; this conflicts with the WIZ820io product-page statement that W5200 is not supported by ioLibrary. Verify against the selected firmware stack. |
+| WIZnet driver repository | [ioLibrary_Driver](https://github.com/Wiznet/ioLibrary_Driver) | Repository lists W5200 support; this conflicts with the WIZ820io product-page statement that W5200 is not supported by ioLibrary. Firmware is planned for later; retain this as a firmware bring-up note, not a hardware circuit-design gate. |
 
 ## Module facts relevant to this project
 
@@ -19,7 +19,7 @@ Reference notes for evaluating the WIZnet WIZ820io module (RS Stock No. 758-1032
 - Other module signals are active-low nINT, active-high PWDN, and active-low nRESET. The manual specifies a reset assertion of at least 2 us and a 150 ms wait after reset release before the PLL is stable.
 - The module uses two 1x6 headers at 2.54 mm pitch. The PCB is 23 mm x 25 mm.
 - The module operates from 3.3 V and supports 10/100BASE-TX. The W5200 provides eight hardware sockets and 32 KB internal TX/RX buffers.
-- No module GPIO allocation is frozen. SPI sharing with microSD, reset handling, PWDN strapping, supply draw within the 500 mA system budget, and software compatibility remain to be verified.
+- No module GPIO allocation is frozen. SPI sharing with microSD, reset handling, PWDN strapping, and supply draw within the 500 mA system budget remain hardware design checks. Firmware and driver-stack choices are planned for later development.
 
 ## Local file status
 
