@@ -75,10 +75,10 @@ Options to evaluate before architecture approval:
 
 1. Assess whether the desired microSD support during V3 code development fits the verified shared GPIO budget. V3 support is preferred for development if practical, but is not yet a hard carrier compatibility requirement. If it cannot fit, propose the trade-off for approval; excluding V3 alone does not close the current V4 SPI pin budget.
 2. Decide whether the V4 OLED may be disabled or electrically isolated to make GPIO17/18 available for V4-only functions.
-3. Select an Ethernet module/interface with a lower host GPIO requirement, or a combined Ethernet/storage module if one meets the requirements.
+3. Check WIZ820io host/control-line requirements and whether reset or power-down can be shared or held inactive without consuming unnecessary GPIOs; keep its development-only status explicit.
 4. Complete exact-revision schematic review for any additional usable GPIO, without weakening the user's all-supported-revisions availability rule for common functions.
 
-No option is selected by this draft.
+No GPIO resource strategy is selected by this draft. The development Ethernet module choice is recorded below; it does not resolve the GPIO budget.
 
 ## Bus and interface boundaries
 
@@ -86,7 +86,7 @@ No option is selected by this draft.
 |---|---|---|
 | RS-485 | ESP UART logic -> 3.3 V half-duplex transceiver -> off-board two-wire bus at JST | Exact transceiver, connector family/pinout, biasing, protection, isolation, baud range, and field cable envelope. Preserve the confirmed onboard 120 Ω termination with bridged-by-default solder jumper. |
 | microSD | Card connected directly to ESP through a socket or complete breakout; probe presence at power-up. Persist the same data the device transmits and make it exportable as CSV either from the card on a computer or by download over Wi-Fi via the ESP32. V3 development support is preferred if practical, not yet a hard compatibility requirement. | SPI is the current provisional preference: expected files are a few to a few tens of megabytes, so higher SDMMC throughput is not expected to be needed, and SPI may share signals with Ethernet. Confirm Ethernet-module compatibility, bus-sharing constraints, whether the desired V3 development support fits the shared GPIO budget, card/firmware compatibility to 32 GB, and file/data organization and Wi-Fi download behavior. |
-| Ethernet | External module connected to ESP through its native host interface | Module and interface are not selected. WIZ820io/W5200 is documented as an evaluated, not preferred, candidate due to lifecycle/support concerns. Pin budget must be recalculated for the selected module's CS, reset, interrupt, and power pins. |
+| Ethernet | User-selected WIZnet WIZ820io for development, connected to ESP over SPI; integrated RJ45/magnetics | Development-only selection. Allocate shared SPI signals, chip select, interrupt, reset, and power-down as required by the module and target firmware. WIZ820io lifecycle/support concerns remain; choose or confirm a production replacement before production design. |
 | Status LEDs | ESP one-wire data to a PCB-mounted chain of up to eight pixels | Pixel type, population, brightness/current limit, logic level, supply rail, and exact data GPIO. Keep inside the 500 mA at 5 V system-plus-transducer cap. |
 | GNSS | Heltec receiver on its variant-specific underside header | No carrier connection. Record R2/R8 pin differences in the host-interface mapping. |
 
@@ -133,7 +133,7 @@ No separate GNSS circuit sheet is proposed because the receiver uses the Heltec'
 1. Confirm the common J2/J3 pin-function map across V3, V4 R2, and V4 R8. Mark any GPIO with a variant-specific onboard function as unavailable for common carrier use unless electrical compatibility is proven. Treat P4/P5 GPIO15/16/17/18 as V4-only and DNP for V3; decide whether GPIO17/18 may be used with the OLED connected.
 2. Check whether preferred V3 microSD development support fits the common GPIO budget; present a trade-off if it does not.
 3. Decide whether to preserve the Heltec OLED when using GPIO17/18 for V4-only functions.
-4. Select the Ethernet module/interface path and resolve the five-common-GPIO resource shortfall with Ethernet and microSD included.
+4. Allocate WIZ820io's SPI and control signals and resolve the common-GPIO shortfall with Ethernet and microSD included. The development module is selected; production replacement remains open.
 5. Confirm whether the proposed RS-485 GPIO4/6/26 and NeoPixel GPIO47 mapping is acceptable as a candidate pending exact-revision proof; GPIO48 remains reserve.
 6. Define power-source arbitration boundaries, especially bench/carrier input versus Heltec USB-C, and how the external 5.2 V load fits the combined 500 mA cap. Resolve how the field-input 5 V DC lower bound is supported alongside the 10 V DC bench minimum.
 7. Confirm the provisional SPI microSD preference and whether its bus can be shared with the selected Ethernet module. File size alone does not drive a need for 4-bit SDMMC, but final choice depends on bus compatibility, V3 support, and the verified pin budget.
