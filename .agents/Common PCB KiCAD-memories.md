@@ -9,6 +9,10 @@
 
 ## Dated decisions and context
 
+### 2026-12-10
+
+- **Schottky diode preference and research:** Prefer the Vishay BAT54 family where suitable; this is not approval of a circuit position or BOM part. The full user-supplied family details, KiCad symbols/footprints, order-code variants, UK distributor identifiers, rating caveats, higher-current alternatives, and datasheet references are recorded in [Schottky diode component research](../Common%20PCB%20KiCAD/References/Schottky%20Diodes/README.md).
+
 ### 2026-12-09
 
 - **Interface protection examples:** The user asked to keep the supplied digital-input, analogue-input, CAN, and MAX3221 RS-232 schematic examples as discussion references. The screenshots are stored in [Protection Circuit Examples](../Common%20PCB%20KiCAD/References/Protection%20Circuit%20Examples/), with topology and limits recorded in [Interface Protection Discussion](../Common%20PCB%20KiCAD/Interface%20Protection%20Discussion.md). A duplicate analogue multiplexer/ADC screenshot is retained. None of the examples is an approved Common PCB circuit.
