@@ -24,7 +24,7 @@ flowchart LR
         ETH[Ethernet module interface]
         PIX[Up to 8 chained status pixels]
         PWR[Input conditioning and power-domain conversion]
-        EXT[5.2 V external-device rail]
+        EXT[+5 V shared system and external-device rail]
     end
 
     ESP --- HOST
@@ -100,10 +100,10 @@ The boundaries below organise the power discussion but are not a source-selectio
 | Bench input | Minimum 10 V DC PSU for development | The user raised the bench minimum to 10 V DC so an input bridge need not preserve regulation headroom from a 5 V supply. Input path and safe relationship to Heltec USB-C power remain unresolved; prevent unintended back-feed between the carrier and Heltec USB source. |
 | Solar / cell | Solar plus Li-ion cell source for installed use; V4 host supports the relevant Heltec interfaces | Cell chemistry/count, charge controller interface, panel range, protection, source priority, and V3 exclusion remain open. |
 | Conditioned system rail | Regulated carrier/Heltec rail after input conditioning | Nominal voltage, topology, load allocation, and interaction with module 5 V/3V3 pins require circuit design. |
-| External-device rail | 5.2 V DC for RS-485 devices; accept conditioned external PSU input and boost cell source as needed | Combined PCB and all RS-485 transducers are limited to 500 mA at 5 V DC (2.5 W). Clarify allocation and ensure conversion losses fit the whole-system budget. |
+| External-device rail | Same nominal +5 V DC rail for the PCB and RS-485 devices; previous 5.2 V references mean this same rail | Combined PCB and all RS-485 transducers are limited to 500 mA at 5 V DC (2.5 W). Clarify allocation and source conditioning within the whole-system budget. |
 | Heltec 3V3 | Logic supply for the selected 3.3 V RS-485 transceiver and direct microSD interface | Source (module 3V3 versus carrier regulation), peak-current budget, and back-power conditions remain to be resolved. |
 
-Keep any high-voltage/raw input, conditioned system rail, Heltec logic rail, and external 5.2 V rail as distinct schematic net classes/domains. Do not assume simultaneous operation of mains-derived AC input, bench supply, solar, cell, and USB until source arbitration is defined. The user proposed placing a bridge rectifier after the input TVS pair and before the reverse-polarity MOSFET shown in the discussion sketch. This is a topology proposal only: after a bridge, the MOSFET's reverse-polarity role may be redundant and must be reviewed. A wide-input switching regulator may replace the example TLF80511TF; no part is selected. See [Input power discussion](Input%20Power%20Discussion.md) for the annotated sketch review. The field-input 5 V DC lower limit remains distinct from the 10 V DC bench minimum and still needs a compatible regulation path.
+Keep any high-voltage/raw input, conditioned +5 V system/external-device rail, and Heltec logic rail as distinct schematic domains where their functions require it; 5.2 V and 5 V are the same nominal rail, not separate rails. Do not assume simultaneous operation of AC input, bench supply, solar, cell, and USB until source arbitration is defined. The user proposed placing a bridge rectifier after the input TVS pair and before the reverse-polarity MOSFET shown in the discussion sketch. This is a topology proposal only: after a bridge, the MOSFET's reverse-polarity role may be redundant and must be reviewed. A wide-input switching regulator may replace the example TLF80511TF; no part is selected. See [Input power discussion](Input%20Power%20Discussion.md) for the annotated sketch review. The field-input 5 V DC lower limit remains distinct from the 10 V DC bench minimum and still needs a compatible regulation path.
 
 ## Proposed functional sheet hierarchy
 
@@ -111,7 +111,7 @@ Use these as Phase 2 block names, not final KiCad sheet names. Reconcile the eve
 
 1. **Top-level system and variant interface** - V3/V4 module connectors, variant notes, block-level nets, service access, and no detailed circuit implementation.
 2. **Input power and conditioning** - external DC/AC terminal, polarity-independent rectification, filtering/hold-up boundary, and protected raw input.
-3. **Power domains** - system rail, external 5.2 V rail, solar/cell boundary, and source-interaction placeholder.
+3. **Power domains** - raw/conditioned +5 V rail, Heltec logic rail, solar/cell boundary, and source-interaction placeholder.
 4. **RS-485 field interface** - transceiver boundary, JST connector, termination resistor/jumper, and bus protection placeholder.
 5. **Ethernet module interface** - selected module host interface, supply, reset/interrupt signals if required, and connector.
 6. **microSD logging interface** - selected socket/module, SPI or SDMMC signals, and local supply/decoupling boundary; no card-detect GPIO.
@@ -135,7 +135,7 @@ No separate GNSS circuit sheet is proposed because the receiver uses the Heltec'
 3. Decide whether to preserve the Heltec OLED when using GPIO17/18 for V4-only functions.
 4. Allocate WIZ820io's SPI and control signals and resolve the common-GPIO shortfall with Ethernet and microSD included. The development module is selected; production replacement remains open.
 5. Confirm whether the proposed RS-485 GPIO4/6/26 and NeoPixel GPIO47 mapping is acceptable as a candidate pending exact-revision proof; GPIO48 remains reserve.
-6. Define power-source arbitration boundaries, especially bench/carrier input versus Heltec USB-C, and how the external 5.2 V load fits the combined 500 mA cap. Resolve how the field-input 5 V DC lower bound is supported alongside the 10 V DC bench minimum.
+6. Define power-source arbitration boundaries, especially bench/carrier input versus Heltec USB-C, and how the external-device load fits the combined 500 mA cap. Resolve how the field-input 5 V DC lower bound is supported alongside the 10 V DC bench minimum.
 7. Confirm the provisional SPI microSD preference and whether its bus can be shared with the selected Ethernet module. File size alone does not drive a need for 4-bit SDMMC, but final choice depends on bus compatibility, V3 support, and the verified pin budget.
 
 After review, update the architecture and cross-variant allocation tables with approved choices and return for engineering approval. Do not freeze resource assignments or start detailed circuit/schematic work until the Phase 2 decisions are approved.
