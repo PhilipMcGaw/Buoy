@@ -11,6 +11,7 @@
 
 ### 2026-12-10
 
+- **microSD data and export requirement:** Save the same data that the device transmits to the card. The logged data must be exportable as CSV either by moving the card to a computer or downloading it over Wi-Fi through the ESP32. File organization and Wi-Fi export behavior are firmware details; V3 support and SPI versus SDMMC remain undecided. See the current requirements in [Phase 1](../Common%20PCB%20KiCAD/Phase%201%20-%20Requirements%20and%20Source%20Review.md) and the interface proposal in [Phase 2](../Common%20PCB%20KiCAD/Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md).
 - **Schottky diode preference and research:** Prefer the Vishay BAT54 family where suitable; this is not approval of a circuit position or BOM part. The full user-supplied family details, KiCad symbols/footprints, order-code variants, UK distributor identifiers, rating caveats, higher-current alternatives, and datasheet references are recorded in [Schottky diode component research](../Common%20PCB%20KiCAD/References/Schottky%20Diodes/README.md).
 
 ### 2026-12-09
