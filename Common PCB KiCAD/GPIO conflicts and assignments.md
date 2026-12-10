@@ -4,9 +4,9 @@ Scope: Phase 1 evidence table and checked, provisional carrier GPIO allocation. 
 
 ## GNSS connector information
 
-V4 R2 uses a Heltec-defined underside 1.25 mm, 8-way GNSS connector, and the user confirms the GNSS module comes with the V4. The V4 R2 pin map lists: pin 1 GND; pin 2 GPIO34 / VGNSS_Ctrl; pin 3 3V3; pin 4 GPIO39 / GNSS_TX; pin 5 GPIO38 / GNSS_RX; pin 6 GPIO40 / GNSS_Wake; pin 7 GPIO41 / GNSS_PPS; pin 8 GPIO42 / GNSS_RST. These are Heltec-side wiring references; the carrier does not need a separate GNSS interface. Confirm physical clearance/mounting only if the GNSS-equipped module is fitted.
+V4 R2 uses a Heltec-defined underside 1.25 mm, 8-way GNSS connector, and the user confirms the GNSS module comes with the V4. The lower-right GNSS connector in the [V4 pin map](References/Heltec%20WiFi%20LoRa%2032%20V4/V4_pinmap.png) lists: pin 1 GND; pin 2 GPIO34 / VGNSS_Ctrl; pin 3 3V3; pin 4 GPIO39 / GNSS_TX; pin 5 GPIO38 / GNSS_RX; pin 6 GPIO40 / GNSS_Wake; pin 7 GPIO41 / GNSS_PPS; pin 8 GPIO42 / GNSS_RST. These are Heltec-side wiring references; the carrier does not need a separate GNSS interface. The pin map already defines the connector; no further pin mapping decision is open.
 
-V4 R8 also has a Heltec-defined 8-way GNSS interface, but its map changes pin 2 to GPIO42 / VGNSS_Ctrl and removes GNSS_RST from pin 8. The user confirms the GNSS module comes with the V4. These variant pin differences document Heltec's own module wiring and do not require carrier GPIO allocation or a separate carrier connector. Confirm physical clearance/mounting only if the GNSS-equipped module is fitted.
+V4 R8 also has a Heltec-defined 8-way GNSS interface, documented in the lower-right corner of the [R8 pin map](References/Heltec%20WiFi%20LoRa%2032%20V4%20R8/WiFi%20LoRa%2032%20V4%20R8%20Pinmap.png). Its map changes pin 2 to GPIO42 / VGNSS_Ctrl and removes GNSS_RST from pin 8 (NC instead). The user confirms the GNSS module comes with the V4. These variant pin differences document Heltec's own module wiring and do not require carrier GPIO allocation or a separate carrier connector. The pin map already defines the connector; no further pin mapping decision is open.
 
 ## Cross-variant comparison
 
