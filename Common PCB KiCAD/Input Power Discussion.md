@@ -13,6 +13,8 @@ The user-provided screenshots are stored in [Protection Circuit Examples](Refere
 
 ## Discussion record
 
+- On 2026-12-11, the user proposed Schottky-diode ORing the bench PSU and solar input into the 5 V regulator input. When bench and solar are unavailable, a 3.3 V-to-5 V boost path should supply the shared 5 V rail. Prefer solar as the regulator input when available instead of loading the Heltec 3.3 V rail for 5 V generation. This records the intended source priority, not a selected circuit.
+- Circuit design must identify the carrier-accessible solar node and its voltage/current range, check that it fits the chosen 5 V regulator, calculate Schottky forward drop and dissipation, and verify source isolation/backfeed behavior among solar, bench, the boost output, and Heltec USB-C VBUS. Do not assume the Heltec Vext output can support the full 5 V load; retain the combined 500 mA at 5 V maximum.
 - The field input remains intended to accept 5-24 V DC or 24 V AC at 50-60 Hz, with either wire orientation. The existing 48 V peak pre-regulation assumption remains in force.
 - The proposed bridge location is after the input TVS pair and before the P-channel MOSFET shown as TR1. The bridge would provide a consistent polarity for AC and either DC polarity. This is a topology proposal, not an approved circuit.
 - With a bridge ahead of TR1, review whether TR1's reverse-polarity role is still needed. Do not assume the MOSFET is redundant if it has another intended function.
