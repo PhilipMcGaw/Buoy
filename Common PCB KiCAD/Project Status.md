@@ -35,8 +35,8 @@ See [Phase 1](Phase%201%20-%20Requirements%20and%20Source%20Review.md) for the f
 
 ## Open before Phase 2 approval
 
-1. Validate the GPIO17/18 proposal for direct Ethernet and microSD chip selects time-multiplexed with OLED SDA/SCL. Resolve OLED reset polarity/behaviour, safe CS pulls and boot states, and whether bus transitions can be made reliable. MCP23017 remains a fallback only.
-2. Confirm WIZ820io nRESET and PWDN safe wiring and whether the intended hardware can poll nINT over SPI without allocating another GPIO.
+1. Replace the direct GPIO17/18 chip-select proposal. Those pins are also OLED SDA/SCL: an I2C START/data sequence can assert the Ethernet CS while clocking it, and SCL edges would toggle the microSD CS. Holding the OLED in reset does not prevent this conflict. Choose dedicated common GPIOs or an I2C GPIO expander for the two CS lines, with safe deselected states during reset/boot.
+2. Finalise WIZ820io control wiring and driver mode. WIZnet specifies PWDN low for normal operation and nRESET active low for at least 2 us, followed by at least 150 ms after release before use. Its interrupt registers can be read over SPI, so nINT polling can avoid a dedicated GPIO if the chosen driver supports polling. Select the reset connection and confirm the firmware polling approach.
 ## Carry into Phase 3 or later
 
 - Select and verify the exact RS-485 transceiver, JST family/pinout, bus biasing, protection, isolation approach, and cable/fault envelope. These remain open; the transceiver must operate from 3.3 V and have evidence of successful use in a compatible system.
