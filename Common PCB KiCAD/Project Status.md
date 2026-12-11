@@ -6,7 +6,7 @@ Status reviewed: 2026-12-11
 
 The project is in **Phase 2 - Architecture and Resource Allocation**. The Phase 2 file is a draft for review. No architecture, GPIO assignment, power path, host electrical interface, or circuit has been approved or frozen. No detailed schematic or PCB layout has started.
 
-Phase 1 requirements and available-source review are recorded and ready for closure. No unanswered user-level requirement decisions remain. Formal closure has not yet been recorded. Three grouped Phase 2 blockers remain before approval; six grouped design/verification work items carry into Phase 3 or later. Open engineering work is assigned to the phase where it can be resolved; it does not reopen requirements the user has already specified.
+Phase 1 requirements and available-source review are recorded and ready for closure. No unanswered user-level requirement decisions remain. Formal closure has not yet been recorded. Two grouped Phase 2 blockers remain before approval; six grouped design/verification work items carry into Phase 3 or later. Open engineering work is assigned to the phase where it can be resolved; it does not reopen requirements the user has already specified.
 
 | Phase | Status | What remains |
 |---|---|---|
@@ -25,7 +25,7 @@ Phase 1 requirements and available-source review are recorded and ready for clos
 - **microSD:** Würth Elektronik WR-CRD socket, MPN 693071030811, selected; SPI mode selected. Probe for a card at power-up; powered removal is not expected. Log the transmitted data and provide CSV export by card transfer or Wi-Fi download. Up-to-32-GB support still needs confirmation.
 - **Ethernet:** WIZnet WIZ820io (W5200) selected for development only. It is not a production selection; revisit lifecycle and replacement before production.
 - **Status pixels:** up to eight PCB-mounted chained NeoPixel-compatible LEDs. Firmware must enforce a brightness cap below full output; set its numeric value after the pixel and total current budget are known.
-- **Power:** a shared nominal +5 V rail serves the PCB and external RS-485 devices; references to 5.2 V mean this same rail. Bench input is at least 10 V DC upstream; the carrier is to regulate to 5 V for injection at JP4.2/VUSB. Installed use includes Li-ion cells and solar. Gateway input is two-wire, polarity-independent 5-24 V DC or 24 V AC at 50-60 Hz, with rectification, smoothing, and hold-up. Assume up to 48 V peak before regulation. Source arbitration, power/current ratings, transient envelope, and hold-up duration remain open.
+- **Power:** a shared nominal +5 V rail serves the PCB and external RS-485 devices; references to 5.2 V mean this same rail. Bench input is at least 10 V DC upstream; the carrier is to regulate to 5 V for injection at JP4.2/VUSB. When bench power is unavailable, provide a boost path from a 3.3 V line to the shared 5 V rail; identify a suitable source and verify its load capability during circuit design. Installed use includes Li-ion cells and solar. Gateway input is two-wire, polarity-independent 5-24 V DC or 24 V AC at 50-60 Hz, with rectification, smoothing, and hold-up. Assume up to 48 V peak before regulation. Detailed source selection, ratings, transient envelope, and hold-up duration remain circuit-design work.
 - **Mechanical and assembly limits:** outline under 100 mm by 100 mm, two-layer FR-4, 1 oz copper; mounting-hole positions TBD. Passive components 0805 or larger, ICs SOIC, and other components at least 1.27 mm pitch, except microSD card-holder contacts.
 - **Development environment:** -10 C to +50 C ambient and conformal coating. Detailed enclosure, ingress, vibration, and other environmental qualification requirements are deferred.
 
@@ -35,12 +35,10 @@ See [Phase 1](Phase%201%20-%20Requirements%20and%20Source%20Review.md) for the f
 
 1. Validate the GPIO17/18 proposal for direct Ethernet and microSD chip selects time-multiplexed with OLED SDA/SCL. Resolve OLED reset polarity/behaviour, safe CS pulls and boot states, and whether bus transitions can be made reliable. MCP23017 remains a fallback only.
 2. Confirm WIZ820io nRESET and PWDN safe wiring and whether the intended hardware can poll nINT over SPI without allocating another GPIO.
-3. Define source arbitration among field input, upstream bench input, carrier-regulated 5 V at JP4.2/VUSB, Heltec USB-C VBUS, Heltec Vext, solar, and cell paths. Preserve the 500 mA combined maximum and check the field-input 5 V lower limit.
-
 ## Carry into Phase 3 or later
 
 - Select and verify the exact RS-485 transceiver, JST family/pinout, bus biasing, protection, isolation approach, and cable/fault envelope. These remain open; the transceiver must operate from 3.3 V and have evidence of successful use in a compatible system.
-- Complete the input conditioning and wide-input regulation design, including rectifier, hold-up, transient protection, voltage derating, thermal limits, and source interaction. No regulator or protection component is selected.
+- Complete the input conditioning and wide-input regulation design, including rectifier, hold-up, transient protection, voltage derating, thermal limits, and source interaction. Provide a 3.3 V-to-5 V boost path for operation without bench power; verify the chosen 3.3 V line can support the intended load within the 500 mA at 5 V combined maximum, and prevent backfeed from other 5 V sources. No regulator or protection component is selected.
 - Confirm up-to-32-GB card/software support, socket footprint/assembly, final shared-SPI signal integrity, and later firmware export behaviour.
 - Verify WIZ820io power/control requirements and development firmware-stack compatibility; do not treat its development selection as a production choice.
 - Select LED parts/population and calculate a current budget within the combined 500 mA maximum. Measure prototype current at the maximum allowed brightness pattern.
