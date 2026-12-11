@@ -4,13 +4,13 @@ Status reviewed: 2026-12-11
 
 ## Overall status
 
-The project is in **Phase 2 - Architecture and Resource Allocation**. The Phase 2 file is a draft for review. No architecture, GPIO assignment, power path, physical connector strategy, or circuit has been approved or frozen. No detailed schematic or PCB layout has started.
+The project is in **Phase 2 - Architecture and Resource Allocation**. The Phase 2 file is a draft for review. No architecture, GPIO assignment, power path, host electrical interface, or circuit has been approved or frozen. No detailed schematic or PCB layout has started.
 
 Phase 1 has recorded the requirements and reviewed the available source material, but it is **not formally closed**. Five grouped decisions remain before Phase 2 approval; six grouped design/verification work items carry into Phase 3 or later. Items that need more product evidence or detailed engineering remain open and are carried into the phase where they can be resolved. This does not mean that already answered user requirements are still unanswered.
 
 | Phase | Status | What remains |
 |---|---|---|
-| Phase 1 - Requirements and source review | Requirements and available-source review recorded; closure pending | Confirm or bound supported V4 production revisions by host-interface, pinout, and mechanical compatibility. Heltec modules manage their own RF path and antenna connection; the carrier has no RF design responsibility (including for V3 reference material). Carry unresolved electrical and interface engineering details into later phases. |
+| Phase 1 - Requirements and source review | Requirements and available-source review recorded; closure pending | Confirm or bound supported V4 production revisions and carry host electrical pin/interface assumptions into Phase 2. Physical fit, clearances, and mounting-hole choices belong to PCB layout, not schematic capture or Phase 2 approval. |
 | Phase 2 - Architecture and resource allocation | Underway; draft only | Resolve the architecture-level items below, then obtain engineering approval before freezing the resource map. |
 | Phase 3 - Circuit design | Not started | Select exact parts and design the power input, RS-485, module controls, protection, and other circuits after Phase 2 approval and after the required envelopes are known. |
 | Phase 4 - KiCad implementation | Not started | Begin after architecture and circuit choices are approved. Use the latest stable KiCad; [10.0.8](https://www.kicad.org/download/windows/) is current as of 2026-12-11. Recheck before implementation. |
@@ -19,7 +19,7 @@ Phase 1 has recorded the requirements and reviewed the available source material
 ## Confirmed current baseline
 
 - **Controller scope:** Heltec WiFi LoRa 32 V4 R2 and V4 R8 only. V3 support was removed on 2026-12-10. The available source comparison covers R2 V4.2/V4.3 and R8 V4.3.2; it does not automatically cover every production revision.
-- **GNSS:** supplied with the Heltec V4 through its defined underside 8-way header. The user-supplied diymore listing image shows the GNSS add-on board and cable, apparently marked Quectel L76KB-A58; the exact module SKU is not a carrier requirement. No separate carrier GNSS connector, receiver selection, or RF path is needed. Physical clearance can be checked during layout if fitted; it is not a Phase 2 blocker. Firmware uses VGNSS_Ctrl GPIO34 on R2 or GPIO42 on R8; leave GPIO34 unallocated to carrier functions.
+- **GNSS:** supplied with the Heltec V4 through its defined underside 8-way header. The user-supplied diymore listing image shows the GNSS add-on board and cable, apparently marked Quectel L76KB-A58; the exact module SKU is not a carrier requirement. No separate carrier GNSS connector, receiver selection, or RF path is needed. GNSS adds no Phase 2 or schematic-capture decision; physical clearance belongs to PCB layout only. Firmware uses VGNSS_Ctrl GPIO34 on R2 or GPIO42 on R8; leave GPIO34 unallocated to carrier functions.
 - **USB-C:** use the port on the Heltec module for service; do not route USB data or add a USB connector on the carrier. Keep the module port physically accessible. Its VBUS may power the Heltec through the on-module path, so account for interaction with carrier 5 V injection at JP4.2.
 - **RS-485:** one two-wire Modbus RTU bus, JST connection, software-selectable 9,600/19,200/38,400/57,600/115,200 baud, with 115,200 baud as default and maximum. Onboard 120 Ohm termination is bridged by default and disabled by opening its solder jumper. Combined PCB and transducer current MUST NOT exceed 500 mA at 5 V; nominal draw is unknown.
 - **microSD:** Würth Elektronik WR-CRD socket, MPN 693071030811, selected; SPI mode selected. Probe for a card at power-up; powered removal is not expected. Log the transmitted data and provide CSV export by card transfer or Wi-Fi download. Up-to-32-GB support still needs confirmation.
@@ -33,8 +33,8 @@ See [Phase 1](Phase%201%20-%20Requirements%20and%20Source%20Review.md) for the f
 
 ## Open before Phase 2 approval
 
-1. Confirm or bound the supported production revision range for V4 R2 and V4 R8 by host-interface, pinout, and mechanical compatibility. Heltec manages RF on-module; no carrier RF decision is needed. Until revision coverage is known, use only pins proven free across every revision in scope; otherwise mark them unavailable.
-2. Confirm the carrier's physical host strategy and clearances for J2/J3, populated P4/P5, and USB-C access. The Heltec GNSS add-on is identified by the user-supplied listing image and is not a Phase 2 blocker; check clearance during layout if fitted. Mounting-hole locations may remain TBD for layout if the interface does not depend on them.
+1. Confirm or bound the supported production revision range for V4 R2 and V4 R8. Until revision coverage is known, use only pins proven free across every revision in scope; otherwise mark them unavailable. Physical fit is a PCB-layout concern, not a Phase 2 gate.
+2. Confirm the host electrical interface and connector pin representation for J2/J3 and P4/P5, including R2/R8 differences. Footprint placement/orientation, USB-C and GNSS clearances, and mounting-hole locations are PCB-layout tasks and do not block Phase 2 approval or schematic capture.
 3. Validate the GPIO17/18 proposal for direct Ethernet and microSD chip selects time-multiplexed with OLED SDA/SCL. Resolve OLED reset polarity/behaviour, safe CS pulls and boot states, and whether bus transitions can be made reliable. MCP23017 remains a fallback only.
 4. Confirm WIZ820io nRESET and PWDN safe wiring and whether the intended hardware can poll nINT over SPI without allocating another GPIO.
 5. Define source arbitration among field input, upstream bench input, carrier-regulated 5 V at JP4.2/VUSB, Heltec USB-C VBUS, Heltec Vext, solar, and cell paths. Preserve the 500 mA combined maximum and check the field-input 5 V lower limit.
