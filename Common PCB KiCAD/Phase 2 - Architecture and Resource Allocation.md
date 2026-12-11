@@ -122,6 +122,8 @@ The Heltec Vext regulator's stated maximum is 300 mA at 3.3 V, or 0.99 W input p
 
 The user proposes a lower software-enforced load limit whenever bench power is absent, while retaining 250 mA as the absolute combined maximum. The lower non-bench limit and source-detection method are not defined. Firmware can only reduce loads that it can control or measure; fixed external transducer loads and the source's electrical limits still require an adequate hardware budget. Define the mode signal and controllable-load strategy during circuit/firmware design; this is not a separate Phase 2 blocker.
 
+A voltage divider from the regulator input node after bench/solar diode OR to an ADC1 input could indicate that bench or solar is available, but cannot distinguish those sources. Keep the ADC input within range for 24 V DC plus transient margin. No spare common ADC1 pin is identified in the current GPIO map, and ADC2 is unsuitable while Wi-Fi is active; pin allocation or an external detector/ADC remains open for circuit/firmware design.
+
 ## Proposed functional sheet hierarchy
 
 Use these as Phase 2 block names, not final KiCad sheet names. Reconcile the eventual sheet hierarchy with the user's original schematic-generation prompt before Phase 4.
