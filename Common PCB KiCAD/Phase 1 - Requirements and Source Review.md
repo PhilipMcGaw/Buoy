@@ -112,7 +112,7 @@ The items below do not all block Phase 2. They identify missing evidence or engi
 
 ## Phase 1 exit
 
-Requirements and available source review are recorded well enough to support draft Phase 2 work. Phase 1 is not formally closed: the supported production-revision range and host electrical pin/interface assumptions remain to be confirmed or explicitly bounded. RF is outside carrier scope: V3 and V4 Heltec modules manage their own RF path and antenna connection. Other source/interface engineering inputs above are assigned to later phases. No user-confirmed requirement is being silently replaced. See [Project Status](Project%20Status.md) for phase-level progress and the open-item allocation. No detailed circuit design is frozen.
+Requirements and available-source review are recorded. No unanswered user-level requirement decisions remain, so the Phase 1 baseline is ready for closure; formal closure has not yet been recorded. Supported revision coverage and host electrical pin/interface allocation are Phase 2 work. RF is outside carrier scope: V3 and V4 Heltec modules manage their own RF path and antenna connection. Other engineering inputs are assigned to later phases. See [Project Status](Project%20Status.md) for phase-level status and open-item allocation. No detailed circuit design is frozen.
 
 
 

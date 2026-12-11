@@ -6,11 +6,11 @@ Status reviewed: 2026-12-11
 
 The project is in **Phase 2 - Architecture and Resource Allocation**. The Phase 2 file is a draft for review. No architecture, GPIO assignment, power path, host electrical interface, or circuit has been approved or frozen. No detailed schematic or PCB layout has started.
 
-Phase 1 has recorded the requirements and reviewed the available source material, but it is **not formally closed**. Five grouped decisions remain before Phase 2 approval; six grouped design/verification work items carry into Phase 3 or later. Items that need more product evidence or detailed engineering remain open and are carried into the phase where they can be resolved. This does not mean that already answered user requirements are still unanswered.
+Phase 1 requirements and available-source review are recorded and ready for closure. No unanswered user-level requirement decisions remain. Formal closure has not yet been recorded. Five grouped decisions remain before Phase 2 approval; six grouped design/verification work items carry into Phase 3 or later. Open engineering work is assigned to the phase where it can be resolved; it does not reopen requirements the user has already specified.
 
 | Phase | Status | What remains |
 |---|---|---|
-| Phase 1 - Requirements and source review | Requirements and available-source review recorded; closure pending | Confirm or bound supported V4 production revisions and carry host electrical pin/interface assumptions into Phase 2. Physical fit, clearances, and mounting-hole choices belong to PCB layout, not schematic capture or Phase 2 approval. |
+| Phase 1 - Requirements and source review | Baseline recorded; ready for closure, closure not yet recorded | No user-level requirement decisions remain. Supported revision coverage and host pin/interface allocation are Phase 2 work; physical fit, clearances, and mounting holes are PCB-layout work. |
 | Phase 2 - Architecture and resource allocation | Underway; draft only | Resolve the architecture-level items below, then obtain engineering approval before freezing the resource map. |
 | Phase 3 - Circuit design | Not started | Select exact parts and design the power input, RS-485, module controls, protection, and other circuits after Phase 2 approval and after the required envelopes are known. |
 | Phase 4 - KiCad implementation | Not started | Begin after architecture and circuit choices are approved. Use the latest stable KiCad; [10.0.8](https://www.kicad.org/download/windows/) is current as of 2026-12-11. Recheck before implementation. |
