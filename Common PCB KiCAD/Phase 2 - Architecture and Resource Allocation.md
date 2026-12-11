@@ -50,6 +50,7 @@ The diagram is a functional boundary view. It does not prescribe a complete powe
 | Service and USB power | Use the USB-C connector on the Heltec module for service; do not route USB data or add a USB connector on the carrier | Keep the module port physically accessible. USB D+/D− and USB serial/JTAG stay on the Heltec module and are not carrier signals. The user confirms V4 R2 and R8 share the same USB input-protection circuit and that D2 provides backfeed protection; the R8 schematic shows VUSB through a fuse and protection/power-path network. Treat on-module USB VBUS as a possible Heltec power source and resolve its interaction with carrier 5 V injection and load. |
 | GNSS | GNSS module and Heltec-defined 8-way header are supplied with the V4; no carrier-side GNSS connector, receiver, or RF design | Not a Phase 2 or schematic-capture decision. The user-supplied diymore listing image shows the GNSS add-on and cable, apparently marked Quectel L76KB-A58. Any physical clearance review belongs to PCB layout only. |
 | Heltec GNSS power control | Software selects VGNSS_Ctrl GPIO34 on V4 R2 or GPIO42 on V4 R8 | Leave GPIO34 unused for carrier allocation; preserve the variant-specific onboard control and select its GPIO in firmware. |
+| On-module OLED | Operational status display, including information such as IP address, firmware version, and date/time | Keep the OLED available during normal operation; do not treat it as debug-only or reset it as part of routine carrier SPI activity. Keep GPIO17/18 dedicated to the OLED I2C bus; use separate revision-safe CS GPIOs or an I2C GPIO expander. Exact display content and refresh behaviour are firmware/UI details. |
 
 ## Preliminary resource map
 
@@ -63,7 +64,7 @@ The same physical header pin positions are exposed on all V4 revisions, as confi
 | Status pixel data | GPIO47 | Common V4 R2/R8; J2.13 | No onboard assignment identified in reviewed documents. Prevent LED interface from driving the ESP pin during reset; pixel count and power remain open. |
 | Shared SPI MISO | GPIO48 | Common V4 R2/R8; J2.14 | No onboard assignment identified in reviewed documents. Candidate in reviewed sources; reserve unless this function is free across supported V4 revisions. |
 | Ethernet / microSD | Shared SPI: GPIO15=SCLK, GPIO16=MOSI, GPIO48=MISO; chip-select GPIOs TBD | V4 R2/R8 peripherals | W5200 and microSD SPI sharing is compatible in principle. GPIO17/18 cannot directly be the chip selects because they also carry OLED I2C. Select dedicated common GPIOs or an I2C GPIO expander; ensure both devices remain deselected through reset and boot. |
-| OLED interface | GPIO17=OLED SDA; GPIO18=OLED SCL; GPIO21=OLED reset | V4 R2/R8 | Keep the OLED on its existing I2C pins. Resetting the OLED during SPI does not prevent the WIZ820io or microSD from responding to I2C waveforms if their CS inputs share those pins. |
+| OLED interface | GPIO17=OLED SDA; GPIO18=OLED SCL; GPIO21=OLED reset | V4 R2/R8 | Keep the operational status display on its existing I2C pins. Do not reset/disable it for routine SPI access; use independent chip-select resources. |
 | Mechanical card detect | No GPIO | V4 R2/R8 | Not required: firmware will probe the card at power-up, and powered card removal is not expected. |
 
 ### Resource-fit analysis
