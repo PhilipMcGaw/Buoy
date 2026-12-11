@@ -6,7 +6,7 @@ Status reviewed: 2026-12-11
 
 The project is in **Phase 2 - Architecture and Resource Allocation**. The Phase 2 file is a draft for review. No architecture, GPIO assignment, power path, host electrical interface, or circuit has been approved or frozen. No detailed schematic or PCB layout has started.
 
-Phase 1 requirements and available-source review are recorded and ready for closure. No unanswered user-level requirement decisions remain. Formal closure has not yet been recorded. Four grouped decisions remain before Phase 2 approval; six grouped design/verification work items carry into Phase 3 or later. Open engineering work is assigned to the phase where it can be resolved; it does not reopen requirements the user has already specified.
+Phase 1 requirements and available-source review are recorded and ready for closure. No unanswered user-level requirement decisions remain. Formal closure has not yet been recorded. Four grouped Phase 2 blockers remain before approval; six grouped design/verification work items carry into Phase 3 or later. Open engineering work is assigned to the phase where it can be resolved; it does not reopen requirements the user has already specified.
 
 | Phase | Status | What remains |
 |---|---|---|
@@ -18,7 +18,7 @@ Phase 1 requirements and available-source review are recorded and ready for clos
 
 ## Confirmed current baseline
 
-- **Controller scope:** Heltec WiFi LoRa 32 V4 R2 and V4 R8 only. V3 support was removed on 2026-12-10. The available source comparison covers R2 V4.2/V4.3 and R8 V4.3.2; it does not automatically cover every production revision.
+- **Controller scope:** Heltec WiFi LoRa 32 V4 R2 and V4 R8 only; V3 is excluded from carrier support. The user confirms every V4 revision breaks out the same physical header pins, though assigned GPIO functions can vary. The carrier uses only functions proven free across V4 R2/R8 and revisions; uncertain functions are reserved.
 - **GNSS:** supplied with the Heltec V4 through its defined underside 8-way header. The user-supplied diymore listing image shows the GNSS add-on board and cable, apparently marked Quectel L76KB-A58; the exact module SKU is not a carrier requirement. No separate carrier GNSS connector, receiver selection, or RF path is needed. GNSS adds no Phase 2 or schematic-capture decision; physical clearance belongs to PCB layout only. Firmware uses VGNSS_Ctrl GPIO34 on R2 or GPIO42 on R8; leave GPIO34 unallocated to carrier functions.
 - **USB-C:** use the port on the Heltec module for service; do not route USB data or add a USB connector on the carrier. Keep the module port physically accessible. Its VBUS may power the Heltec through the on-module path, so account for interaction with carrier 5 V injection at JP4.2.
 - **RS-485:** one two-wire Modbus RTU bus, JST connection, software-selectable 9,600/19,200/38,400/57,600/115,200 baud, with 115,200 baud as default and maximum. Onboard 120 Ohm termination is bridged by default and disabled by opening its solder jumper. Combined PCB and transducer current MUST NOT exceed 500 mA at 5 V; nominal draw is unknown.
@@ -33,7 +33,7 @@ See [Phase 1](Phase%201%20-%20Requirements%20and%20Source%20Review.md) for the f
 
 ## Open before Phase 2 approval
 
-1. Complete the cross-variant schematic pin-to-net map for J2/J3 and P4/P5 using the agreed Connector_Generic:Conn_nnxnn symbols (Top_Bottom for two rows). Record R2/R8 pin differences and leave uncertain functions unallocated. Footprint placement/orientation, USB-C and GNSS clearances, and mounting-hole locations are PCB-layout tasks and do not block schematic capture.
+1. Complete the schematic pin-to-net map for common J2/J3 and P4/P5 physical header positions. Record GPIO-function differences across V4 R2/R8 variants and revisions; allocate only functions proven free across supported versions and reserve uncertain ones. Use the agreed Connector_Generic:Conn_nnxnn symbols (Top_Bottom for two rows). Footprints, clearances, and mounting holes are PCB-layout tasks, not schematic-capture blockers.
 2. Validate the GPIO17/18 proposal for direct Ethernet and microSD chip selects time-multiplexed with OLED SDA/SCL. Resolve OLED reset polarity/behaviour, safe CS pulls and boot states, and whether bus transitions can be made reliable. MCP23017 remains a fallback only.
 3. Confirm WIZ820io nRESET and PWDN safe wiring and whether the intended hardware can poll nINT over SPI without allocating another GPIO.
 4. Define source arbitration among field input, upstream bench input, carrier-regulated 5 V at JP4.2/VUSB, Heltec USB-C VBUS, Heltec Vext, solar, and cell paths. Preserve the 500 mA combined maximum and check the field-input 5 V lower limit.

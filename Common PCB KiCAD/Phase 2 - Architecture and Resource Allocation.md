@@ -5,7 +5,7 @@ Status: draft proposal for engineering review. No interface, GPIO mapping, power
 
 ## Basis and scope
 
-This proposal carries forward the recorded Phase 1 requirements for Heltec WiFi LoRa 32 V4 R2 and V4 R8 only. The user removed V3 support on 2026-12-10. Both V4 variants' P4/P5 auxiliary headers are in scope; GPIO17/18 on those headers share the OLED I2C bus. Shared J2/J3 GPIOs remain candidates until their availability is verified across V4 R2, V4 R8, and the included hardware revisions. See [Phase 1 requirements](Phase%201%20-%20Requirements%20and%20Source%20Review.md) and [GPIO conflicts and assignments](GPIO%20conflicts%20and%20assignments.md).
+This proposal carries forward the recorded Phase 1 requirements for Heltec WiFi LoRa 32 V4 R2 and V4 R8 only. The user removed V3 support on 2026-12-10. Both V4 variants' P4/P5 auxiliary headers are in scope; GPIO17/18 on those headers share the OLED I2C bus. The physical J2/J3 pin positions are common across V4 revisions; GPIO functions remain candidates only when proven free across V4 R2/R8 variants and revisions. See [Phase 1 requirements](Phase%201%20-%20Requirements%20and%20Source%20Review.md) and [GPIO conflicts and assignments](GPIO%20conflicts%20and%20assignments.md).
 
 In scope for the first architecture: Heltec module host interface, input power-domain boundaries, one RS-485 port, microSD logging, a modular Ethernet interface, and up to eight on-board NeoPixel-compatible status LEDs. GNSS remains on the Heltec V4 second header. Bridge loads, auxiliary field I/O, and CAN remain deferred.
 
@@ -53,15 +53,15 @@ The diagram is a functional boundary view. It does not prescribe a complete powe
 
 ## Preliminary resource map
 
-The pin conflicts have been checked against the available V4 R2 V4.2 and V4.3 sources and V4 R8 V4.3.2 source. GPIO4, GPIO6, GPIO26, GPIO47, and GPIO48 have no identified onboard functions in those reviewed documents; exact production-revision scope must still be confirmed. P4/P5 provide GPIO15/16 and GPIO17/18 on both supported variants; GPIO17/18 are also connected to the OLED bus. The allocations below are a checked proposal, not a frozen carrier interface.
+The same physical header pin positions are exposed on all V4 revisions, as confirmed by the user. GPIO functions assigned to those positions can vary across R2/R8 variants and revisions. The reviewed V4.2/V4.3 R2 and V4.3.2 R8 sources identify candidate GPIOs; allocate a function only when evidence shows it is free across all relevant V4 versions, otherwise leave it unallocated.
 
 | Function | Proposed resource | Variant scope | State and conflict check |
 |---|---|---|---|
-| RS-485 TX | GPIO4 | Common V4 R2/R8; J3.15 | Present without an identified onboard load in reviewed V4.2/V4.3 R2 and V4.3.2 R8 documents. Candidate assignment checked; confirm exact included revisions. |
-| RS-485 RX | GPIO6 | Common V4 R2/R8; J3.17 | Present without an identified onboard load in reviewed documents. Candidate assignment checked; confirm exact included revisions. |
+| RS-485 TX | GPIO4 | Common V4 R2/R8; J3.15 | Present without an identified onboard load in reviewed V4.2/V4.3 R2 and V4.3.2 R8 documents. Candidate in reviewed sources; reserve unless this function is free across supported V4 revisions. |
+| RS-485 RX | GPIO6 | Common V4 R2/R8; J3.17 | Present without an identified onboard load in reviewed documents. Candidate in reviewed sources; reserve unless this function is free across supported V4 revisions. |
 | RS-485 DE/RE direction | GPIO26 | Common V4 R2/R8; J2.15 | Header label SPICS1 is an ESP alternate function; no onboard peripheral use identified in reviewed schematics. Hold transceiver disabled through reset and firmware startup. |
 | Status pixel data | GPIO47 | Common V4 R2/R8; J2.13 | No onboard assignment identified in reviewed documents. Prevent LED interface from driving the ESP pin during reset; pixel count and power remain open. |
-| Shared SPI MISO | GPIO48 | Common V4 R2/R8; J2.14 | No onboard assignment identified in reviewed documents. Candidate assignment checked; confirm exact included revisions. |
+| Shared SPI MISO | GPIO48 | Common V4 R2/R8; J2.14 | No onboard assignment identified in reviewed documents. Candidate in reviewed sources; reserve unless this function is free across supported V4 revisions. |
 | Ethernet / microSD | Shared SPI: GPIO15=SCLK, GPIO16=MOSI, GPIO48=MISO; GPIO17=Ethernet CS and GPIO18=microSD CS | V4 R2/R8 peripherals | P4/P5 provide GPIO15/16 on both supported variants. W5200 and microSD SPI sharing is electrically compatible in principle; see the bus check below. CS pins are proposed for time-multiplexed use with the debug/config OLED I2C bus; serialize access and hold the OLED in reset during SPI transfers. |
 | OLED reset / SPI arbitration | GPIO21=OLED reset; GPIO17/18 alternate between OLED I2C and SPI CS | V4 R2/R8 | The OLED is only for debug/configuration. Confirm reset polarity and safe transitions, keep both SPI CS inactive while using the display, and prevent I2C activity during SPI transfers. |
 | Mechanical card detect | No GPIO | V4 R2/R8 | Not required: firmware will probe the card at power-up, and powered card removal is not expected. |
@@ -74,26 +74,18 @@ V4 P4/P5 add GPIO15/16/17/18. GPIO15/16 plus GPIO48 carry the SPI clock/data sig
 
 ### Functional resource map proposal
 
-This is a checked pin-function proposal, not an approved or frozen map. The source check covers V4 R2 V4.2/V4.3 and V4 R8 V4.3.2; it does not guarantee unreviewed production revisions.
+This is a checked pin-function proposal, not an approved or frozen map. All V4 revisions break out the same physical header pins; the functions on those pins can change by variant or revision. The user does not guarantee a specific purchased revision, so only functions proven common and free may be allocated; uncertain functions remain reserved.
 
 | Function | Candidate GPIO/function | Scope | Map status |
 |---|---|---|---|
-| RS-485 transmit | GPIO4, UART TX | Common V4 R2/R8 | Checked in reviewed V4 R2/R8 documents; exact production-revision coverage remains to confirm. |
-| RS-485 receive | GPIO6, UART RX | Common V4 R2/R8 | Checked in reviewed V4 R2/R8 documents; exact production-revision coverage remains to confirm. |
+| RS-485 transmit | GPIO4, UART TX | Common V4 R2/R8 | Candidate on a common physical header position; leave unallocated unless this GPIO function is free across supported V4 revisions. |
+| RS-485 receive | GPIO6, UART RX | Common V4 R2/R8 | Candidate on a common physical header position; leave unallocated unless this GPIO function is free across supported V4 revisions. |
 | RS-485 direction | GPIO26, transceiver DE and /RE control | Common V4 R2/R8 | Checked in reviewed V4 R2/R8 documents; hardware must hold the bus driver disabled through reset and firmware start-up. |
 | Status pixels | GPIO47, one-wire pixel data | Common V4 R2/R8 | Checked in reviewed V4 R2/R8 documents; firmware must enforce a per-pixel brightness cap below full output. |
 | Shared Ethernet/microSD SPI | GPIO15=SCLK, GPIO16=MOSI, GPIO48=MISO; GPIO17=Ethernet CS, GPIO18=microSD CS | V4 R2/R8 | Direct chip selects use OLED I2C pins at different times. Keep CS high when idle, serialize OLED and SPI access, and hold OLED in reset during SPI transfers. Verify boot pulls and firmware transitions. |
 | WIZ820io controls | nINT polled over SPI; PWDN held in normal state; nRESET power-on/reset network TBD | V4 development function | No extra GPIO is allocated in the baseline. Confirm the selected driver can poll nINT and start without a dedicated reset GPIO; retain expander or direct GPIO control only if module/driver evidence requires it. |
 
-Under this proposal the V4 R2/R8 carrier map carries RS-485, status indication, and shared Ethernet/microSD SPI. GPIO15/16/48 carry SPI; GPIO17/18 provide direct chip selects and are time-multiplexed with the OLED I2C bus. The MCP23017 is removed from the baseline and kept as a fallback. The assignment was checked against the referenced V4 documents, but is not approved or frozen. Verify exact board revisions, OLED reset/bus sharing behaviour, WIZ820io control requirements and firmware support before circuit design.
-
-Open checks before architecture approval:
-
-1. Identify the exact V4 R2 and V4 R8 hardware revisions supported by the carrier; confirm that the checked GPIO assignments apply to every included revision.
-1. Validate GPIO17/18 time-multiplexing between OLED I2C and SPI chip selects, including OLED reset behaviour, bus serialization, external CS pull-ups and reset/boot states. Keep the MCP23017 as a fallback if the direct arrangement is not robust.
-2. Confirm WIZ820io nRESET/PWDN safe wiring and whether the selected driver can poll nINT without a dedicated GPIO. The shared SPI electrical/protocol compatibility has been checked; final carrier signal integrity and firmware/driver bus switching remain to validate.
-
-This is a pin assignment proposal, not an approved or frozen resource strategy. The development Ethernet module choice is recorded below; exact-revision and interface checks remain open.
+Under this proposal the V4 R2/R8 carrier map carries RS-485, status indication, and shared Ethernet/microSD SPI. GPIO15/16/48 carry SPI; GPIO17/18 provide direct chip selects and are time-multiplexed with the OLED I2C bus. The MCP23017 is removed from the baseline and kept as a fallback. The same physical header pins are present across V4 revisions, but GPIO functions can differ; only proven common/free functions may be allocated. This proposal is not approved or frozen. Remaining approval items are listed below.
 
 ## Bus and interface boundaries
 
@@ -147,7 +139,7 @@ No separate GNSS circuit sheet is proposed because the receiver uses the Heltec'
 
 ## Decisions required before freezing Phase 2
 
-1. Complete the cross-variant schematic pin-to-net map for J2/J3 and P4/P5 using the agreed Connector_Generic:Conn_nnxnn symbols (Top_Bottom for two rows). Record V4 R2/R8 pin differences and leave uncertain functions unallocated. Footprint placement/orientation, USB-C and GNSS clearances, and mounting-hole coordinates are PCB-layout tasks; they do not block schematic capture.
+1. Complete the schematic pin-to-net map for the common physical header positions J2/J3 and P4/P5. Record GPIO-function differences across V4 R2/R8 variants and revisions; allocate a function only when it is proven free across the supported versions, and reserve uncertain functions. Use the agreed Connector_Generic:Conn_nnxnn symbols (Top_Bottom for two rows). Footprints, clearances, and mounting holes are PCB-layout tasks, not schematic-capture blockers.
 2. Validate GPIO17/18 time-multiplexing between OLED I2C and SPI chip selects, including reset polarity/behavior, bus serialization, external CS pull-ups, and reset/boot states. Confirm the direct arrangement is robust; retain MCP23017 only as a fallback if validation or required WIZ820io controls demand it.
 3. Confirm WIZ820io nRESET/PWDN safe wiring and whether its hardware can start without a dedicated reset GPIO; verify that nINT can be polled over SPI if no interrupt GPIO is allocated.
 4. Define power-source arbitration boundaries for upstream bench input (minimum 10 V), carrier-regulated 5 V output injected at JP4.2/VUSB, Heltec USB-C VBUS, Heltec switched Vext at JP4.3/JP4.4, and field/solar/cell paths. Verify D2's protection boundary, Vext current available after upstream 3.3 V loading, and how the 500 mA hard maximum is maintained. Confirm how the field-input 5 V DC lower bound is supported. Nominal load remains unknown.
