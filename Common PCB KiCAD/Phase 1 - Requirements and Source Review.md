@@ -114,7 +114,7 @@ The items below do not all block Phase 2. They identify missing evidence or engi
 
 ## Phase 1 exit
 
-Requirements and available-source review are recorded. No unanswered user-level requirement decisions remain, so the Phase 1 baseline is ready for closure; formal closure has not yet been recorded. Applying the revision-safe policy in the host electrical pin/interface allocation is Phase 2 work. RF is outside carrier scope: V3 and V4 Heltec modules manage their own RF path and antenna connection. Other engineering inputs are assigned to later phases. See [Project Status](Project%20Status.md) for phase-level status and open-item allocation. No detailed circuit design is frozen.
+Requirements and available-source review are recorded. No unanswered user-level requirement decisions remain, so the Phase 1 baseline is ready for closure; formal closure has not yet been recorded. The revision-safe policy is set and the pin/net map is recorded. Functional allocation and validation are Phase 2 work. RF is outside carrier scope: V3 and V4 Heltec modules manage their own RF path and antenna connection. Other engineering inputs are assigned to later phases. See [Project Status](Project%20Status.md) for phase-level status and open-item allocation. No detailed circuit design is frozen.
 
 
 
