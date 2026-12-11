@@ -120,6 +120,8 @@ The user's hand sketch appears to show bench PSU and solar Schottky-diode-ORed i
 
 The Heltec Vext regulator's stated maximum is 300 mA at 3.3 V, or 0.99 W input power. Even at ideal conversion efficiency, that supports less than 200 mA at 5 V, before converter losses and other 3.3 V loads. Therefore Vext alone cannot guarantee the revised 250 mA maximum rail load. Determine required battery-mode load and available source power; use another source or reduce the permitted load for that mode if necessary.
 
+The user proposes a lower software-enforced load limit whenever bench power is absent, while retaining 250 mA as the absolute combined maximum. The lower non-bench limit and source-detection method are not defined. Firmware can only reduce loads that it can control or measure; fixed external transducer loads and the source's electrical limits still require an adequate hardware budget. Define the mode signal and controllable-load strategy during circuit/firmware design; this is not a separate Phase 2 blocker.
+
 ## Proposed functional sheet hierarchy
 
 Use these as Phase 2 block names, not final KiCad sheet names. Reconcile the eventual sheet hierarchy with the user's original schematic-generation prompt before Phase 4.
