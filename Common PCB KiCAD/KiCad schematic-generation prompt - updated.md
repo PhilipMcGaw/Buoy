@@ -47,7 +47,7 @@ The carrier design is to provide for:
 7. Protected digital inputs and protected digital outputs.
 8. Protected analogue inputs.
 9. Half-bridge and full-bridge power-stage capability. Consider whether two half-bridge legs can be configured independently or paired to form a full bridge, but do not treat that topology as final until the electrical requirements are established.
-10. The existing Heltec USB-C connector is an **engineer's service port only**. Use it for the module's native programming, serial console, diagnostics and recovery functions as supported by the board. Do not expand USB onto the carrier PCB, add USB peripheral expansion, or add another USB connector.
+10. The USB-C connector on the Heltec module is the service port for native programming, serial console, diagnostics and recovery as supported by the board. Do not route USB D+/D−, USB serial/JTAG, or other USB signals onto the carrier. Do not add a USB connector to the carrier. Keep the module port physically accessible. Treat on-module VBUS only as a power-source interaction to resolve with carrier 5 V injection; it does not make USB a carrier data interface.
 
 Wi-Fi is required for the buoy. Ethernet is passive/optional provision so the same PCB can be used in a LoRa-to-Internet bridge and other applications; it need not be populated for the buoy.
 
