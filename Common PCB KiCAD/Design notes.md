@@ -16,3 +16,18 @@ Carry these constraints into the schematic and PCB layout:
 - **Solder-jumper style:** Prefer the bridged two-pad KiCad symbol Jumper:SolderJumper_2_Bridged, with footprint Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm. This is the default style unless a specific circuit requires another configuration.
 - **Hand-solder SMD footprints:** For 0805 passive components, prefer KiCad hand-solder footprints, for example Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder and Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder. Component values and ratings remain circuit-dependent.
 - **Power-rail symbols:** Use KiCad power symbols for shared supply rails, as shown: +5V, GND, and +Bat where applicable. The final electrical definition of the battery rail remains subject to the power architecture.
+
+## Design for test and fault-finding
+
+Plan test access during schematic capture and PCB layout, not as a late addition.
+
+- Provide accessible test points for the important supply rails and ground references.
+- Provide access to key signals at functional-block boundaries, including reset/enable, communications buses, sensor outputs, and control signals where they are useful for fault-finding.
+- Place a ground test point close to signal test points where practical, to support short oscilloscope probe-ground connections.
+- Label test points and nominal supply voltages on the silkscreen. Use unambiguous net names and avoid labels that could be confused between voltage domains.
+- Consider zero-ohm links or solder jumpers to isolate or reroute interfaces and functional blocks during bring-up. Document the intended default state and the effect of opening or fitting each link.
+- Consider diagnostic LEDs or spare GPIO access, but include LED current and any pull-up or bias-network current in the power and quiescent-current budgets. Make optional indicators or links DNP/removable where that is useful.
+- Keep high-speed and impedance-sensitive nets under review: do not add long test-point stubs that can degrade signal integrity. Select suitable pad geometry and probing methods for the signal.
+- Review physical probe access against component height, enclosure/mechanical constraints, coating, and the intended test equipment.
+
+These provisions improve bring-up and diagnosis; they do not replace electrical, EMC, environmental, or production validation.
