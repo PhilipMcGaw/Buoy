@@ -12,6 +12,7 @@
 
 ### 2026-12-11
 
+- **Pin-map status correction:** The pin/net mapping is already recorded in the Heltec reference pinout diagrams and [GPIO conflicts and assignments](../Common%20PCB%20KiCAD/GPIO%20conflicts%20and%20assignments.md). Do not list reconstruction of the map as an open Phase 2 blocker. Current open Phase 2 items are GPIO17/18 OLED/SPI time-multiplex validation, WIZ820io control wiring, and power-source arbitration. The status and phase records were updated and pushed in commit `4c54767`; this correction was initially omitted from project memory and added here for durable continuity.
 - **RF scope:** The user clarified that both Heltec V3 and V4 manage the RF path through their own setup; no RF path or antenna interface reaches the carrier PCB. RF is outside Common PCB scope and is not a Phase 1 closure item. Confirm carrier compatibility by board variant, GPIO-function mapping, host interface, and mechanics; physical header pin positions are common across V4 revisions.
 - **Phase and decision status review:** Phase 1 requirements and available-source review are recorded but not formally closed; outstanding points are classified by phase. Phase 2 remains a draft with no approved or frozen GPIO map, power path, or host electrical interface. Mechanical clearances and mounting-hole coordinates belong to PCB layout, not schematic capture. Current status is in [Project Status](../Common%20PCB%20KiCAD/Project%20Status.md). The current GPIO17/18 proposal is direct Ethernet/microSD chip selects time-multiplexed with OLED I2C, pending validation.
 
