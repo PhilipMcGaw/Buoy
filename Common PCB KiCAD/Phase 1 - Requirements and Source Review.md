@@ -90,6 +90,7 @@ Current pin constraint: the carrier supports V4 R2 and V4 R8 only. A GPIO is eli
 - Heltec, [V4 pin-map directory](https://resource.heltec.cn/download/WiFi_LoRa_32_V4/Pinmap/): lists `V4_pinmap.png`. The directory is readable; the image endpoint is exposed but not text-readable in this review.
 - Heltec, [V4.2 datasheet PDF](https://resource.heltec.cn/download/WiFi_LoRa_32_V4/datasheet/WiFi_LoRa_32_V4.2.0.pdf): readable; identifies ESP32-S3R2 and contains the V4.2 pin map and circuit overview. Do not apply it to another hardware revision without confirmation.
 - Heltec documentation, [WiFi LoRa 32 V4 overview](https://wiki.heltec.org/docs/devices/open-source-hardware/esp32-series/lora-32/wifi-lora-32-v4/): describes the V4 family, GNSS connector and resources.
+- [diymore Heltec V4 product listing](https://www.amazon.co.uk/dp/B0GFVQDCBJ): the supplied product image shows a separate GNSS add-on board and cable; the Quectel module marking appears to read L76KB-A58. This corroborates the user-confirmed Heltec-supplied GNSS accessory and module-side 8-way interface. GNSS receiver/interface selection is not a Phase 2 blocker; confirm physical clearance during layout if the accessory is fitted. The exact module marking is image-based evidence, not a fixed carrier component requirement.
 
 ## Open items carried forward
 
@@ -100,7 +101,7 @@ The items below do not all block Phase 2. They identify missing evidence or engi
 3. For RS-485, define the JST family and pinout, cable/fault environment, biasing, isolation and protection. Select a 3.3 V transceiver with evidence of successful use in a compatible system. The bus count, Modbus RTU protocol, selectable baud rates, 115,200 baud default/maximum, and bridged-by-default 120 Ohm termination are confirmed.
 4. WIZ820io is selected for development. Confirm its host/control signal allocation, power budget and development firmware-stack compatibility; revisit lifecycle and production replacement before production design.
 5. The user selected SPI and the Würth Elektronik WR-CRD socket (693071030811, RS Stock No. 201-9071). Verify up-to-32-GB card/software support, socket footprint and assembly, final shared-SPI signal integrity, and firmware/driver bus switching. Logging the transmitted data and CSV export by card or Wi-Fi are requirements; file organisation and export behaviour are later firmware work.
-6. Resolve the V4 R2/R8 physical host interface and carrier mounting strategy. Mounting-hole locations remain TBD. Confirm mechanical clearance for USB-C, populated P4/P5, and the Heltec underside GNSS module if fitted. Keep the under-100 mm by 100 mm, two-layer FR-4 and assembly constraints in force.
+6. Resolve the V4 R2/R8 physical host interface and carrier mounting strategy. Mounting-hole locations remain TBD. Confirm mechanical clearance for USB-C and populated P4/P5. The Heltec GNSS add-on is not a Phase 2 blocker; check its physical clearance during layout if fitted. Keep the under-100 mm by 100 mm, two-layer FR-4 and assembly constraints in force.
 7. Use the latest stable KiCad release; 10.0.8 is the latest stable version checked on 2026-12-11. Recheck before Phase 4 implementation.
 
 ### Explicitly settled or deferred
