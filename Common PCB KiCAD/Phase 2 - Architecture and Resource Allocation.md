@@ -1,6 +1,7 @@
 # Phase 2 - Architecture and Resource Allocation
 
-Status: draft proposal for engineering review. No interface, GPIO mapping, power path, or carrier footprint is frozen. Phase 2 defines architecture and resource boundaries only; it does not contain detailed circuits or a schematic.
+Last reviewed: 2026-12-11
+Status: draft proposal for engineering review. No interface, GPIO mapping, power path, physical host strategy, or carrier footprint is frozen. Phase 2 defines architecture and resource boundaries only; it does not contain detailed circuits or a schematic. See [Project Status](Project%20Status.md) for the consolidated phase status and the split between Phase 2 decisions and later circuit work.
 
 ## Basis and scope
 
@@ -150,6 +151,6 @@ No separate GNSS circuit sheet is proposed because the receiver uses the Heltec'
 2. Validate GPIO17/18 time-multiplexing between OLED I2C and SPI chip selects, including reset polarity/behavior, bus serialization, external CS pull-ups, and reset/boot states. Confirm the direct arrangement is robust; retain MCP23017 only as a fallback if validation or required WIZ820io controls demand it.
 3. Confirm WIZ820io nRESET/PWDN safe wiring and whether its hardware can start without a dedicated reset GPIO; verify that nINT can be polled over SPI if no interrupt GPIO is allocated.
 4. Define power-source arbitration boundaries for upstream bench input (minimum 10 V), carrier-regulated 5 V output injected at JP4.2/VUSB, Heltec USB-C VBUS, Heltec switched Vext at JP4.3/JP4.4, and field/solar/cell paths. Verify D2's protection boundary, Vext current available after upstream 3.3 V loading, and how the 500 mA hard maximum is maintained. Confirm how the field-input 5 V DC lower bound is supported. Nominal load remains unknown.
-5. Confirm up-to-32-GB card/software support and validate the final carrier's SPI signal integrity. The WIZ820io and direct 3.3 V microSD socket are protocol/electrically compatible in principle.
+5. Confirm the physical module host strategy and clearance requirements for J2/J3, populated P4/P5, USB-C access, and the underside GNSS module when fitted. Mounting-hole coordinates can remain open for PCB layout if the carrier interface is established independently.
 
 After review, update the architecture and cross-variant allocation tables with approved choices and return for engineering approval. Do not freeze resource assignments or start detailed circuit/schematic work until the Phase 2 decisions are approved.

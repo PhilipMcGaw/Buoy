@@ -142,7 +142,7 @@ The V4.2 and V4 R8 schematics show two additional 2-pin headers (P4 and P5), car
 | Header GPIO pair | Heltec WiFi LoRa 32 V3.2 | Heltec WiFi LoRa 32 V4 R2 | Heltec WiFi LoRa 32 V4 R8 | Notes | Common status / function allocation |
 |---|---|---|---|---|---|
 | GPIO15 / GPIO16 | No equivalent top 2-pin header | GPIO15 / GPIO16 | GPIO15 / GPIO16 | Auxiliary pair on both supported V4 variants; no OLED signal shown on these GPIOs in the V4 pin maps | Checked proposed shared SPI SCLK/MOSI; confirm exact revisions and connector continuity. |
-| GPIO17 / GPIO18 | No equivalent top 2-pin header | GPIO17 / GPIO18 | GPIO17 / GPIO18 | Auxiliary pair on both supported variants; also OLED_SDA / OLED_SCL | Proposed I2C bus for OLED and expander; check address and electrical loading. |
+| GPIO17 / GPIO18 | No equivalent top 2-pin header | GPIO17 / GPIO18 | GPIO17 / GPIO18 | Auxiliary pair on both supported variants; also OLED_SDA / OLED_SCL | Current proposal: direct Ethernet and microSD chip selects, time-multiplexed with OLED I2C. No expander in baseline; validate reset, pulls, and bus transitions. |
 
 ## Initial common-function GPIO proposal - not frozen
 

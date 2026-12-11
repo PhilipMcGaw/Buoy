@@ -1,0 +1,53 @@
+# Common PCB Project Status
+
+Status reviewed: 2026-12-11
+
+## Overall status
+
+The project is in **Phase 2 - Architecture and Resource Allocation**. The Phase 2 file is a draft for review. No architecture, GPIO assignment, power path, physical connector strategy, or circuit has been approved or frozen. No detailed schematic or PCB layout has started.
+
+Phase 1 has recorded the requirements and reviewed the available source material, but it is **not formally closed**. Five grouped decisions remain before Phase 2 approval; six grouped design/verification work items carry into Phase 3 or later. Items that need more product evidence or detailed engineering remain open and are carried into the phase where they can be resolved. This does not mean that already answered user requirements are still unanswered.
+
+| Phase | Status | What remains |
+|---|---|---|
+| Phase 1 - Requirements and source review | Requirements and available-source review recorded; closure pending | Confirm exact supported V4 hardware/revision envelope and RF options. Carry unresolved electrical, mechanical, and interface details into Phase 2 or Phase 3 as listed below. |
+| Phase 2 - Architecture and resource allocation | Underway; draft only | Resolve the architecture-level items below, then obtain engineering approval before freezing the resource map. |
+| Phase 3 - Circuit design | Not started | Select exact parts and design the power input, RS-485, module controls, protection, and other circuits after Phase 2 approval and after the required envelopes are known. |
+| Phase 4 - KiCad implementation | Not started | Begin after architecture and circuit choices are approved. Use the latest stable KiCad; [10.0.8](https://www.kicad.org/download/windows/) is current as of 2026-12-11. Recheck before implementation. |
+| Phase 5 - Verification and handover | Not started | ERC, documented exceptions, library checks, and the agreed handover outputs follow implementation. |
+
+## Confirmed current baseline
+
+- **Controller scope:** Heltec WiFi LoRa 32 V4 R2 and V4 R8 only. V3 support was removed on 2026-12-10. The available source comparison covers R2 V4.2/V4.3 and R8 V4.3.2; it does not automatically cover every production revision.
+- **GNSS:** supplied with the Heltec V4 and connected through Heltec's defined underside header. There is no separate carrier GNSS connector or receiver selection. Firmware must use VGNSS_Ctrl GPIO34 on R2 or GPIO42 on R8; leave GPIO34 unallocated to carrier functions.
+- **USB-C:** retain each Heltec USB-C as the engineer service port. It can also supply the board through the Heltec VUSB path; carrier injection at JP4.2 and USB-C VBUS must not be driven against each other.
+- **RS-485:** one two-wire Modbus RTU bus, JST connection, software-selectable 9,600/19,200/38,400/57,600/115,200 baud, with 115,200 baud as default and maximum. Onboard 120 Ohm termination is bridged by default and disabled by opening its solder jumper. Combined PCB and transducer current MUST NOT exceed 500 mA at 5 V; nominal draw is unknown.
+- **microSD:** Würth Elektronik WR-CRD socket, MPN 693071030811, selected; SPI mode selected. Probe for a card at power-up; powered removal is not expected. Log the transmitted data and provide CSV export by card transfer or Wi-Fi download. Up-to-32-GB support still needs confirmation.
+- **Ethernet:** WIZnet WIZ820io (W5200) selected for development only. It is not a production selection; revisit lifecycle and replacement before production.
+- **Status pixels:** up to eight PCB-mounted chained NeoPixel-compatible LEDs. Firmware must enforce a brightness cap below full output; set its numeric value after the pixel and total current budget are known.
+- **Power:** a shared nominal +5 V rail serves the PCB and external RS-485 devices; references to 5.2 V mean this same rail. Bench input is at least 10 V DC upstream; the carrier is to regulate to 5 V for injection at JP4.2/VUSB. Installed use includes Li-ion cells and solar. Gateway input is two-wire, polarity-independent 5-24 V DC or 24 V AC at 50-60 Hz, with rectification, smoothing, and hold-up. Assume up to 48 V peak before regulation. Source arbitration, power/current ratings, transient envelope, and hold-up duration remain open.
+- **Mechanical and assembly limits:** outline under 100 mm by 100 mm, two-layer FR-4, 1 oz copper; mounting-hole positions TBD. Passive components 0805 or larger, ICs SOIC, and other components at least 1.27 mm pitch, except microSD card-holder contacts.
+- **Development environment:** -10 C to +50 C ambient and conformal coating. Detailed enclosure, ingress, vibration, and other environmental qualification requirements are deferred.
+
+See [Phase 1](Phase%201%20-%20Requirements%20and%20Source%20Review.md) for the full requirements and evidence, [Phase 2](Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md) for the proposal, and [GPIO conflicts and assignments](GPIO%20conflicts%20and%20assignments.md) for the pin evidence and candidate map.
+
+## Open before Phase 2 approval
+
+1. Confirm the supported production revision range for V4 R2 and V4 R8, including RF options. Until the range is known, use only pins proven free across every revision in scope; otherwise mark them unavailable.
+2. Confirm the carrier's physical host strategy and clearances for J2/J3, populated P4/P5, USB-C access, and the underside GNSS module. Mounting-hole locations may remain TBD for layout if the interface does not depend on them.
+3. Validate the GPIO17/18 proposal for direct Ethernet and microSD chip selects time-multiplexed with OLED SDA/SCL. Resolve OLED reset polarity/behaviour, safe CS pulls and boot states, and whether bus transitions can be made reliable. MCP23017 remains a fallback only.
+4. Confirm WIZ820io nRESET and PWDN safe wiring and whether the intended hardware can poll nINT over SPI without allocating another GPIO.
+5. Define source arbitration among field input, upstream bench input, carrier-regulated 5 V at JP4.2/VUSB, Heltec USB-C VBUS, Heltec Vext, solar, and cell paths. Preserve the 500 mA combined maximum and check the field-input 5 V lower limit.
+
+## Carry into Phase 3 or later
+
+- Select and verify the exact RS-485 transceiver, JST family/pinout, bus biasing, protection, isolation approach, and cable/fault envelope. These remain open; the transceiver must operate from 3.3 V and have evidence of successful use in a compatible system.
+- Complete the input conditioning and wide-input regulation design, including rectifier, hold-up, transient protection, voltage derating, thermal limits, and source interaction. No regulator or protection component is selected.
+- Confirm up-to-32-GB card/software support, socket footprint/assembly, final shared-SPI signal integrity, and later firmware export behaviour.
+- Verify WIZ820io power/control requirements and development firmware-stack compatibility; do not treat its development selection as a production choice.
+- Select LED parts/population and calculate a current budget within the combined 500 mA maximum. Measure prototype current at the maximum allowed brightness pattern.
+- Define detailed component ratings, protection behaviour, manufacturing rules, and physical layout constraints before schematic and PCB release.
+
+## Deferred from the initial design
+
+CAN, bridge loads/stages, and auxiliary digital/analogue field I/O are intentionally deferred. They are not unresolved Phase 2 features and must not receive GPIO allocations or circuit designs unless reopened by the user.

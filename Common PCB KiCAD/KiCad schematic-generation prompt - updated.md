@@ -8,11 +8,19 @@ Act as a senior electronics design engineer experienced in ESP32-S3 systems, mix
 
 ## Current project state and source of truth
 
-Phase 1 (requirements and source review) has been completed and recorded in [Phase 1 - Requirements and Source Review](Phase%201%20-%20Requirements%20and%20Source%20Review.md). Phase 2 (architecture and resource allocation) is underway. Its current proposal is [Phase 2 - Architecture and Resource Allocation](Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md), with candidate pins and conflicts in [GPIO conflicts and assignments](GPIO%20conflicts%20and%20assignments.md). Neither architecture nor GPIO mapping is approved or frozen, and detailed circuit design and schematic implementation have not started. Use [project memories](../.agents/Common%20PCB%20KiCAD-memories.md) for durable user decisions and dated context, and [project rules](../.agents/Common%20PCB%20KiCAD.md) for process constraints. These records preserve the project history; do not repeat completed Phase 1 work unless a new decision or evidence requires an update.
+Phase 1 requirements and available-source review are recorded, but Phase 1 is not formally closed; open items and their phase assignment are listed in [Project Status](Project%20Status.md) and [Phase 1](Phase%201%20-%20Requirements%20and%20Source%20Review.md). Phase 2 (architecture and resource allocation) is underway. Its current proposal is [Phase 2](Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md), with candidate pins and conflicts in [GPIO conflicts and assignments](GPIO%20conflicts%20and%20assignments.md). Neither architecture nor GPIO mapping is approved or frozen, and detailed circuit design and schematic implementation have not started. Use [project memories](../.agents/Common%20PCB%20KiCAD-memories.md) for durable user decisions and dated context, and [project rules](../.agents/Common%20PCB%20KiCAD.md) for process constraints. Do not repeat the recorded requirements unless new evidence or an explicit user decision requires an update.
 
-The active initial-design scope is the Heltec WiFi LoRa 32 V4 R2 and V4 R8 compatibility assessment; V3 support was removed by the user on 2026-12-10. The design includes RS-485; microSD; optional modular Ethernet; power-domain architecture; and up to eight NeoPixel-compatible status LEDs. GNSS uses the Heltec V4 second header; no separate carrier GNSS interface is required. CAN, bridge stages, and auxiliary digital/analogue field I/O are deferred from the initial design. Do not allocate pins or design circuits for deferred functions unless the user reopens them. See the Phase 1 and Phase 2 records for the complete current requirements, proposed choices, assumptions, and unresolved decisions.
+### Active project scope and status
 
-## Design context and status
+The current carrier supports Heltec WiFi LoRa 32 V4 R2 and V4 R8 only; the user removed V3 support on 2026-12-10. Exact supported production revisions and RF options still need confirmation. The active initial design covers the Heltec host interface, power architecture, one RS-485 interface, a directly connected microSD socket, WIZ820io Ethernet for development, and up to eight PCB-mounted NeoPixel-compatible status LEDs. The Ethernet module selection is development-only. GNSS and its connector are supplied/defined by Heltec; there is no separate carrier GNSS interface. CAN, bridge loads/stages, and auxiliary digital/analogue I/O are deferred; do not allocate pins or design their circuits unless reopened by the user.
+
+The confirmed bus, power, assembly, environmental and logging requirements are in [Phase 1](Phase%201%20-%20Requirements%20and%20Source%20Review.md). Candidate architecture and GPIO assignments remain provisional in [Phase 2](Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md). See [Project Status](Project%20Status.md) for open items by phase.
+
+## Original reusable prompt baseline
+
+The following generic baseline sections are retained as source history and engineering guidance. Their project-specific examples are superseded wherever they conflict with the Active project scope above and the linked Phase 1/2 records. Do not treat any old candidate or deferred function below as part of the current initial design.
+
+### Original design context and status
 
 This is a working-draft specification for a reusable carrier/control PCB built around a **Heltec WiFi LoRa 32 V4** module. Intended applications include:
 
@@ -26,7 +34,7 @@ The agreed direction is to retain the module's Wi-Fi and LoRa, provide PCB funct
 
 These are candidates, not final selections: W5500 SPI Ethernet controller; shared SPI bus with independent chip selects if validated; two half-bridge legs pairable as a full H-bridge; external ADC for precision analogue measurement; optional low-side MOSFET digital outputs; optional isolation for fieldbus and I/O. No electrical ratings, channel counts, component selections, pin allocation, bus topology, schematic, PCB layout, thermal design, EMC performance, or electrical safety performance has been specified or validated. ESP32 firmware will be developed later; Phase 3 defines hardware interfaces and safe electrical behaviour without depending on completed firmware.
 
-## Confirmed functional requirements
+### Original baseline functional requirements
 
 The carrier design is to provide for:
 
@@ -138,29 +146,28 @@ Use a source–coupling-path–victim model when reviewing each potentially nois
 
 ## Required schematic organisation
 
-Create a hierarchical KiCad schematic with a top-level system sheet and functional child sheets. A suggested breakdown is:
+After the architecture and circuits are approved, create a hierarchical KiCad schematic with a top-level system sheet and functional child sheets. The active scope suggests:
 
 1. **Top-level / system interconnect** — Heltec module interface, sheet connectors, power domains and major signal buses.
-2. **Controller and module interface** — exact module symbol or a carefully documented connector representation, pin mapping and reserved pins.
-3. **Ethernet** — optional W5500-based implementation or clearly documented alternative, SPI, PHY-side support and RJ45/magnetics arrangement.
-4. **RS-485** — transceiver, bus connector, protection, biasing and selectable termination as appropriate.
-5. **CAN provision** — controller signals, optional transceiver footprint, protection, connector and selectable termination.
-6. **MicroSD** — card socket, SPI signals, card detect if practical, supply decoupling and ESD protection.
-7. **Protected digital I/O** — input and output conditioning/protection, field connectors and clearly identified power references.
-8. **Protected analogue input** — input protection, filtering, scaling/current-input provision and external ADC if justified by the requirements.
-9. **Half-bridge / full-bridge stages** — modular, clearly separated power-stage channels, control interface, protection, sensing and load connectors. Keep this at block/interface level until ratings are agreed.
-10. **Power management** — input power, regulation, domain separation, protection, monitoring and power-good/reset signals.
-11. **Connectors, programming and test** — external interfaces, test points, programming/service boundaries and assembly options.
+2. **Heltec host interface** — separate V4 R2/R8 pin mapping, reserved functions, P4/P5 and service access.
+3. **Power input and domains** — field/bench input boundaries, source selection, rectification, hold-up, regulation and supply monitoring.
+4. **RS-485** — selected 3.3 V transceiver, JST bus connector, protection, biasing and user-required bridged-by-default 120 Ohm termination.
+5. **Development Ethernet** — WIZ820io interface, supply and safe reset/power-down control; retain lifecycle caveat.
+6. **microSD logging** — direct Würth WR-CRD socket in SPI mode, decoupling and signal protection as justified.
+7. **Status LEDs** — up to eight chained pixels, supply boundary, data interface and current-budget note.
+8. **Connectors and test** — external interfaces, test points, service boundaries and population options.
+
+Do not add CAN, bridge-stage, or auxiliary digital/analogue I/O sheets in the initial design. Reopen those functions only on explicit user direction.
 
 Adjust the sheet breakdown if the design warrants it, but preserve functional separation and make the top-level sheet easy to understand.
 
 ## Work in gated phases
 
-### Phase 1 - requirements and source review (completed)
+### Phase 1 - requirements and source review (recorded; closure pending)
 
-- The completed requirements/status table, source review, evidence limits, and unresolved-items register are maintained in [Phase 1 - Requirements and Source Review](Phase%201%20-%20Requirements%20and%20Source%20Review.md).
-- Do not repeat Phase 1. Update its record only when new evidence or an explicit user decision changes the baseline.
-- Use the Phase 1 record and later dated decisions in project memories to determine what is confirmed, proposed, deferred, or unresolved. The historic baseline text above is superseded wherever it differs from those records.
+- The requirements/status table, available-source review, evidence limits, and carried-forward items are maintained in [Phase 1 - Requirements and Source Review](Phase%201%20-%20Requirements%20and%20Source%20Review.md).
+- The requirement baseline is recorded well enough to support draft Phase 2 work. Phase 1 is not formally closed until its remaining scope/revision and source items are confirmed or explicitly carried to later phases.
+- Use [Project Status](Project%20Status.md), the Phase 1 record, and later dated decisions in project memories to determine what is confirmed, proposed, deferred, or unresolved. Update the record only when new evidence or an explicit user decision changes the baseline.
 
 ### Phase 2 — architecture and resource allocation (underway; draft only)
 
@@ -192,6 +199,7 @@ Where ratings or requirements are missing, use a clearly marked placeholder inte
 After the architecture and component choices are approved:
 
 - Generate a native, editable KiCad project and hierarchical schematic using the target KiCad version agreed with the user.
+- Recheck the latest stable KiCad release before implementation; KiCad 10.0.8 was the latest stable version checked on 2026-12-11.
 - Use valid KiCad symbols, footprints and library references. Do not fabricate library identifiers.
 - Keep project libraries and project-specific symbols/footprints organised and portable.
 - Apply consistent reference designators, net names, sheet names and annotations.
@@ -212,7 +220,7 @@ Deliver:
 - Power-domain and interface summary.
 - ERC report and a list of waived/intentional exceptions.
 - An unresolved-items and assumptions register.
-- A short design note explaining how the optional Ethernet, CAN, RS-485, SD-card and bridge functions are populated or omitted for each intended application.
+- A short design note explaining the active Ethernet, RS-485, microSD and status LED configurations, plus listing CAN, bridge stages and auxiliary I/O as intentionally deferred.
 
 Do not claim the design is production-ready, electrically validated, or EMC-compliant merely because the schematic opens or ERC passes.
 
