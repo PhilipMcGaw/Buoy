@@ -1,6 +1,6 @@
 # Heltec WiFi LoRa 32 GPIO conflicts and cross-variant availability
 
-Scope: Phase 1 evidence table and checked, provisional carrier GPIO allocation. Current support is WiFi LoRa 32 V4 R2 and V4 R8 only; the user removed V3 support on 2026-12-10. The supplied product image depicts the V4 R2 OLED/GNSS form. The current source check covers V4 R2 V4.2 and V4.3 and V4 R8 V4.3.2. A GPIO may be considered available for shared use only when availability is guaranteed across both supported variants and every included hardware revision. P4/P5 GPIO15/16/17/18 are available on both V4 variants; GPIO17/18 also share the OLED bus and that conflict must be addressed. GPIO46 is unavailable by user direction. GNSS use is confirmed; V4 R2/R8 connector pin maps differ. Confirm exact supported production revisions before freezing the allocation.
+Scope: Phase 1 evidence table and checked, provisional carrier GPIO allocation. Current support is WiFi LoRa 32 V4 R2 and V4 R8 only; the user removed V3 support on 2026-12-10. The supplied product image depicts the V4 R2 OLED/GNSS form. The current source check covers V4 R2 V4.2 and V4.3 and V4 R8 V4.3.2. A GPIO may be considered available for shared use only when availability is guaranteed across both supported variants and every included hardware revision. P4/P5 GPIO15/16/17/18 are available on both V4 variants; GPIO17/18 also share the OLED bus and that conflict must be addressed. GPIO46 is unavailable by user direction. GNSS use is confirmed; V4 R2/R8 connector pin maps differ. No exact production revision is guaranteed; allocate only pins verified common across the supported R2/R8 variants and reviewed revisions, and treat unverified pins as unavailable.
 
 ## GNSS connector information
 
@@ -146,7 +146,7 @@ The V4.2 and V4 R8 schematics show two additional 2-pin headers (P4 and P5), car
 
 ## Initial common-function GPIO proposal - not frozen
 
-The following is a checked resource-allocation proposal for review, not a frozen assignment. GPIO4, GPIO6, GPIO26, GPIO47 and GPIO48 have no identified onboard function in the reviewed V4.2/V4.3 R2 and V4.3.2 R8 sources. Confirm exact supported production revisions before schematic or PCB implementation.
+The following is a checked resource-allocation proposal for review, not a frozen assignment. GPIO4, GPIO6, GPIO26, GPIO47 and GPIO48 have no identified onboard function in the reviewed V4.2/V4.3 R2 and V4.3.2 R8 sources. Apply the settled revision-safe rule: use only GPIOs proven common in reviewed R2/R8 sources; treat unverified pins as unavailable until evidence is checked.
 
 | Proposed GPIO | Function | Why it is in the first-pass proposal | Status / constraint |
 |---:|---|---|---|

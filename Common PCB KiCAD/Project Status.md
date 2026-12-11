@@ -6,11 +6,11 @@ Status reviewed: 2026-12-11
 
 The project is in **Phase 2 - Architecture and Resource Allocation**. The Phase 2 file is a draft for review. No architecture, GPIO assignment, power path, host electrical interface, or circuit has been approved or frozen. No detailed schematic or PCB layout has started.
 
-Phase 1 requirements and available-source review are recorded and ready for closure. No unanswered user-level requirement decisions remain. Formal closure has not yet been recorded. Five grouped decisions remain before Phase 2 approval; six grouped design/verification work items carry into Phase 3 or later. Open engineering work is assigned to the phase where it can be resolved; it does not reopen requirements the user has already specified.
+Phase 1 requirements and available-source review are recorded and ready for closure. No unanswered user-level requirement decisions remain. Formal closure has not yet been recorded. Four grouped decisions remain before Phase 2 approval; six grouped design/verification work items carry into Phase 3 or later. Open engineering work is assigned to the phase where it can be resolved; it does not reopen requirements the user has already specified.
 
 | Phase | Status | What remains |
 |---|---|---|
-| Phase 1 - Requirements and source review | Baseline recorded; ready for closure, closure not yet recorded | No user-level requirement decisions remain. Supported revision coverage and host pin/interface allocation are Phase 2 work; physical fit, clearances, and mounting holes are PCB-layout work. |
+| Phase 1 - Requirements and source review | Baseline recorded; ready for closure, closure not yet recorded | No user-level requirement decisions remain. The conservative revision-safe GPIO policy is settled; host pin/interface allocation remains Phase 2 work; physical fit, clearances, and mounting holes are PCB-layout work. |
 | Phase 2 - Architecture and resource allocation | Underway; draft only | Resolve the architecture-level items below, then obtain engineering approval before freezing the resource map. |
 | Phase 3 - Circuit design | Not started | Select exact parts and design the power input, RS-485, module controls, protection, and other circuits after Phase 2 approval and after the required envelopes are known. |
 | Phase 4 - KiCad implementation | Not started | Begin after architecture and circuit choices are approved. Use the latest stable KiCad; [10.0.8](https://www.kicad.org/download/windows/) is current as of 2026-12-11. Recheck before implementation. |
@@ -33,11 +33,10 @@ See [Phase 1](Phase%201%20-%20Requirements%20and%20Source%20Review.md) for the f
 
 ## Open before Phase 2 approval
 
-1. Confirm or bound the supported production revision range for V4 R2 and V4 R8. Until revision coverage is known, use only pins proven free across every revision in scope; otherwise mark them unavailable. Physical fit is a PCB-layout concern, not a Phase 2 gate.
-2. Confirm the host electrical interface and connector pin representation for J2/J3 and P4/P5, including R2/R8 differences. Footprint placement/orientation, USB-C and GNSS clearances, and mounting-hole locations are PCB-layout tasks and do not block Phase 2 approval or schematic capture.
-3. Validate the GPIO17/18 proposal for direct Ethernet and microSD chip selects time-multiplexed with OLED SDA/SCL. Resolve OLED reset polarity/behaviour, safe CS pulls and boot states, and whether bus transitions can be made reliable. MCP23017 remains a fallback only.
-4. Confirm WIZ820io nRESET and PWDN safe wiring and whether the intended hardware can poll nINT over SPI without allocating another GPIO.
-5. Define source arbitration among field input, upstream bench input, carrier-regulated 5 V at JP4.2/VUSB, Heltec USB-C VBUS, Heltec Vext, solar, and cell paths. Preserve the 500 mA combined maximum and check the field-input 5 V lower limit.
+1. Complete the cross-variant schematic pin-to-net map for J2/J3 and P4/P5 using the agreed Connector_Generic:Conn_nnxnn symbols (Top_Bottom for two rows). Record R2/R8 pin differences and leave uncertain functions unallocated. Footprint placement/orientation, USB-C and GNSS clearances, and mounting-hole locations are PCB-layout tasks and do not block schematic capture.
+2. Validate the GPIO17/18 proposal for direct Ethernet and microSD chip selects time-multiplexed with OLED SDA/SCL. Resolve OLED reset polarity/behaviour, safe CS pulls and boot states, and whether bus transitions can be made reliable. MCP23017 remains a fallback only.
+3. Confirm WIZ820io nRESET and PWDN safe wiring and whether the intended hardware can poll nINT over SPI without allocating another GPIO.
+4. Define source arbitration among field input, upstream bench input, carrier-regulated 5 V at JP4.2/VUSB, Heltec USB-C VBUS, Heltec Vext, solar, and cell paths. Preserve the 500 mA combined maximum and check the field-input 5 V lower limit.
 
 ## Carry into Phase 3 or later
 
