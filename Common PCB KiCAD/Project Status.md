@@ -10,7 +10,7 @@ Phase 1 has recorded the requirements and reviewed the available source material
 
 | Phase | Status | What remains |
 |---|---|---|
-| Phase 1 - Requirements and source review | Requirements and available-source review recorded; closure pending | Confirm exact supported V4 hardware/revision envelope and RF options. Carry unresolved electrical, mechanical, and interface details into Phase 2 or Phase 3 as listed below. |
+| Phase 1 - Requirements and source review | Requirements and available-source review recorded; closure pending | Confirm or bound supported V4 production revisions by host-interface, pinout, and mechanical compatibility. RF options are outside carrier scope because the antenna connection remains on the Heltec module. Carry unresolved electrical and interface engineering details into later phases. |
 | Phase 2 - Architecture and resource allocation | Underway; draft only | Resolve the architecture-level items below, then obtain engineering approval before freezing the resource map. |
 | Phase 3 - Circuit design | Not started | Select exact parts and design the power input, RS-485, module controls, protection, and other circuits after Phase 2 approval and after the required envelopes are known. |
 | Phase 4 - KiCad implementation | Not started | Begin after architecture and circuit choices are approved. Use the latest stable KiCad; [10.0.8](https://www.kicad.org/download/windows/) is current as of 2026-12-11. Recheck before implementation. |
@@ -33,7 +33,7 @@ See [Phase 1](Phase%201%20-%20Requirements%20and%20Source%20Review.md) for the f
 
 ## Open before Phase 2 approval
 
-1. Confirm the supported production revision range for V4 R2 and V4 R8, including RF options. Until the range is known, use only pins proven free across every revision in scope; otherwise mark them unavailable.
+1. Confirm or bound the supported production revision range for V4 R2 and V4 R8 by host-interface, pinout, and mechanical compatibility. RF options are outside carrier scope. Until revision coverage is known, use only pins proven free across every revision in scope; otherwise mark them unavailable.
 2. Confirm the carrier's physical host strategy and clearances for J2/J3, populated P4/P5, USB-C access, and the underside GNSS module. Mounting-hole locations may remain TBD for layout if the interface does not depend on them.
 3. Validate the GPIO17/18 proposal for direct Ethernet and microSD chip selects time-multiplexed with OLED SDA/SCL. Resolve OLED reset polarity/behaviour, safe CS pulls and boot states, and whether bus transitions can be made reliable. MCP23017 remains a fallback only.
 4. Confirm WIZ820io nRESET and PWDN safe wiring and whether the intended hardware can poll nINT over SPI without allocating another GPIO.

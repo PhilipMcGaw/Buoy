@@ -12,6 +12,7 @@
 
 ### 2026-12-11
 
+- **RF scope:** The user clarified that the Heltec V4 antenna connection is on the module and does not reach the carrier PCB. RF options are outside Common PCB scope and are not a Phase 1 closure item. Confirm carrier compatibility by board revision, host interface, pinout, and mechanics instead.
 - **Phase and decision status review:** Reviewed the work pulled from the other computer. Phase 1 is clarified as requirements and available-source review recorded but not formally closed; its open items are classified as Phase 2 decisions, Phase 3 design inputs, later firmware/validation work, or intentionally deferred features. Phase 2 remains a draft with no approved or frozen GPIO map, power path, or physical host strategy. Current status and next-gate items are in [Project Status](../Common%20PCB%20KiCAD/Project%20Status.md). Corrected the stale GPIO17/18 expander description; the current baseline proposes direct Ethernet/microSD chip selects time-multiplexed with OLED I2C, pending validation.
 
 ### 2026-12-10
