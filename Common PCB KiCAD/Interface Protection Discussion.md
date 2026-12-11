@@ -24,7 +24,7 @@ The following examples were supplied inline in the project discussion on 2026-12
 
 ## Relevance to the Common PCB RS-485 port
 
-The project requirement remains one 3.3 V, two-wire, half-duplex RS-485 Modbus RTU bus taken off-board through a JST connector, with an on-board 120 Ohm termination resistor disabled by an openable solder jumper and bridged by default. The combined PCB and transducer load limit remains 500 mA at 5 V.
+The project requirement remains one 3.3 V, two-wire, half-duplex RS-485 Modbus RTU bus taken off-board through a JST connector, with an on-board 120 Ohm termination resistor disabled by an openable solder jumper and bridged by default. The combined PCB and transducer load limit is 250 mA at 5 V.
 
 When the RS-485 circuit is developed, use these examples only to prompt separate review of:
 
