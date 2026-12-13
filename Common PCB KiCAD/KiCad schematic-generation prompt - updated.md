@@ -203,6 +203,7 @@ After the architecture and component choices are approved:
 - Use valid KiCad symbols, footprints and library references. Do not fabricate library identifiers.
 - Keep project libraries and project-specific symbols/footprints organised and portable.
 - Apply consistent reference designators, net names, sheet names and annotations.
+- Follow the project's established schematic drafting and presentation conventions in [Design notes](Design%20notes.md) and `.agents/Common PCB KiCAD.md`: clear connector-centred functional blocks, legible pin names/numbers, orderly signal flow, explicit shared-resource/configuration annotations, consistent power symbols, and uncluttered print-scale sheets.
 - Use hierarchical labels and global labels deliberately; avoid ambiguous net naming.
 - Include connector pin tables and clear power-domain labels.
 - Mark optional/population-selectable components and assembly variants explicitly.
