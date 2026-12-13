@@ -31,3 +31,21 @@ Plan test access during schematic capture and PCB layout, not as a late addition
 - Review physical probe access against component height, enclosure/mechanical constraints, coating, and the intended test equipment.
 
 These provisions improve bring-up and diagnosis; they do not replace electrical, EMC, environmental, or production validation.
+
+
+## Schematic drafting and presentation conventions
+
+The UPDI-interface KiCad schematic was reviewed as the user's established drafting example. Carry its clear, connector-centred presentation into the Common PCB schematics, while retaining the Common PCB's required hierarchical sheet structure. These are schematic readability and drafting conventions; they do not override electrical requirements or component datasheets.
+
+- Use a clean, uncluttered A4 schematic sheet where the circuit fits legibly. Use additional hierarchical sheets rather than shrinking text or crowding a large circuit onto one page.
+- Group circuitry by functional interface or purpose. Keep connector symbols, interface-conditioning/protection components, and the associated controller/transceiver circuitry visually associated so the complete signal path can be followed readily.
+- Give external connectors clear reference designators and functional names. Show pin numbers and meaningful pin/net names; do not leave externally accessible pins represented only by anonymous numbers where their function is known.
+- Use consistent connector-symbol conventions. Prefer the project's specified `Connector_Generic:Conn_nnxnn` symbols and Top_Bottom arrangement for two-row connectors. Choose the physical footprint separately and verify its pin numbering/orientation against the datasheet and PCB view.
+- Make signal flow easy to follow, normally from external connector/interface towards the processing device, with related signals grouped. Use short, orderly wires and local net labels where they improve readability; avoid unnecessary wire crossings and long wandering connections.
+- Use explicit net names for shared or non-obvious signals. Where a signal is shared between alternative functions, make that sharing visible and annotate whether the functions can operate simultaneously. Do not imply independent interfaces where they share a UART, bus, or control line.
+- Show configuration choices explicitly with the appropriate solder-jumper or link symbol, clear default state, and an annotation describing the effect of each position. Apply the project's Poka Yoke UART crossover convention where TX/RX reversal is a genuine interface risk.
+- Keep power distribution visually consistent: use named KiCad power symbols for shared rails and ground, identify voltage domains clearly, and show local decoupling at the device supply pins. Do not use a power symbol to conceal an unresolved source or back-feed path.
+- Place component references and values so they remain readable and do not overlap symbols, wires, labels, or other fields. Use consistent symbol orientation and spacing within a functional block.
+- Add concise text notes for non-obvious electrical behaviour, configuration restrictions, shared resources, and known limitations. Keep lengthy rationale in the project documentation and link/reference it rather than crowding the drawing.
+- Maintain a useful title block with circuit/project title and author/company information. Keep sheet titles and hierarchy names descriptive and consistent with the functional blocks.
+- Run ERC and review the rendered sheets visually at normal print scale. A syntactically valid or ERC-clean schematic is not necessarily legible; check connector pin readability, label placement, junctions, power domains, and page balance.
