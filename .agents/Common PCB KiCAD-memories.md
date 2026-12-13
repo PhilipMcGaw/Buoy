@@ -9,6 +9,11 @@
 
 ## Dated decisions and context
 
+### 2026-12-13
+
+- **Schematic drafting conventions:** The user asked to carry their established UPDI-interface schematic presentation into the common WiFi LoRa 32 PCB project. The reviewed style is captured as drafting guidance in [project rules](Common%20PCB%20KiCAD.md) and [Design notes](../Common%20PCB%20KiCAD/Design%20notes.md), and referenced by the schematic-generation prompt. It covers legible A4 sheets, connector-centred functional grouping, meaningful pin/net labels, clear signal flow, explicit shared-resource and jumper behaviour, consistent power symbols, readable annotation/title blocks, and print-scale visual review. These are presentation conventions, not new electrical requirements; the Common PCB's hierarchical architecture and existing project constraints remain governing.
+
+
 ### 2026-12-11
 
 - **PCB test access and design for debugging:** The user asked to incorporate the Hackaday article [Don't Forget the Test Points](https://hackaday.com/2026/12/05/dont-forget-the-test-points/) into the Buoy repository's PCB rules. The rules now call for accessible test points at important power rails, ground references, and functional-block/interface boundaries; nearby grounds for probing; clear silkscreen labels and nominal rail voltages; optional zero-ohm links or solder jumpers with documented default states; and consideration of diagnostic LEDs/spare GPIOs without compromising quiescent-current budgets. High-speed/impedance-sensitive nets must not acquire long test stubs without signal-integrity review. These are design-for-debug provisions, not validation. See [Common PCB KiCAD project rules](Common%20PCB%20KiCAD.md) and [Design notes](../Common%20PCB%20KiCAD/Design%20notes.md). Source: [Hackaday, 2026-12-05](https://hackaday.com/2026/12/05/dont-forget-the-test-points/).
