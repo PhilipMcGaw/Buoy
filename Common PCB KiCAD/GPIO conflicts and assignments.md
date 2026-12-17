@@ -229,3 +229,19 @@ Molex part 47219-2001 is an evaluated alternative. Molex describes it as an 8-co
 ### Adafruit 4682 microSD breakout module
 
 Adafruit PID 4682 is a complete SPI/SDIO microSD breakout, not the socket's manufacturer part number. The user reports its host header pitch as 2.45 mm, which meets the project's 1.27 mm hand-soldering threshold at the module interface; the fine-pitch card socket is factory-mounted on the breakout. Adafruit's [guide](https://cdn-learn.adafruit.com/downloads/pdf/adafruit-microsd-spi-sdio.pdf) specifies 3.3 V-only card power, SPI or SDIO signals, and DET card detection with an onboard 4.7 kOhm pull-up (low with no card, high with a card inserted). It has no voltage regulator or level shifter. The [Adafruit CAD parts directory](https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/4682%20Micro%20SD%20Breakout) provides 3D model files; the separate [PCB source repository](https://github.com/adafruit/Adafruit-MicroSD-SPI-or-SDIO-card-breakout-PCB) contains EagleCAD schematic and board files. Confirm host connector population/mounting, 32 GB support, and ESP firmware interface before selecting it. No ESP GPIOs are allocated yet.
+
+## ATtiny1616 power monitoring and external RS-485 power control — 2026-12-17
+
+| Function | ATtiny1616 GPIO allocation | Status |
+|---|---:|---|
+| I²C SDA/SCL to ESP32-S3 | 2 | Functional assignment; exact pins TBD |
+| Addressable status LED data | 1 | Functional assignment; exact pin TBD |
+| ESP32-S3 reset | 1 | Functional assignment; exact pin TBD |
+| Ethernet active-low reset | 1 | Functional assignment; exact pin TBD |
+| Solar input voltage measurement | 1 | New functional assignment; ADC-capable pin TBD |
+| Bench PSU input voltage measurement | 1 | New functional assignment; ADC-capable pin TBD |
+| Total current measurement | 1 | New functional assignment; ADC-capable pin TBD; sensing point/circuit TBD |
+| Shared external RS-485 +5 V high-side switch control | 1 | New functional assignment; exact pin TBD; default OFF at reset/start-up |
+| **Total assigned** | **9** | **Eight GPIOs remain before UART breakout** |
+
+The ATtiny1616 provides 17 general-purpose GPIOs after reserving PA0 for UPDI. The optional standalone UART breakout consumes two further GPIOs, leaving six unallocated. The RS-485 high-side switch is shared by all external modules; individual module switching is not required. This functional count does not replace pin-multiplexing and ADC-capability checks during detailed mapping.
