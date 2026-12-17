@@ -18,8 +18,24 @@ Phase 1 requirements and available-source review are recorded and ready for clos
 
 ## Confirmed current baseline
 
+## Agreed ATtiny1616 interface decision — 2026-12-17
+
+This decision supersedes earlier UART-link, selectable-jumper, and separate-I²C-expander proposals in this document.
+
+- ESP32-S3 is the I²C controller/master; ATtiny1616 is the I²C target/slave.
+- I²C is the **only operational interface between the processors**, sharing the OLED bus on GPIO17 (SDA) and GPIO18 (SCL). No additional ESP32 GPIO is needed for the processor link.
+- No operational UART or interrupt line is required. The ESP32-S3 polls the 1616; polling interval, response-time requirements, I²C address, register map, and protocol remain open.
+- The ATtiny1616 itself provides separate Ethernet and microSD chip-select outputs. There is no separate GPIO-expander IC.
+- The ATtiny1616 manages auxiliary analogue/digital I/O, addressable status LEDs, ESP32-S3 reset, and Ethernet-controller reset. Exact 1616 pins and reset circuitry remain to be designed.
+- The six-pin extended UPDI header from [PhilipMcGaw/UPDI-interface](https://github.com/PhilipMcGaw/UPDI-interface) remains the sole programming interface; its KiCad design is authoritative for connector footprint and pin assignment. The ESP32-S3 has no UPDI role.
+- The programming-header UART may connect directly to the ATtiny1616 UART for standalone engineering/debug access only. It is not connected to the ESP32-S3.
+- The two proposed three-way UART solder jumpers are removed and MUST NOT be implemented.
+
+Check shared-bus pull-ups, capacitance, address uniqueness, and power-up behaviour during circuit design. Reset circuitry must default the ESP32-S3 and Ethernet controller to released states. This decision does not freeze detailed pin assignments or circuitry.
+
+
 - **Controller scope:** Heltec WiFi LoRa 32 V4 R2 and V4 R8 only; V3 is excluded from carrier support. The user confirms every V4 revision breaks out the same physical header pins, though assigned GPIO functions can vary. The carrier uses only functions proven free across V4 R2/R8 and revisions; uncertain functions are reserved.
-- **ATtiny1616 co-processor:** An ATtiny1616 is intended alongside the Heltec ESP32-S3. It manages the auxiliary analogue and digital I/O. Detailed channel counts, electrical ranges, protection, measurement performance, and the division of low-level versus application-level responsibilities remain to be defined. A permanent UART connection is not required; two three-way solder jumpers will select the ATtiny UART between the ESP32-S3 and the UART pins on the programming/debug header. The existing six-pin extended UPDI header from [UPDI-interface](https://github.com/PhilipMcGaw/UPDI-interface) is the sole ATtiny1616 programming interface; its repository KiCad design is authoritative for footprint and pin assignment. The ESP32-S3 does not manage or drive UPDI. No ESP32 UPDI path or UPDI source-selection circuit is required. The separate UART debug routing remains optional; its normal-use requirement and default jumper positions remain open. See [ATtiny1616 Coprocessor Architecture](ATtiny1616%20Coprocessor%20Architecture.md).
+- **ATtiny1616 co-processor:** The ATtiny1616 is the I²C target/slave and the ESP32-S3 is the I²C controller/master. I²C on the existing OLED bus (GPIO17/18) is the only operational interface between them; the ESP32 polls the 1616. No operational UART, interrupt line, separate GPIO expander, or three-way UART solder jumpers are required. The 1616 provides Ethernet and microSD chip-select outputs and manages auxiliary analogue/digital I/O, status LEDs, ESP32-S3 reset, and Ethernet-controller reset. Exact 1616 pins, I²C protocol, polling parameters, and reset circuitry remain to be defined. The existing six-pin extended UPDI header from [UPDI-interface](https://github.com/PhilipMcGaw/UPDI-interface) remains the sole programming interface; its KiCad design is authoritative. The header UART may provide standalone debug access only and is not connected operationally to the ESP32-S3. See [ATtiny1616 Coprocessor Architecture](ATtiny1616%20Coprocessor%20Architecture.md).
 - **On-module OLED:** an operational status display for information such as IP address, firmware version, and date/time. It is not debug-only and should remain available during normal operation. Exact content/layout and refresh behaviour are firmware/UI details.
 - **GNSS:** supplied with the Heltec V4 through its defined underside 8-way header. The user-supplied diymore listing image shows the GNSS add-on board and cable, apparently marked Quectel L76KB-A58; the exact module SKU is not a carrier requirement. No separate carrier GNSS connector, receiver selection, or RF path is needed. GNSS adds no Phase 2 or schematic-capture decision; physical clearance belongs to PCB layout only. Firmware uses VGNSS_Ctrl GPIO34 on R2 or GPIO42 on R8; leave GPIO34 unallocated to carrier functions.
 - **USB-C:** use the port on the Heltec module for service; do not route USB data or add a USB connector on the carrier. Keep the module port physically accessible. Its VBUS may power the Heltec through the on-module path, so account for interaction with carrier 5 V injection at JP4.2.
@@ -37,9 +53,9 @@ See [Phase 1](Phase%201%20-%20Requirements%20and%20Source%20Review.md) for the f
 
 ## Open before Phase 2 approval
 
-1. Replace the direct GPIO17/18 chip-select proposal. Those pins are also OLED SDA/SCL: an I2C START/data sequence can assert the Ethernet CS while clocking it, and SCL edges would toggle the microSD CS. Holding the OLED in reset does not prevent this conflict. Choose dedicated common GPIOs or an I2C GPIO expander for the two CS lines, with safe deselected states during reset/boot.
+1. Replace the direct GPIO17/18 chip-select proposal. Those pins are also OLED SDA/SCL: an I2C START/data sequence can assert the Ethernet CS while clocking it, and SCL edges would toggle the microSD CS. Holding the OLED in reset does not prevent this conflict. Use two ATtiny1616 GPIO outputs for the chip-select lines, with safe deselected states during reset/boot. A separate GPIO expander is not part of the architecture.
 2. Finalise WIZ820io control wiring and driver mode. WIZnet specifies PWDN low for normal operation and nRESET active low for at least 2 us, followed by at least 150 ms after release before use. Its interrupt registers can be read over SPI, so nINT polling can avoid a dedicated GPIO if the chosen driver supports polling. Select the reset connection and confirm the firmware polling approach.
-3. Define the ATtiny1616/ESP32-S3 interface for auxiliary I/O and status-LED control, including whether the optional UART link is required in normal operation and its protocol. Confirm the default positions and implementation details for the two three-way UART-routing jumpers. The external UPDI header and separate optional UART routing are recorded in the [co-processor architecture](ATtiny1616%20Coprocessor%20Architecture.md); do not invent a protocol or GPIO assignment before the remaining decisions are made.
+3. Define the ATtiny1616 I²C register interface, polling interval, response-time requirements, and timeout/recovery behaviour. Allocate 1616 pins for Ethernet/microSD chip selects, LED data, auxiliary I/O and reset controls; verify safe reset defaults and power sequencing. The I²C architecture is decided; protocol details and pin assignments remain open.
 
 ## Carry into Phase 3 or later
 
