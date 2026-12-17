@@ -6,7 +6,7 @@ Status reviewed: 2026-12-17
 
 The project is in **Phase 2 - Architecture and Resource Allocation**. The Phase 2 file is a draft for review. No architecture, GPIO assignment, power path, host electrical interface, or circuit has been approved or frozen. No detailed schematic or PCB layout has started.
 
-Phase 1 requirements and available-source review are recorded and ready for closure. No unanswered user-level requirement decisions remain. Formal closure has not yet been recorded. Two grouped Phase 2 blockers remain before approval; six grouped design/verification work items carry into Phase 3 or later. Open engineering work is assigned to the phase where it can be resolved; it does not reopen requirements the user has already specified.
+Phase 1 requirements and available-source review are recorded and ready for closure. No unanswered user-level requirement decisions remain. Formal closure has not yet been recorded. Three grouped Phase 2 blockers remain before approval; six grouped design/verification work items carry into Phase 3 or later. Open engineering work is assigned to the phase where it can be resolved; it does not reopen requirements the user has already specified.
 
 | Phase | Status | What remains |
 |---|---|---|
