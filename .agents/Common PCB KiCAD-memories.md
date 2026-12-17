@@ -9,6 +9,10 @@
 
 ## Dated decisions and context
 
+### 2026-12-17
+
+- **ATtiny1616 co-processor and UART routing:** The buoy carrier is to include an ATtiny1616 alongside the Heltec ESP32-S3. Its application responsibilities are not yet defined. A permanent UART connection is not required; two three-way solder jumpers select the ATtiny1616 UART between the ESP32-S3 UART and the UART pins on the programming/debug header, with TX/RX crossed and the two hosts mutually exclusive. The ATtiny1616 programming interface MUST reuse the existing six-pin extended UPDI header from [PhilipMcGaw/UPDI-interface](https://github.com/PhilipMcGaw/UPDI-interface); its KiCad schematic/PCB are authoritative for the exact footprint and pin assignment. The UART pins on that header are debug access, not a permanently connected interface. Detailed requirements and open decisions are in [ATtiny1616 Coprocessor Architecture](../Common%20PCB%20KiCAD/ATtiny1616%20Coprocessor%20Architecture.md) and [Phase 2](../Common%20PCB%20KiCAD/Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md).
+
 ### 2026-12-13
 
 - **Schematic drafting conventions:** The user asked to carry their established UPDI-interface schematic presentation into the common WiFi LoRa 32 PCB project. The reviewed style is captured as drafting guidance in [project rules](Common%20PCB%20KiCAD.md) and [Design notes](../Common%20PCB%20KiCAD/Design%20notes.md), and referenced by the schematic-generation prompt. It covers legible A4 sheets, connector-centred functional grouping, meaningful pin/net labels, clear signal flow, explicit shared-resource and jumper behaviour, consistent power symbols, readable annotation/title blocks, and print-scale visual review. These are presentation conventions, not new electrical requirements; the Common PCB's hierarchical architecture and existing project constraints remain governing.
