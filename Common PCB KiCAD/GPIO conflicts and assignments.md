@@ -153,7 +153,7 @@ The V3.2 schematic/pin map, V4.2 and V4.3 R2 sources, and V4 R8 4.3.2 schematic/
 
 ### Additional V4 2-pin headers
 
-The V4.2 and V4 R8 schematics show two additional 2-pin headers (P4 and P5), carrying GPIO15/16 and GPIO17/18. The pin maps show GPIO17 and GPIO18 also serve the onboard OLED SDA/SCL signals. Populate P4/P5 on both supported variants. Keep GPIO17/18 on the OLED I2C bus; select separate chip-select GPIOs or an I2C GPIO expander for Ethernet and microSD.
+The V4.2 and V4 R8 schematics show two additional 2-pin headers (P4 and P5), carrying GPIO15/16 and GPIO17/18. The pin maps show GPIO17 and GPIO18 also serve the onboard OLED SDA/SCL signals. Populate P4/P5 on both supported variants. Keep GPIO17/18 on the shared OLED/ATtiny1616 I²C bus; the ATtiny1616 provides the Ethernet and microSD chip-select outputs.
 
 | Header GPIO pair | Heltec WiFi LoRa 32 V3.2 | Heltec WiFi LoRa 32 V4 R2 | Heltec WiFi LoRa 32 V4 R8 | Notes | Common status / function allocation |
 |---|---|---|---|---|---|
@@ -172,7 +172,7 @@ The following is a checked resource-allocation proposal for review, not a frozen
 | GPIO47 | Unallocated ESP32-S3 GPIO candidate | Checked common pin in reviewed V4 documents | Released from the NeoPixel data proposal; verify cross-variant availability before assigning another function. |
 | GPIO48 | Shared SPI MISO | Checked common pin in reviewed V4 documents | Verify this function is common across V4 variants; otherwise reserve. |
 
-The checked shared map uses GPIO4/6/26 for RS-485 and GPIO15/16/48 for shared Ethernet/microSD SPI. The addressable status LEDs are proposed to be controlled by the ATtiny1616, not GPIO47. The earlier proposal to use GPIO17/18 as direct chip selects is rejected. They are also OLED SDA/SCL: I2C start/data and clock activity can assert the external SPI chip selects and clock unintended data. Resetting the OLED does not isolate the SPI devices. Choose dedicated revision-safe GPIOs or an I2C GPIO expander with CS outputs pulled to the deselected state. WIZ820io and microSD may share SPI mode 0 with separate CS lines; validate final signal integrity and firmware bus switching. See the [Phase 2 functional resource map](Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md). The assignment is checked but not frozen; exact purchased revision is unknown by design; uncertain GPIO functions remain unallocated.
+The checked shared map uses GPIO4/6/26 for RS-485 and GPIO15/16/48 for shared Ethernet/microSD SPI. The addressable status LEDs are proposed to be controlled by the ATtiny1616, not GPIO47. The earlier proposal to use GPIO17/18 as direct chip selects is rejected. They are also OLED SDA/SCL: I2C start/data and clock activity can assert the external SPI chip selects and clock unintended data. Resetting the OLED does not isolate the SPI devices. Use ATtiny1616 GPIO outputs for Ethernet and microSD chip select, with safe inactive defaults. WIZ820io and microSD may share SPI mode 0 with separate CS lines; validate final signal integrity and firmware bus switching. See the [Phase 2 functional resource map](Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md). The assignment is checked but not frozen; exact purchased revision is unknown by design; uncertain GPIO functions remain unallocated.
 
 ### GPIO-matrix pin assignment proposal - not frozen
 
