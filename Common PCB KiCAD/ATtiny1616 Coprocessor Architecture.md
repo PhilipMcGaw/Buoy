@@ -115,7 +115,9 @@ The UART routing is optional. If neither host connection is required, leave the 
 - Keep the programming/debug header accessible for programming and standalone debugging.
 - Provide suitable test access to the ATtiny1616 UART signals and local ground where practical, without adding long stubs to fast signal paths.
 - Check reset and power-up behaviour so neither host interface drives the ATtiny1616 UART unexpectedly.
-- Verify I/O voltage compatibility, supply arrangement, signal levels, and any required isolation or series protection during circuit design. These electrical details are not yet specified.
+- Power the ATtiny1616 from the nominal +3V3 logic rail so its UART I/O is compatible with the ESP32-S3's 3.3 V logic. With both devices operating at 3.3 V logic, connect UART TX/RX directly; no level shifter is required. Verify the final supply source, rail tolerance, power sequencing, and unpowered-I/O behaviour during circuit design.
+- Add this explicit note to the schematic: "ATtiny1616 SUPPLY: +3V3. UART I/O: 3.3 V LOGIC. DIRECT CONNECTION TO ESP32-S3 - NO LEVEL SHIFTER REQUIRED."
+- Add "3V3 ONLY" beside the ATtiny1616 on the PCB silkscreen, and "UART: 3V3 LOGIC" beside the UART solder jumpers. These labels identify the board's intended supply and interface levels; they do not replace verification of the final power and signal circuits.
 - Do not allocate ESP32-S3 GPIOs for the UART until the V4 R2/R8 revision-safe GPIO review confirms the selected pins are available.
 
 ## Firmware and communications
