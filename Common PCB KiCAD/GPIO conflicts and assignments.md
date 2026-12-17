@@ -143,7 +143,7 @@ This retained comparison transcribes manufacturer pin maps for V3.2, V4 R2 (V4.2
 | J2.10 | GPIO35 / LED_Write / SPIIO6 / FSPID / SUBSPID | GPIO35 / LED_Write / SPIIO6 / FSPID / SUBSPID | GPIO35 / SPIIO6 / FSPID / SUBSPID | Partial - LED_Write moves to GPIO46 on R8 | No - LED_Write role differs; GPIO46 on R8. |
 | J2.11 | GPIO34 / SPIIO5 / FSPICS0 / SUBSPICS0 | GPIO34 / VGNSS_Ctrl / SPIIO5 / FSPICS0 / SUBSPICS0 | GPIO34 / SPIIO5 / FSPICS0 / SUBSPICS0 | Partial - VGNSS_Ctrl moves to GPIO42 on R8; V3 has no native GNSS interface | No - VGNSS_Ctrl role differs; moved to GPIO42 on R8. |
 | J2.12 | GPIO33 / SPIIO4 / FSPIHD / SUBSPIHD | GPIO33 / SPIIO4 / FSPIHD / SUBSPIHD | GPIO33 / SPIIO4 / FSPIHD / SUBSPIHD | Yes | No - hold for memory/SPI alternate functions. |
-| J2.13 | GPIO47 | GPIO47 | GPIO47 | Yes | Checked candidate in reviewed V4 documents; not assigned to status-pixel output because the ATtiny1616 controls the LEDs. Available as an ESP32-S3 candidate subject to cross-variant verification. |
+| J2.13 | GPIO47 | GPIO47 | GPIO47 | Yes | Checked candidate in reviewed V4 documents; not assigned to status-pixel output because the ATtiny1616 controls the LEDs. Assigned to Ethernet SPI chip select. |
 | J2.14 | GPIO48 | GPIO48 | GPIO48 | Yes | Checked candidate in reviewed V4 documents; proposed shared SPI MISO; verify this GPIO function is free across V4 revisions; otherwise reserve. |
 | J2.15 | GPIO26 / SPICS1 | GPIO26 / SPICS1 | GPIO26 / SPICS1 | Yes | Checked candidate in reviewed V4 documents; proposed RS-485 DE/RE; verify this GPIO function is free across V4 revisions; otherwise reserve. |
 | J2.16 | GPIO21 / OLED_RST | GPIO21 / OLED_RST | GPIO21 / OLED_RST | Yes | No - OLED reset. |
@@ -196,7 +196,7 @@ The following is a checked resource-allocation proposal for review, not a frozen
 | GPIO47 | Ethernet SPI chip select | Checked common pin in reviewed V4 documents | Assigned to Ethernet CS; keep inactive high during ESP32-S3 reset/boot and GPIO high-impedance using an external pull-up to +3V3. |
 | GPIO48 | Shared SPI MISO | Checked common pin in reviewed V4 documents | Verify this function is common across V4 variants; otherwise reserve. |
 
-The checked shared map uses GPIO4/6/26 for RS-485 and GPIO15/16/48 for Ethernet SPI. The addressable status LEDs are controlled by the ATtiny1616, not GPIO47. GPIO17/18 are OLED SDA/SCL and the shared ATtiny1616 I²C bus; do not use them as direct Ethernet chip select. Ethernet CS is ESP32-S3 GPIO47; active-low reset is an ATtiny1616 output. The microSD interface has been removed; local logging uses onboard ESP32 flash. See the [Phase 2 functional resource map](Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md). Exact ATtiny1616 pins remain to be mapped; uncertain ESP32-S3 GPIO functions remain unallocated.
+The checked shared map uses GPIO4/6/26 for RS-485 and GPIO15/16/48 for Ethernet SPI. The addressable status LEDs are controlled by the ATtiny1616; GPIO47 is assigned to Ethernet CS. GPIO17/18 are OLED SDA/SCL and the shared ATtiny1616 I²C bus; do not use them as direct Ethernet chip select. Ethernet CS is ESP32-S3 GPIO47; active-low reset is an ATtiny1616 output. The microSD interface has been removed; local logging uses onboard ESP32 flash. See the [Phase 2 functional resource map](Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md). Exact ATtiny1616 pins remain to be mapped; uncertain ESP32-S3 GPIO functions remain unallocated.
 
 ### GPIO-matrix pin assignment proposal - not frozen
 
