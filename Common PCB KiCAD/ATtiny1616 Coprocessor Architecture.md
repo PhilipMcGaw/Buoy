@@ -42,19 +42,9 @@ The UART signals on this header are separate debug access. They do not need to b
 
 The existing six-pin extended UPDI header from [PhilipMcGaw/UPDI-interface](https://github.com/PhilipMcGaw/UPDI-interface) is the sole programming interface for the ATtiny1616. Reuse that repository's KiCad schematic and PCB as the authoritative reference for connector footprint, exact pin assignment, and associated extended programming/debug signals.
 
-The ESP32-S3 does not manage, generate, or route UPDI programming signals. Do not add an ESP32-S3 UPDI driver, a second UPDI electrical path, a UPDI source-selection circuit, or associated control GPIO/firmware. The optional UART debug routing described below is separate from UPDI and must not be repurposed as a programming path.\n\nThe existing UPDI-interface design documents the absence of high-voltage UPDI activation; do not claim recovery capability beyond that hardware.\n\n<!-- Removed: ESP32-S3 UPDI path -->\n\nThe former ESP32 programming-path proposal is withdrawn.
+The ESP32-S3 does not manage, generate, or route UPDI programming signals. Do not add an ESP32-S3 UPDI driver, a second UPDI electrical path, a UPDI source-selection circuit, or associated control GPIO/firmware. The optional UART debug routing described below is separate from UPDI and must not be repurposed as a programming path.
 
-
-
-
-
-
-
-
-
-
-
-
+The existing UPDI-interface design documents the absence of high-voltage UPDI activation; do not claim recovery capability beyond that hardware.
 
 ## Selectable UART routing
 
@@ -99,7 +89,7 @@ No default fitted position has yet been approved. The design must make the chose
 - Fit/select both jumpers to the programming/debug-header side.
 - The header UART pins are then connected to the ATtiny1616 UART with TX/RX crossed.
 - The ESP32-S3 UART is isolated from the ATtiny1616 UART by the jumpers.
-- UPDI programming access remains available through the established programming interface.
+- UPDI programming access remains available through the external six-pin header and is independent of the UART jumper positions.
 
 ### UART not in use
 
@@ -139,7 +129,8 @@ Do not add a protocol, baud rate, or firmware feature to the requirements until 
 
 ## Open design items
 
-1. Define detailed auxiliary analogue/digital I/O requirements (channel counts, electrical ranges, accuracy, bandwidth, protection, and safe states), and the division of responsibility between the ATtiny1616 and ESP32-S3.\n2. Define the status information/commands required by the ATtiny1616 to drive the addressable LEDs, and confirm whether the optional UART is the normal-operation inter-processor link.
+1. Define detailed auxiliary analogue/digital I/O requirements (channel counts, electrical ranges, accuracy, bandwidth, protection, and safe states), and the division of responsibility between the ATtiny1616 and ESP32-S3.
+2. Define the status information/commands required by the ATtiny1616 to drive the addressable LEDs, and confirm whether the optional UART is the normal-operation inter-processor link.
 2. Decide whether normal operation needs ESP32-S3-to-ATtiny1616 UART communication or whether UART is only for development/debug.
 3. Confirm the ESP32-S3 UART peripheral and revision-safe GPIO assignment, if the ESP connection is retained.
 4. Confirm the exact three-way solder-jumper symbol, footprint, pad numbering, and safe bridge positions in the target KiCad library.
