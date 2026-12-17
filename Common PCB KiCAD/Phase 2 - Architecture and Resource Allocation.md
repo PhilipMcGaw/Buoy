@@ -5,6 +5,22 @@ Status: draft proposal for engineering review. No interface, GPIO mapping, power
 
 ## Basis and scope
 
+## Agreed ATtiny1616 interface decision — 2026-12-17
+
+This decision supersedes earlier UART-link, selectable-jumper, and separate-I²C-expander proposals in this document.
+
+- ESP32-S3 is the I²C controller/master; ATtiny1616 is the I²C target/slave.
+- I²C is the **only operational interface between the processors**, sharing the OLED bus on GPIO17 (SDA) and GPIO18 (SCL). No additional ESP32 GPIO is needed for the processor link.
+- No operational UART or interrupt line is required. The ESP32-S3 polls the 1616; polling interval, response-time requirements, I²C address, register map, and protocol remain open.
+- The ATtiny1616 itself provides separate Ethernet and microSD chip-select outputs. There is no separate GPIO-expander IC.
+- The ATtiny1616 manages auxiliary analogue/digital I/O, addressable status LEDs, ESP32-S3 reset, and Ethernet-controller reset. Exact 1616 pins and reset circuitry remain to be designed.
+- The six-pin extended UPDI header from [PhilipMcGaw/UPDI-interface](https://github.com/PhilipMcGaw/UPDI-interface) remains the sole programming interface; its KiCad design is authoritative for connector footprint and pin assignment. The ESP32-S3 has no UPDI role.
+- The programming-header UART may connect directly to the ATtiny1616 UART for standalone engineering/debug access only. It is not connected to the ESP32-S3.
+- The two proposed three-way UART solder jumpers are removed and MUST NOT be implemented.
+
+Check shared-bus pull-ups, capacitance, address uniqueness, and power-up behaviour during circuit design. Reset circuitry must default the ESP32-S3 and Ethernet controller to released states. This decision does not freeze detailed pin assignments or circuitry.
+
+
 This proposal carries forward the recorded Phase 1 requirements for Heltec WiFi LoRa 32 V4 R2 and V4 R8 only. The user removed V3 support on 2026-12-10. Both V4 variants' P4/P5 auxiliary headers are in scope; GPIO17/18 on those headers share the OLED I2C bus. The physical J2/J3 pin positions are common across V4 revisions; GPIO functions remain candidates only when proven free across V4 R2/R8 variants and revisions. See [Phase 1 requirements](Phase%201%20-%20Requirements%20and%20Source%20Review.md) and [GPIO conflicts and assignments](GPIO%20conflicts%20and%20assignments.md).
 
 In scope for the first architecture: Heltec module host interface, input power-domain boundaries, one RS-485 port, microSD logging, a modular Ethernet interface, addressable onboard status LEDs, and an ATtiny1616 co-processor managing auxiliary analogue/digital I/O and the status LEDs. GNSS remains on the Heltec V4 second header. Bridge loads and CAN remain deferred.
@@ -35,7 +51,7 @@ flowchart LR
     ESP <-->|SPI mode selected| SD
     ESP <-->|Module host interface - selection open| ETH
     TINY -->|One-wire pixel data| PIX
-    ESP <-->|Status/control interface TBD; UART candidate| TINY
+    ESP <-->|I²C on shared OLED bus; polling| TINY
     PWR --> HOST
     PWR --> EXT
     EXT --> JST
@@ -48,11 +64,11 @@ The diagram is a functional boundary view. It does not prescribe a complete powe
 | Item | Draft architecture | Status / constraint |
 |---|---|---|
 | V4 R2/R8 host | J2/J3, each with 18 positions, plus P4/P5 carrying GPIO15/16 and GPIO17/18 | Use the shared J2/J3 pin positions and P4/P5 on both supported variants. J2/J3 contain some variant-specific onboard functions; reserve affected GPIOs. GPIO17/18 are the OLED I2C bus and cannot also directly serve as SPI chip selects. |
-| V4 resource policy | Allocate shared functions only to GPIOs verified in the reviewed V4 R2 and R8 sources; use P4/P5 for SPI SCLK/MOSI and find a safe CS solution | Direct use of GPIO17/18 as Ethernet/microSD chip-selects conflicts electrically with OLED I2C: I2C activity can select and clock SPI devices, and OLED reset does not isolate those devices. Use dedicated common GPIOs or an I2C GPIO expander with safe CS pulls. The reviewed documents cover R2 V4.2/V4.3 and R8 V4.3.2. Apply the settled rule: any pin not proven available across the supported variants and reviewed revisions is unavailable. |
+| V4 resource policy | Allocate shared functions only to GPIOs verified in the reviewed V4 R2 and R8 sources; use P4/P5 for SPI SCLK/MOSI and find a safe CS solution | Direct use of GPIO17/18 as Ethernet/microSD chip-selects conflicts electrically with OLED I2C: I2C activity can select and clock SPI devices, and OLED reset does not isolate those devices. Use ATtiny1616 GPIO outputs for the two chip-select signals, with safe deselected states through reset and boot. The reviewed documents cover R2 V4.2/V4.3 and R8 V4.3.2. Apply the settled rule: any pin not proven available across the supported variants and reviewed revisions is unavailable. |
 | Service and USB power | Use the USB-C connector on the Heltec module for service; do not route USB data or add a USB connector on the carrier | Keep the module port physically accessible. USB D+/D− and USB serial/JTAG stay on the Heltec module and are not carrier signals. The user confirms V4 R2 and R8 share the same USB input-protection circuit and that D2 provides backfeed protection; the R8 schematic shows VUSB through a fuse and protection/power-path network. Treat on-module USB VBUS as a possible Heltec power source and resolve its interaction with carrier 5 V injection and load. |
 | GNSS | GNSS module and Heltec-defined 8-way header are supplied with the V4; no carrier-side GNSS connector, receiver, or RF design | Not a Phase 2 or schematic-capture decision. The user-supplied diymore listing image shows the GNSS add-on and cable, apparently marked Quectel L76KB-A58. Any physical clearance review belongs to PCB layout only. |
 | Heltec GNSS power control | Software selects VGNSS_Ctrl GPIO34 on V4 R2 or GPIO42 on V4 R8 | Leave GPIO34 unused for carrier allocation; preserve the variant-specific onboard control and select its GPIO in firmware. |
-| On-module OLED | Operational status display, including information such as IP address, firmware version, and date/time | Keep the OLED available during normal operation; do not treat it as debug-only or reset it as part of routine carrier SPI activity. Keep GPIO17/18 dedicated to the OLED I2C bus; use separate revision-safe CS GPIOs or an I2C GPIO expander. Exact display content and refresh behaviour are firmware/UI details. |
+| On-module OLED | Operational status display, including information such as IP address, firmware version, and date/time | Keep the OLED available during normal operation; do not treat it as debug-only or reset it as part of routine carrier SPI activity. Keep GPIO17/18 on the shared OLED/ATtiny1616 I²C bus; the ATtiny1616 provides the Ethernet and microSD CS outputs. Exact display content and refresh behaviour are firmware/UI details. |
 
 ## Preliminary resource map
 
@@ -65,8 +81,11 @@ The same physical header pin positions are exposed on all V4 revisions, as confi
 | RS-485 DE/RE direction | GPIO26 | Common V4 R2/R8; J2.15 | Header label SPICS1 is an ESP alternate function; no onboard peripheral use identified in reviewed schematics. Hold transceiver disabled through reset and firmware startup. |
 | Status pixel data | ATtiny1616 GPIO, allocation TBD | ATtiny1616 | ATtiny1616 is the proposed LED controller. ESP32-S3 GPIO47 is released from the pixel-data proposal and remains an unallocated candidate, subject to cross-variant verification. |
 | Shared SPI MISO | GPIO48 | Common V4 R2/R8; J2.14 | No onboard assignment identified in reviewed documents. Candidate in reviewed sources; reserve unless this function is free across supported V4 revisions. |
-| Ethernet / microSD | Shared SPI: GPIO15=SCLK, GPIO16=MOSI, GPIO48=MISO; chip-select GPIOs TBD | V4 R2/R8 peripherals | W5200 and microSD SPI sharing is compatible in principle. GPIO17/18 cannot directly be the chip selects because they also carry OLED I2C. Select dedicated common GPIOs or an I2C GPIO expander; ensure both devices remain deselected through reset and boot. |
+| Ethernet / microSD | Shared SPI: GPIO15=SCLK, GPIO16=MOSI, GPIO48=MISO; chip-select GPIOs TBD | V4 R2/R8 peripherals | W5200 and microSD SPI sharing is compatible in principle. GPIO17/18 cannot directly be the chip selects because they also carry OLED I2C. Use two ATtiny1616 GPIO outputs for chip select; ensure both devices remain deselected through reset and boot. |
 | OLED interface | GPIO17=OLED SDA; GPIO18=OLED SCL; GPIO21=OLED reset | V4 R2/R8 | Keep the operational status display on its existing I2C pins. Do not reset/disable it for routine SPI access; use independent chip-select resources. |
+| ATtiny1616 I²C interface | GPIO17=SDA; GPIO18=SCL (shared with OLED) | V4 R2/R8 | ESP32-S3 is I²C controller/master; ATtiny1616 is target/slave. Sole operational processor-to-processor interface; no interrupt or UART link. |
+| Ethernet / microSD chip selects | ATtiny1616 GPIO outputs; exact pins TBD | ATtiny1616 | No separate GPIO-expander IC and no additional ESP32 GPIOs for CS. Hold both devices deselected during reset/boot. |
+| ESP32-S3 / Ethernet reset | ATtiny1616-controlled reset outputs; exact pins/circuit TBD | ATtiny1616 | Define safe default released states and power-up sequencing during circuit design. |
 | Mechanical card detect | No GPIO | V4 R2/R8 | Not required: firmware will probe the card at power-up, and powered card removal is not expected. |
 
 ### Resource-fit analysis
