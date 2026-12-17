@@ -182,7 +182,7 @@ The V4.2 and V4 R8 schematics show two additional 2-pin headers (P4 and P5), car
 | Header GPIO pair | Heltec WiFi LoRa 32 V3.2 | Heltec WiFi LoRa 32 V4 R2 | Heltec WiFi LoRa 32 V4 R8 | Notes | Common status / function allocation |
 |---|---|---|---|---|---|
 | GPIO15 / GPIO16 | No equivalent top 2-pin header | GPIO15 / GPIO16 | GPIO15 / GPIO16 | Auxiliary pair on both supported V4 variants; no OLED signal shown on these GPIOs in the V4 pin maps | Checked proposed shared SPI SCLK/MOSI; verify function is common across V4 variants; header positions are common. |
-| GPIO17 / GPIO18 | No equivalent top 2-pin header | GPIO17 / GPIO18 | GPIO17 / GPIO18 | Auxiliary pair on both supported variants; also OLED_SDA / OLED_SCL | Keep for OLED I2C. Do not use directly as SPI chip selects; use an ESP32-S3 GPIO for Ethernet chip select; the microSD interface is not fitted. |
+| GPIO17 / GPIO18 | No equivalent top 2-pin header | GPIO17 / GPIO18 | GPIO17 / GPIO18 | Auxiliary pair on both supported variants; also OLED_SDA / OLED_SCL | Keep for OLED I²C and ATtiny1616 communication. Do not use directly as Ethernet chip select; Ethernet CS and reset are ATtiny1616-controlled. The microSD interface is not fitted. |
 
 ## Initial common-function GPIO proposal - not frozen
 
@@ -196,7 +196,7 @@ The following is a checked resource-allocation proposal for review, not a frozen
 | GPIO47 | Unallocated ESP32-S3 GPIO candidate | Checked common pin in reviewed V4 documents | Released from the NeoPixel data proposal; verify cross-variant availability before assigning another function. |
 | GPIO48 | Shared SPI MISO | Checked common pin in reviewed V4 documents | Verify this function is common across V4 variants; otherwise reserve. |
 
-The checked shared map uses GPIO4/6/26 for RS-485 and GPIO15/16/48 for Ethernet SPI. The addressable status LEDs are proposed to be controlled by the ATtiny1616, not GPIO47. GPIO17/18 are OLED SDA/SCL and must not be used as direct Ethernet chip select. Use an ESP32-S3 GPIO output for Ethernet chip select, with a safe inactive default. The microSD interface has been removed; local logging uses onboard ESP32 flash. See the [Phase 2 functional resource map](Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md). The Ethernet assignment is checked but not frozen; exact purchased revision is unknown by design; uncertain GPIO functions remain unallocated.
+The checked shared map uses GPIO4/6/26 for RS-485 and GPIO15/16/48 for Ethernet SPI. The addressable status LEDs are controlled by the ATtiny1616, not GPIO47. GPIO17/18 are OLED SDA/SCL and the shared ATtiny1616 I²C bus; do not use them as direct Ethernet chip select. Ethernet CS and active-low reset are ATtiny1616 outputs. The microSD interface has been removed; local logging uses onboard ESP32 flash. See the [Phase 2 functional resource map](Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md). Exact ATtiny1616 pins remain to be mapped; uncertain ESP32-S3 GPIO functions remain unallocated.
 
 ### GPIO-matrix pin assignment proposal - not frozen
 
@@ -205,7 +205,7 @@ The ESP32-S3 GPIO matrix can route peripheral signals such as SPI to available G
 | Profile | GPIO assignment | Scope / restriction |
 |---|---|---|
 | V4 R2/R8 carrier | GPIO4=RS-485 TX; GPIO6=RS-485 RX; GPIO26=RS-485 DE/RE; GPIO47=status pixel data; GPIO15=SCLK; GPIO16=MOSI; GPIO48=MISO | Checked against reviewed V4.2/V4.3 R2 and V4.3.2 R8 sources; apply the settled rule: uncertain GPIO functions remain unallocated. |
-| V4 shared SPI controls | Ethernet chip-select and reset GPIOs from ESP32-S3; exact pins TBD | GPIO17/18 remain OLED SDA/SCL; they cannot safely double as direct CS. Use an ESP32-S3 GPIO for chip select. Active-low nRESET MUST have an external pull-up to +3V3 to keep the module released through ESP32 reset/boot and GPIO high-impedance. WIZ820io timing, if used, is nRESET low for at least 2 µs, then wait at least 150 ms after release. W5200 interrupt registers can be polled over SPI; confirm driver support. |
+| V4 shared SPI controls | Ethernet SPI data on ESP32-S3; CS and active-low reset on ATtiny1616 | GPIO17/18 remain OLED SDA/SCL and shared I²C; they cannot serve as direct CS. Active-low nRESET MUST have an external pull-up to +3V3 to keep the module released through ATtiny reset/boot and GPIO high-impedance. WIZ820io timing, if used, is nRESET low for at least 2 µs, then wait at least 150 ms after release. W5200 interrupt registers can be polled over SPI; confirm driver support. |
 
 The GPIO matrix routes the proposed SPI peripheral to GPIO15/16/48. This does not propose an external analogue switch or hardware mux. All assignments remain provisional until board-revision checks and interface validation are complete.
 
