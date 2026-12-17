@@ -5,6 +5,22 @@ Status: architecture proposal based on the user's recorded decisions. The ATtiny
 
 ## Purpose and scope
 
+## Agreed ATtiny1616 interface decision — 2026-12-17
+
+This decision supersedes earlier UART-link, selectable-jumper, and separate-I²C-expander proposals in this document.
+
+- ESP32-S3 is the I²C controller/master; ATtiny1616 is the I²C target/slave.
+- I²C is the **only operational interface between the processors**, sharing the OLED bus on GPIO17 (SDA) and GPIO18 (SCL). No additional ESP32 GPIO is needed for the processor link.
+- No operational UART or interrupt line is required. The ESP32-S3 polls the 1616; polling interval, response-time requirements, I²C address, register map, and protocol remain open.
+- The ATtiny1616 itself provides separate Ethernet and microSD chip-select outputs. There is no separate GPIO-expander IC.
+- The ATtiny1616 manages auxiliary analogue/digital I/O, addressable status LEDs, ESP32-S3 reset, and Ethernet-controller reset. Exact 1616 pins and reset circuitry remain to be designed.
+- The six-pin extended UPDI header from [PhilipMcGaw/UPDI-interface](https://github.com/PhilipMcGaw/UPDI-interface) remains the sole programming interface; its KiCad design is authoritative for connector footprint and pin assignment. The ESP32-S3 has no UPDI role.
+- The programming-header UART may connect directly to the ATtiny1616 UART for standalone engineering/debug access only. It is not connected to the ESP32-S3.
+- The two proposed three-way UART solder jumpers are removed and MUST NOT be implemented.
+
+Check shared-bus pull-ups, capacitance, address uniqueness, and power-up behaviour during circuit design. Reset circuitry must default the ESP32-S3 and Ethernet controller to released states. This decision does not freeze detailed pin assignments or circuitry.
+
+
 The common buoy controller is based on a Heltec WiFi LoRa 32 V4 module, which provides the ESP32-S3 host processor. An ATtiny1616 is also intended to be fitted as a small co-processor.
 
 The ATtiny1616 is a separate processing device, not a replacement for the ESP32-S3. It is intended to manage auxiliary analogue/digital I/O and the addressable LED chain used for onboard status indication. Exact I/O channel counts, electrical ranges, accuracy, bandwidth, protection, and the division of low-level handling versus ESP32-S3 application logic remain to be defined. Do not infer additional power-management or watchdog functions.
@@ -14,15 +30,12 @@ This document records the agreed hardware architecture for programming the ATtin
 ## Processor relationship
 
 - The ESP32-S3 remains the main application processor on the Heltec module.
-- The ATtiny1616 is a separate co-processor on the carrier PCB.
-- A permanent UART connection between the ESP32-S3 and ATtiny1616 is not required by the current design.
-- The existing six-pin extended UPDI header is the sole programming interface for the ATtiny1616.
-- The ESP32-S3 MUST NOT generate, control, or route UPDI programming signals.
-- No second UPDI programming path or UPDI source-selection circuit is required.
-- The ATtiny1616 MAY also be connected to the ESP32-S3 UART when the two processors are intended to communicate. This UART is a candidate for carrying ESP32-S3 status information or LED commands to the ATtiny1616; confirm whether it is required during normal operation and define the protocol.
-- The same ATtiny1616 UART must be accessible from the programming/debug header when the ESP32-S3 is absent or is not being used for debugging.
-
-The co-processor's responsibilities and whether normal operation will use the UART remain open. Do not create an inter-processor protocol or assign application functions by assumption.
+- The ATtiny1616 is the carrier-board I/O coprocessor.
+- Their sole operational connection is I²C: ESP32-S3 controller/master, ATtiny1616 target/slave, sharing GPIO17/SDA and GPIO18/SCL with the OLED.
+- No operational UART or interrupt line connects the processors. The ESP32-S3 polls the 1616.
+- The ATtiny1616 provides auxiliary analogue/digital I/O, addressable status-LED control, Ethernet and microSD chip-select outputs, ESP32-S3 reset control, and Ethernet-controller reset control.
+- Exact ATtiny1616 pin allocation, I²C address/protocol, polling behaviour, and reset circuitry remain to be defined.
+- The ATtiny1616 UART is for standalone engineering/debug access at the programming header only; it is not connected to the ESP32-S3.
 
 ## Programming and debug connector
 
@@ -46,54 +59,9 @@ The ESP32-S3 does not manage, generate, or route UPDI programming signals. Do no
 
 The existing UPDI-interface design documents the absence of high-voltage UPDI activation; do not claim recovery capability beyond that hardware.
 
-## Selectable UART routing
+## Superseded UART-routing proposal
 
-Provide two three-way solder jumpers to select the UART connection for the ATtiny1616:
-
-1. ATtiny1616 UART receive path (ATtiny RX).
-2. ATtiny1616 UART transmit path (ATtiny TX).
-
-Each jumper has the ATtiny1616 UART signal on its common pad and two alternative host-side connections:
-
-- ESP32-S3 UART, for optional inter-processor communication.
-- UART signals on the extended UPDI programming/debug header, for independent debug access.
-
-The two jumpers must select the same host interface as a pair:
-
-| Selection | ATtiny RX connects to | ATtiny TX connects to |
-|---|---|---|
-| ESP32-S3 | ESP32-S3 TX | ESP32-S3 RX |
-| Programming/debug header | Header TX | Header RX |
-
-The UART connections are crossed in the normal way: a transmitter connects to the other device's receiver. The jumper arrangement MUST NOT connect the ESP32-S3 and programming/debug header UARTs together, and MUST NOT leave both host transmitters connected to the ATtiny1616 RX input.
-
-Use the three-way solder-jumper component available in the default KiCad libraries, as discussed and selected by the user. Confirm the exact symbol and footprint from the installed KiCad library during schematic capture; do not silently substitute two independent two-pad links.
-
-The two jumpers are configuration links, not switches for live reconfiguration. Change their solder-bridge positions only with the relevant devices unpowered. Record and label the selected/default position in the schematic and on the PCB silkscreen where practical.
-
-No default fitted position has yet been approved. The design must make the chosen default unambiguous and must avoid bridging both alternatives simultaneously.
-
-## Operating configurations
-
-### ESP32-S3 connected
-
-- Fit/select both jumpers to the ESP32-S3 side.
-- The ESP32-S3 UART is then connected to the ATtiny1616 UART with TX/RX crossed.
-- The programming/debug header UART pins are isolated from the ATtiny1616 UART by the jumpers.
-- UPDI programming uses the external six-pin header only and is independent of this UART selection.
-- No UPDI source-selection arrangement is required; the external header is the only UPDI source.
-
-### Standalone ATtiny1616 debug
-
-- The ESP32-S3 may be absent or unused.
-- Fit/select both jumpers to the programming/debug-header side.
-- The header UART pins are then connected to the ATtiny1616 UART with TX/RX crossed.
-- The ESP32-S3 UART is isolated from the ATtiny1616 UART by the jumpers.
-- UPDI programming access remains available through the external six-pin header and is independent of the UART jumper positions.
-
-### UART not in use
-
-The UART routing is optional. If neither host connection is required, leave the UART disconnected by the selected jumper configuration, if the chosen three-way jumper implementation supports a safe open state. The exact no-host configuration and default bridge positions must be confirmed against the selected library component before schematic release.
+The selectable ESP32-S3/ATtiny1616 UART arrangement in earlier drafts is withdrawn. Do not implement the two three-way solder jumpers. The ATtiny1616 UART may connect directly to the established programming/debug header for standalone engineering access only; it is not connected to the ESP32-S3.
 
 ## Schematic and PCB requirements
 
@@ -112,32 +80,20 @@ The UART routing is optional. If neither host connection is required, leave the 
 
 ## Firmware and communications
 
-The hardware provides an optional UART path; it does not establish that the ESP32-S3 must communicate with the ATtiny1616 during normal operation.
+The operational inter-processor link is I²C, with the ESP32-S3 as controller/master and the ATtiny1616 as target/slave. The ESP32-S3 polls the 1616; no interrupt line or operational UART is required.
 
-The following remain undefined:
+Define the I²C address, register map, command/data ownership, polling interval, response-time requirements, timeout/recovery behaviour, and error reporting during firmware design. Do not invent values before they are agreed. The ATtiny1616 performs its local analogue acquisition, digital I/O and addressable LED handling independently between I²C transactions.
 
-- ATtiny1616 application responsibilities.
-- Whether the ESP32-S3 uses the UART during normal operation.
-- UART baud rate, framing, flow control, and timeout behaviour.
-- Message framing, command set, data ownership, and error handling, if a protocol is required.
-
-
-- Recovery arrangements, including the known absence of high-voltage UPDI activation in the existing external interface.
-- Startup sequencing and behaviour when either processor is absent or held in reset.
-
-Do not add a protocol, baud rate, or firmware feature to the requirements until it is agreed.
+The ATtiny1616 UART may be available at the programming/debug header for standalone engineering access only. It is not an inter-processor communications path.
 
 ## Open design items
 
 1. Define detailed auxiliary analogue/digital I/O requirements (channel counts, electrical ranges, accuracy, bandwidth, protection, and safe states), and the division of responsibility between the ATtiny1616 and ESP32-S3.
-2. Define the status information/commands required by the ATtiny1616 to drive the addressable LEDs, and confirm whether the optional UART is the normal-operation inter-processor link.
-2. Decide whether normal operation needs ESP32-S3-to-ATtiny1616 UART communication or whether UART is only for development/debug.
-3. Confirm the ESP32-S3 UART peripheral and revision-safe GPIO assignment, if the ESP connection is retained.
-4. Confirm the exact three-way solder-jumper symbol, footprint, pad numbering, and safe bridge positions in the target KiCad library.
-5. Confirm the default jumper positions and document the normal operating configuration.
-6. Verify ATtiny1616 supply voltage, UART logic levels, reset behaviour, and the programming/debug header's electrical requirements against the selected circuit and authoritative device documentation.
-
-
+2. Define the addressable LED command/status model and confirm the provisional LED population and bench-verified current budget.
+3. Define the I²C address, register map, polling interval, response-time requirements, timeout/recovery behaviour, and error handling.
+4. Allocate ATtiny1616 pins for I²C, Ethernet and microSD chip selects, LED data, auxiliary I/O, and reset control; verify package pin availability and peripheral conflicts before schematic capture.
+5. Design and verify safe ESP32-S3 and Ethernet-controller reset circuitry, including default released states, power sequencing, and behaviour if either processor is absent or held in reset.
+6. Verify the ATtiny1616 supply, I²C logic levels/pull-ups, programming/debug header electrical requirements, and standalone UART debug connection against authoritative device documentation.
 7. Implement and verify the existing six-pin extended UPDI header using the authoritative UPDI-interface KiCad design, including its documented electrical limitations.
 
 ## Related records
