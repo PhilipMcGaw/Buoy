@@ -1,13 +1,13 @@
 # ATtiny1616 Coprocessor Architecture
 
 Last reviewed: 2026-12-17  
-Status: architecture proposal based on the user's recorded decisions. The co-processor's application responsibilities, detailed interfaces, and circuit implementation are not yet defined or approved.
+Status: architecture proposal based on the user's recorded decisions. The ATtiny1616 is proposed to manage auxiliary analogue/digital I/O and the addressable onboard status LEDs. Detailed channel requirements, status interface, and circuit implementation are not yet defined or approved.
 
 ## Purpose and scope
 
 The common buoy controller is based on a Heltec WiFi LoRa 32 V4 module, which provides the ESP32-S3 host processor. An ATtiny1616 is also intended to be fitted as a small co-processor.
 
-The ATtiny1616 is a separate processing device, not a replacement for the ESP32-S3. Its precise application responsibilities have not yet been specified in the available design decisions. Do not infer particular sensor, power-management, watchdog, communications, or real-time functions until they are agreed.
+The ATtiny1616 is a separate processing device, not a replacement for the ESP32-S3. It is intended to manage auxiliary analogue/digital I/O and the addressable LED chain used for onboard status indication. Exact I/O channel counts, electrical ranges, accuracy, bandwidth, protection, and the division of low-level handling versus ESP32-S3 application logic remain to be defined. Do not infer additional power-management or watchdog functions.
 
 This document records the agreed hardware architecture for ESP32-S3-controlled UPDI programming, the independent external UPDI header, and optional UART access. It does not define a schematic, pin allocation, firmware implementation, message protocol, or detailed circuit.
 
@@ -19,7 +19,7 @@ This document records the agreed hardware architecture for ESP32-S3-controlled U
 - The ATtiny1616 MUST be programmable through a dedicated UPDI programming path driven by the ESP32-S3.
 - The existing extended UPDI header MUST remain available as an independent external programming/debug route.
 - The ESP32-S3 programming path and external programmer path MUST be isolated or selected so they cannot drive the UPDI line simultaneously.
-- The ATtiny1616 MAY also be connected to the ESP32-S3 UART when the two processors are intended to communicate.
+- The ATtiny1616 MAY also be connected to the ESP32-S3 UART when the two processors are intended to communicate. This UART is a candidate for carrying ESP32-S3 status information or LED commands to the ATtiny1616; confirm whether it is required during normal operation and define the protocol.
 - The same ATtiny1616 UART must be accessible from the programming/debug header when the ESP32-S3 is absent or is not being used for debugging.
 
 The co-processor's responsibilities and whether normal operation will use the UART remain open. Do not create an inter-processor protocol or assign application functions by assumption.
@@ -139,7 +139,7 @@ Do not add a protocol, baud rate, or firmware feature to the requirements until 
 
 ## Open design items
 
-1. Define the ATtiny1616's actual co-processor responsibilities and the boundary between its work and the ESP32-S3 application.
+1. Define detailed auxiliary analogue/digital I/O requirements (channel counts, electrical ranges, accuracy, bandwidth, protection, and safe states), and the division of responsibility between the ATtiny1616 and ESP32-S3.\n2. Define the status information/commands required by the ATtiny1616 to drive the addressable LEDs, and confirm whether the optional UART is the normal-operation inter-processor link.
 2. Decide whether normal operation needs ESP32-S3-to-ATtiny1616 UART communication or whether UART is only for development/debug.
 3. Confirm the ESP32-S3 UART peripheral and revision-safe GPIO assignment, if the ESP connection is retained.
 4. Confirm the exact three-way solder-jumper symbol, footprint, pad numbering, and safe bridge positions in the target KiCad library.
