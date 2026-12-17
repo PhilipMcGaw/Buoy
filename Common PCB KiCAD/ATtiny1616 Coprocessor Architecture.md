@@ -13,7 +13,7 @@ This decision supersedes earlier UART-link, selectable-jumper, and separate-I²C
 - I²C is the **only operational interface between the processors**, sharing the OLED bus on GPIO17 (SDA) and GPIO18 (SCL). No additional ESP32 GPIO is needed for the processor link.
 - No operational UART or interrupt line is required. The ESP32-S3 polls the 1616; polling interval, response-time requirements, I²C address, register map, and protocol remain open.
 - Ethernet-controller chip select and reset are assigned to the ESP32-S3, not the ATtiny1616. GPIO allocation remains subject to the revision-safe GPIO review. No microSD chip select is required; onboard ESP32 flash is the selected logging medium. There is no separate GPIO-expander IC.
-- The ATtiny1616 manages auxiliary analogue/digital I/O, addressable status LEDs, and ESP32-S3 reset. It does not control Ethernet chip select or Ethernet reset.
+- The ATtiny1616 manages auxiliary analogue/digital I/O, addressable status LEDs, ESP32-S3 reset, and Ethernet chip select plus active-low reset.
 - The six-pin extended UPDI header from [PhilipMcGaw/UPDI-interface](https://github.com/PhilipMcGaw/UPDI-interface) remains the sole programming interface; its KiCad design is authoritative for connector footprint and pin assignment. The ESP32-S3 has no UPDI role.
 - The programming-header UART may connect directly to the ATtiny1616 UART for standalone engineering/debug access only. It is not connected to the ESP32-S3.
 - The two proposed three-way UART solder jumpers are removed and MUST NOT be implemented.
@@ -33,7 +33,7 @@ This document records the agreed hardware architecture for programming the ATtin
 - The ATtiny1616 is the carrier-board I/O coprocessor.
 - Their sole operational connection is I²C: ESP32-S3 controller/master, ATtiny1616 target/slave, sharing GPIO17/SDA and GPIO18/SCL with the OLED.
 - No operational UART or interrupt line connects the processors. The ESP32-S3 polls the 1616.
-- The ATtiny1616 provides auxiliary analogue/digital I/O, addressable status-LED control, and ESP32-S3 reset control. Ethernet chip select and Ethernet-controller reset are controlled by the ESP32-S3.
+- The ATtiny1616 provides auxiliary analogue/digital I/O, addressable status-LED control, ESP32-S3 reset control, and WIZ820io Ethernet CS and active-low reset control.
 - Exact ATtiny1616 pin allocation, I²C address/protocol, polling behaviour, and reset circuitry remain to be defined.
 - The ATtiny1616 UART is for standalone engineering/debug access at the programming header only; it is not connected to the ESP32-S3.
 
@@ -68,7 +68,7 @@ The selectable ESP32-S3/ATtiny1616 UART arrangement in earlier drafts is withdra
 - Reuse the established six-pin extended UPDI header exactly as defined by the UPDI-interface repository; do not invent or substitute its footprint or pinout.
 - Do not implement the two three-way UART solder jumpers. The ATtiny1616 UART may be routed directly to the extended programming/debug header for standalone engineering access only, if that optional debug connection is required.
 - Do not route an operational UART or interrupt line between the ESP32-S3 and ATtiny1616. Their only operational connection is the shared I²C bus on GPIO17/18.
-- The ATtiny1616 manages auxiliary analogue/digital I/O, status LED data and ESP32-S3 reset. Ethernet chip select and Ethernet-controller reset are ESP32-S3 functions.
+- The ATtiny1616 manages auxiliary analogue/digital I/O, status LED data, ESP32-S3 reset, and Ethernet CS plus active-low reset.
 - Provide suitable test access to the ATtiny1616 UART signals and local ground where practical, without adding long stubs to fast signal paths.
 - Power the ATtiny1616 from the nominal +3V3 logic rail. Verify the final supply source, rail tolerance, power sequencing, and unpowered-I/O behaviour during circuit design.
 - Add the schematic note: "ATtiny1616 SUPPLY: +3V3. UART DEBUG I/O, IF FITTED: 3.3 V LOGIC."
@@ -86,17 +86,17 @@ The ATtiny1616 UART may be available at the programming/debug header for standal
 
 ## GPIO resource count and allocation status — 2026-12-17
 
-The ATtiny1616 20-pin package exposes 18 GPIO-capable pins (PA0–PA7, PB0–PB5 and PC0–PC3). PA0 is reserved for the established UPDI programming interface, leaving 17 general-purpose GPIOs. Four are currently allocated at the functional level: two for I²C, one for addressable LED data, and one for ESP32-S3 reset control. This leaves **13 unassigned ATtiny1616 GPIOs** before detailed auxiliary analogue/digital I/O requirements are mapped. If the optional standalone UART debug connection is implemented on two further pins, the remaining unassigned pool becomes **11**. The debug UART is not an operational processor link.
+The ATtiny1616 20-pin package exposes 18 GPIO-capable pins (PA0–PA7, PB0–PB5 and PC0–PC3). PA0 is reserved for the established UPDI programming interface, leaving 17 general-purpose GPIOs. Six are currently allocated at the functional level: two for I²C, one for addressable LED data, one for ESP32-S3 reset, one for Ethernet chip select and one for Ethernet active-low reset. This leaves **11 unassigned ATtiny1616 GPIOs** before detailed auxiliary analogue/digital I/O requirements are mapped. If the optional standalone UART debug connection is implemented on two further pins, the remaining unassigned pool becomes **9**. The debug UART is not an operational processor link.
 
-The current ESP32-S3 allocation has **zero confirmed spare GPIOs**. GPIO4/6/26 are proposed for RS-485 TX/RX/DE-RE; GPIO15/16/48 for Ethernet SPI SCLK/MOSI/MISO; GPIO47 is only a provisional Ethernet chip-select candidate. Ethernet reset is a separate ESP32-S3-controlled signal but has no verified GPIO assignment. GPIO33 and GPIO37 remain unresolved/reserved and must not be counted as free. The pin conflict must be resolved before the ESP32-S3 GPIO map is frozen. See [GPIO conflicts and assignments](GPIO%20conflicts%20and%20assignments.md).
+The current ESP32-S3 allocation has **zero confirmed spare GPIOs**. GPIO4/6/26 are proposed for RS-485 TX/RX/DE-RE; GPIO15/16/48 for Ethernet SPI SCLK/MOSI/MISO. GPIO47 is not assigned to Ethernet CS. Ethernet CS and active-low reset are assigned to ATtiny1616 GPIOs. GPIO33 and GPIO37 remain unresolved/reserved and must not be counted as free.
 
 ## Open design items
 
 1. Define detailed auxiliary analogue/digital I/O requirements (channel counts, electrical ranges, accuracy, bandwidth, protection, and safe states), and the division of responsibility between the ATtiny1616 and ESP32-S3.
 2. Define the addressable LED command/status model and confirm the provisional LED population and bench-verified current budget.
 3. Define the I²C address, register map, polling interval, response-time requirements, timeout/recovery behaviour, and error handling.
-4. Allocate ATtiny1616 pins for I²C, LED data, auxiliary I/O, and ESP32-S3 reset control; Ethernet chip select and Ethernet-controller reset are ESP32-S3 functions, not ATtiny1616 functions. Verify package pin availability and peripheral conflicts before schematic capture.
-5. Design and verify the ESP32-S3 reset circuit and the ESP32-controlled Ethernet reset circuit. Ethernet nRESET is active-low and MUST have an external pull-up to +3V3 so the Ethernet controller remains released during ESP32 reset, boot, or GPIO high-impedance. Verify the pull-up value, reset pulse width, power sequencing, and unpowered-I/O behaviour against the selected Ethernet module datasheet.
+4. Allocate ATtiny1616 pins for I²C, LED data, auxiliary I/O, ESP32-S3 reset, Ethernet chip select and Ethernet-controller reset. Verify package pin availability and peripheral conflicts before schematic capture.
+5. Design and verify the ESP32-S3 reset circuit and the ATtiny1616-controlled Ethernet reset circuit. Ethernet nRESET is active-low and MUST have an external pull-up to +3V3 so the Ethernet controller remains released during controller reset, boot, or GPIO high-impedance. Verify the pull-up value, reset pulse width, power sequencing, and unpowered-I/O behaviour against the selected Ethernet module datasheet.
 6. Verify the ATtiny1616 supply, I²C logic levels/pull-ups, programming/debug header electrical requirements, and standalone UART debug connection against authoritative device documentation.
 7. Implement and verify the existing six-pin extended UPDI header using the authoritative UPDI-interface KiCad design, including its documented electrical limitations.
 
