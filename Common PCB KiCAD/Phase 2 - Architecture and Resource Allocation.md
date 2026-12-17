@@ -7,7 +7,7 @@ Status: draft proposal for engineering review. No interface, GPIO mapping, power
 
 This proposal carries forward the recorded Phase 1 requirements for Heltec WiFi LoRa 32 V4 R2 and V4 R8 only. The user removed V3 support on 2026-12-10. Both V4 variants' P4/P5 auxiliary headers are in scope; GPIO17/18 on those headers share the OLED I2C bus. The physical J2/J3 pin positions are common across V4 revisions; GPIO functions remain candidates only when proven free across V4 R2/R8 variants and revisions. See [Phase 1 requirements](Phase%201%20-%20Requirements%20and%20Source%20Review.md) and [GPIO conflicts and assignments](GPIO%20conflicts%20and%20assignments.md).
 
-In scope for the first architecture: Heltec module host interface, input power-domain boundaries, one RS-485 port, microSD logging, a modular Ethernet interface, and up to eight on-board NeoPixel-compatible status LEDs. GNSS remains on the Heltec V4 second header. Bridge loads, auxiliary field I/O, and CAN remain deferred.
+In scope for the first architecture: Heltec module host interface, input power-domain boundaries, one RS-485 port, microSD logging, a modular Ethernet interface, addressable onboard status LEDs, and an ATtiny1616 co-processor managing auxiliary analogue/digital I/O and the status LEDs. GNSS remains on the Heltec V4 second header. Bridge loads and CAN remain deferred.
 
 ## Proposed functional architecture
 
@@ -23,7 +23,7 @@ flowchart LR
         JST[JST field connector - A/B and power/return]
         SD[Würth WR-CRD microSD socket]
         ETH[Ethernet module interface]
-        PIX[Up to 8 chained status pixels]
+        PIX[Addressable onboard status LEDs]\n        TINY[ATtiny1616: auxiliary analogue/digital I/O and status LEDs]
         PWR[Input conditioning and power-domain conversion]
         EXT[+5 V shared system and external-device rail]
     end
@@ -33,7 +33,7 @@ flowchart LR
     RS485 --- JST
     ESP <-->|SPI mode selected| SD
     ESP <-->|Module host interface - selection open| ETH
-    ESP -->|One-wire pixel data| PIX
+    TINY -->|One-wire pixel data| PIX\n    ESP <-->|Status/control interface TBD; UART candidate| TINY
     PWR --> HOST
     PWR --> EXT
     EXT --> JST
@@ -61,7 +61,7 @@ The same physical header pin positions are exposed on all V4 revisions, as confi
 | RS-485 TX | GPIO4 | Common V4 R2/R8; J3.15 | Present without an identified onboard load in reviewed V4.2/V4.3 R2 and V4.3.2 R8 documents. Candidate in reviewed sources; reserve unless this function is free across supported V4 revisions. |
 | RS-485 RX | GPIO6 | Common V4 R2/R8; J3.17 | Present without an identified onboard load in reviewed documents. Candidate in reviewed sources; reserve unless this function is free across supported V4 revisions. |
 | RS-485 DE/RE direction | GPIO26 | Common V4 R2/R8; J2.15 | Header label SPICS1 is an ESP alternate function; no onboard peripheral use identified in reviewed schematics. Hold transceiver disabled through reset and firmware startup. |
-| Status pixel data | GPIO47 | Common V4 R2/R8; J2.13 | No onboard assignment identified in reviewed documents. Prevent LED interface from driving the ESP pin during reset; pixel count and power remain open. |
+| Status pixel data | ATtiny1616 GPIO, allocation TBD | ATtiny1616 | ATtiny1616 is the proposed LED controller. ESP32-S3 GPIO47 is released from the pixel-data proposal and remains an unallocated candidate, subject to cross-variant verification. |
 | Shared SPI MISO | GPIO48 | Common V4 R2/R8; J2.14 | No onboard assignment identified in reviewed documents. Candidate in reviewed sources; reserve unless this function is free across supported V4 revisions. |
 | Ethernet / microSD | Shared SPI: GPIO15=SCLK, GPIO16=MOSI, GPIO48=MISO; chip-select GPIOs TBD | V4 R2/R8 peripherals | W5200 and microSD SPI sharing is compatible in principle. GPIO17/18 cannot directly be the chip selects because they also carry OLED I2C. Select dedicated common GPIOs or an I2C GPIO expander; ensure both devices remain deselected through reset and boot. |
 | OLED interface | GPIO17=OLED SDA; GPIO18=OLED SCL; GPIO21=OLED reset | V4 R2/R8 | Keep the operational status display on its existing I2C pins. Do not reset/disable it for routine SPI access; use independent chip-select resources. |
@@ -69,7 +69,7 @@ The same physical header pin positions are exposed on all V4 revisions, as confi
 
 ### Resource-fit analysis
 
-The checked V4 R2/R8 assignment proposal uses GPIO4/6/26 for RS-485, GPIO47 for status pixels, and GPIO15/16/48 for shared Ethernet/microSD SPI. WIZ820io and microSD can share SCLK/MOSI/MISO with separate chip selects; mode 0 is common and WIZ820io MISO becomes high impedance after nSS rises. However, GPIO17/18 cannot safely act as those chip selects because they are also OLED SDA/SCL: I2C START/data and clock transitions can select/clock the external SPI devices. Holding the OLED in reset does not prevent this. Revise the CS allocation to use dedicated common GPIOs or an I2C GPIO expander whose outputs hold both CS lines inactive during reset and boot. Validate the final allocation and signal integrity later.
+The checked V4 R2/R8 assignment proposal uses GPIO4/6/26 for RS-485 and GPIO15/16/48 for shared Ethernet/microSD SPI. GPIO47 is no longer proposed for pixel data; the status LEDs are controlled by the ATtiny1616. WIZ820io and microSD can share SCLK/MOSI/MISO with separate chip selects; mode 0 is common and WIZ820io MISO becomes high impedance after nSS rises. However, GPIO17/18 cannot safely act as those chip selects because they are also OLED SDA/SCL: I2C START/data and clock transitions can select/clock the external SPI devices. Holding the OLED in reset does not prevent this. Revise the CS allocation to use dedicated common GPIOs or an I2C GPIO expander whose outputs hold both CS lines inactive during reset and boot. Validate the final allocation and signal integrity later.
 
 V4 P4/P5 add GPIO15/16/17/18. GPIO15/16 plus GPIO48 carry the proposed SPI clock/data signals. GPIO17/18 remain OLED SDA/SCL and must not directly serve as SPI chip selects. Allocate two other revision-safe GPIOs or use an I2C GPIO expander, then define reset/boot pulls that keep both SPI devices deselected.
 
@@ -82,7 +82,7 @@ This is a checked pin-function proposal, not an approved or frozen map. All V4 r
 | RS-485 transmit | GPIO4, UART TX | Common V4 R2/R8 | Candidate on a common physical header position; leave unallocated unless this GPIO function is free across supported V4 revisions. |
 | RS-485 receive | GPIO6, UART RX | Common V4 R2/R8 | Candidate on a common physical header position; leave unallocated unless this GPIO function is free across supported V4 revisions. |
 | RS-485 direction | GPIO26, transceiver DE and /RE control | Common V4 R2/R8 | Checked in reviewed V4 R2/R8 documents; hardware must hold the bus driver disabled through reset and firmware start-up. |
-| Status pixels | GPIO47, one-wire pixel data | Common V4 R2/R8 | Checked in reviewed V4 R2/R8 documents; firmware must enforce a per-pixel brightness cap below full output. |
+| Status LEDs | ATtiny1616 GPIO, one-wire pixel data; exact pin TBD | ATtiny1616 | ATtiny1616 controls the onboard addressable LED chain. ESP32-S3 GPIO47 is released from this function. |
 | Shared Ethernet/microSD SPI | GPIO15=SCLK, GPIO16=MOSI, GPIO48=MISO; chip-select GPIOs TBD | V4 R2/R8 | GPIO17/18 are OLED I2C and cannot safely serve as direct CS lines. Choose two dedicated common GPIOs or an I2C GPIO expander; keep both CS lines inactive through reset and boot. |
 | WIZ820io controls | PWDN low for normal operation; nRESET timing per WIZnet; nINT may be polled over SPI | V4 development function | WIZnet's module manual specifies active-low nRESET held for at least 2 us and at least 150 ms from release to PLL stability; PWDN low enables normal mode. W5200 interrupt registers can be read over SPI, so no nINT GPIO is needed if the selected driver supports polling. Choose the reset net and confirm driver polling support. |
 
@@ -90,7 +90,7 @@ Under this proposal the V4 R2/R8 carrier map carries RS-485, status indication, 
 
 ## ATtiny1616 co-processor
 
-An ATtiny1616 is intended as a separate co-processor alongside the Heltec module's ESP32-S3. Its application responsibilities are not yet defined; do not assign sensor, power-management, watchdog, or other functions by assumption.
+An ATtiny1616 is intended as a separate co-processor alongside the Heltec module's ESP32-S3. Its confirmed functional responsibilities are auxiliary analogue/digital I/O and the addressable onboard status LEDs. The exact I/O channel counts, electrical ranges, accuracy/bandwidth requirements, protection, and division of low-level handling versus ESP32-S3 application logic remain to be defined.
 
 A permanent ESP32-S3-to-ATtiny1616 UART connection is not required. Provide optional UART access using two three-way solder jumpers, one for each ATtiny1616 UART signal. Each jumper selects either the ESP32-S3 UART or the UART pins on the programming/debug header. TX and RX must be crossed correctly, and the two jumpers must select the same host. The alternatives must remain mutually exclusive so the ESP32-S3 and debug header are never connected together through the ATtiny1616 UART.
 
@@ -107,7 +107,7 @@ The dedicated ESP32-S3 UPDI programming path, external UPDI header, and mutually
 | RS-485 | ESP UART logic -> 3.3 V half-duplex transceiver -> off-board two-wire bus at JST | Software-selectable rates: 9,600, 19,200, 38,400, 57,600, and 115,200 baud; default and maximum 115,200 baud. Exact transceiver, connector family/pinout, biasing, protection, isolation, and field cable envelope remain open. Preserve the confirmed onboard 120 Ω termination with bridged-by-default solder jumper. |
 | microSD | Würth Elektronik WR-CRD socket (693071030811; RS Stock No. 201-9071), directly connected to ESP in SPI mode; card presence is probed at power-up. Log the same data the device transmits and make it exportable as CSV by card transfer or Wi-Fi download through the ESP32. | Socket selected; RS listing showed stock on 2026-12-10. Shared SPI with WIZ820io is compatible in principle: common SPI mode 0, separate chip selects and deselected MISO release. Chip-select GPIOs remain unallocated; GPIO17/18 must stay on OLED I2C. Confirm up-to-32-GB card/software support; file format and Wi-Fi export are later firmware work. |
 | Ethernet | User-selected WIZnet WIZ820io for development, connected to ESP over SPI; integrated RJ45/magnetics | Development-only selection. Allocate shared SPI signals, chip select, interrupt, reset, and power-down from the module's hardware requirements. Firmware and driver-stack development will follow later; it is not a Phase 3 hardware-design prerequisite. WIZ820io lifecycle/support concerns remain; choose or confirm a production replacement before production design. |
-| Status LEDs | ESP one-wire data to a PCB-mounted chain of up to eight pixels | Firmware must enforce a per-pixel brightness cap below full output; choose the numeric cap after the pixel and other loads are known. For hardware sizing, use a provisional full-output allowance of 50-60 mA per pixel. PJRC measured about 33.5 mA and 52.5 mA maximum on two WS2812B products, and just under 1 mA per pixel when off; these results are product-specific, not guaranteed ([source](https://www.pjrc.com/how-much-current-do-ws2812-neopixel-leds-really-use/)). Eight pixels at the planning allowance would draw 400-480 mA; this is a sizing case, not the intended firmware operating mode. Measure off-state and maximum allowed firmware-pattern current on the prototype to refine the load budget. |
+| Addressable onboard status LEDs | ATtiny1616 one-wire output to a PCB-mounted chain of up to eight pixels; these pixels are the board's onboard status indication, not a separate LED feature | The population is provisional. Confirm the actual current budget on the bench and reduce the LED count if required to remain within the combined 250 mA PCB/transducer maximum. ATtiny1616 firmware must enforce a per-pixel brightness cap below full output. Confirm worst-case allowed pattern and off-state current by bench measurement. Define how the ESP32-S3 supplies status information or commands to the ATtiny1616; UART is a candidate, not yet selected. |
 | GNSS | Heltec-supplied module on the Heltec-defined header; VGNSS_Ctrl is GPIO34 on R2 and GPIO42 on R8 | Firmware handles the variant difference. GPIO34 is not allocated to any carrier function. Check mechanical fit only if installed with the carrier. |
 
 ## Power-domain proposal
@@ -149,7 +149,7 @@ Use these as Phase 2 block names, not final KiCad sheet names. Reconcile the eve
 6. **microSD logging interface** - selected Würth WR-CRD direct socket, SPI signals, and local supply/decoupling boundary; no card-detect GPIO.
 7. **Status LEDs** - pixel data, chain, supply boundary, and current-budget note.
 
-No separate GNSS circuit sheet is proposed because the receiver uses the Heltec's own interface. Do not add sheets for deferred bridge stages, auxiliary field I/O, or CAN in this phase.
+Add an **ATtiny1616 auxiliary I/O and status-LED** functional block/sheet boundary. Detailed circuits and protection are Phase 3 work. No separate GNSS circuit sheet is proposed because the receiver uses the Heltec's own interface. Do not add sheets for deferred bridge stages or CAN in this phase.
 
 ## Reset, boot, and safe-state constraints
 
@@ -166,7 +166,7 @@ The header pin numbers and variant GPIO functions are already documented in [GPI
 
 1. Replace the unsafe direct GPIO17/18 CS proposal. Choose dedicated common GPIOs or an I2C GPIO expander and define safe CS states for reset/boot.
 2. Finalise WIZ820io control wiring and driver mode: PWDN low is normal operation; nRESET must be low for at least 2 us with 150 ms after release before use; nINT can be serviced by SPI polling of interrupt registers if the chosen driver supports it. Choose the reset net and polling approach.
-3. Define the ATtiny1616's application role and the division of responsibility with the ESP32-S3. Decide whether the optional UART is needed in normal operation, and confirm the default positions and safe implementation of the two three-way routing jumpers. The extended UPDI header and mutually exclusive ESP32-S3/debug UART paths are established in [ATtiny1616 Coprocessor Architecture](ATtiny1616%20Coprocessor%20Architecture.md); do not invent a protocol or GPIO assignment while these details remain open.
+3. Define the ESP32-S3-to-ATtiny1616 status/control interface (including whether the optional UART is required in normal operation and its protocol), and the detailed responsibility boundary for auxiliary analogue/digital I/O. Confirm the default positions and safe implementation of the two three-way routing jumpers. The extended UPDI header and mutually exclusive ESP32-S3/debug UART paths are established in [ATtiny1616 Coprocessor Architecture](ATtiny1616%20Coprocessor%20Architecture.md); do not invent a protocol or GPIO assignment while these details remain open.
 
 The 5 V operating direction is established: use the bench-regulated path when bench power is available and provide a 3.3 V-to-5 V boost path when it is unavailable. Detailed source selection, boost feasibility against the 250 mA maximum, and backfeed prevention belong to circuit design; they are not additional Phase 2 approval blockers.
 
