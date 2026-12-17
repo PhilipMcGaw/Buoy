@@ -12,7 +12,7 @@ This decision supersedes earlier UART-link, selectable-jumper, and separate-I²C
 - I²C is the **only operational interface between the processors**, sharing the OLED bus on GPIO17 (SDA) and GPIO18 (SCL). No additional ESP32 GPIO is needed for the processor link.
 - No operational UART or interrupt line is required. The ESP32-S3 polls the 1616; polling interval, response-time requirements, I²C address, register map, and protocol remain open.
 - The ATtiny1616 provides the Ethernet-controller chip-select output. No microSD chip select is required; onboard ESP32 flash is the selected logging medium. There is no separate GPIO-expander IC.
-- The ATtiny1616 manages auxiliary analogue/digital I/O, addressable status LEDs, ESP32-S3 reset, and Ethernet-controller reset. Exact 1616 pins and reset circuitry remain to be designed.
+- The ATtiny1616 manages auxiliary analogue/digital I/O, addressable status LEDs, ESP32-S3 reset, and Ethernet-controller reset (ESP32-S3 GPIO; active-low nRESET with external pull-up to +3V3). Exact 1616 pins and reset circuitry remain to be designed.
 - The six-pin extended UPDI header from [PhilipMcGaw/UPDI-interface](https://github.com/PhilipMcGaw/UPDI-interface) remains the sole programming interface; its KiCad design is authoritative for connector footprint and pin assignment. The ESP32-S3 has no UPDI role.
 - The programming-header UART may connect directly to the ATtiny1616 UART for standalone engineering/debug access only. It is not connected to the ESP32-S3.
 - The two proposed three-way UART solder jumpers are removed and MUST NOT be implemented.
