@@ -37,7 +37,7 @@ flowchart LR
         HOST[Variant-specific module host interface]
         RS485[3.3 V half-duplex RS-485 transceiver]
         JST[JST field connector - A/B and power/return]
-        SD[Würth WR-CRD microSD socket]
+
         ETH[Ethernet module interface]
         PIX[Addressable onboard status LEDs]
         TINY[ATtiny1616: auxiliary analogue/digital I/O and status LEDs]
@@ -48,7 +48,7 @@ flowchart LR
     ESP --- HOST
     ESP -->|UART TX/RX and direction| RS485
     RS485 --- JST
-    ESP <-->|SPI mode selected| SD
+
     ESP <-->|Module host interface - selection open| ETH
     TINY -->|One-wire pixel data| PIX
     ESP <-->|I²C on shared OLED bus; polling| TINY
@@ -107,7 +107,7 @@ This is a checked pin-function proposal, not an approved or frozen map. All V4 r
 | Ethernet SPI | GPIO15=SCLK, GPIO16=MOSI, GPIO48=MISO; chip select from ATtiny1616 | V4 R2/R8 + ATtiny1616 | GPIO17/18 share the OLED/ATtiny1616 I²C bus. The ATtiny1616 provides the Ethernet chip-select output; keep it inactive through reset and boot. microSD is not fitted. |
 | WIZ820io controls | PWDN low for normal operation; nRESET timing per WIZnet; nINT may be polled over SPI | V4 development function | WIZnet's module manual specifies active-low nRESET held for at least 2 us and at least 150 ms from release to PLL stability; PWDN low enables normal mode. W5200 interrupt registers can be read over SPI, so no nINT GPIO is needed if the selected driver supports polling. Choose the reset net and confirm driver polling support. |
 
-Under this proposal the V4 R2/R8 carrier map carries RS-485, status indication, and shared Ethernet/microSD SPI. GPIO15/16/48 carry SPI; GPIO17/18 are shared by the OLED and ATtiny1616 I²C bus. The ATtiny1616 supplies the two SPI chip-select outputs. Exact ATtiny1616 pin assignments and reset defaults remain to be verified. The same physical header pins are present across V4 revisions, but GPIO functions can differ; only proven common/free functions may be allocated. This proposal is not approved or frozen. Remaining approval items are listed below.
+Under this proposal the V4 R2/R8 carrier map carries RS-485, status indication, and Ethernet SPI. GPIO15/16/48 carry SPI; GPIO17/18 are shared by the OLED and ATtiny1616 I²C bus. The ATtiny1616 supplies the Ethernet chip-select output. Exact ATtiny1616 pin assignment and reset default remain to be verified. The same physical header pins are present across V4 revisions, but GPIO functions can differ; only proven common/free functions may be allocated. This proposal is not approved or frozen. Remaining approval items are listed below.
 
 ## ATtiny1616 co-processor
 
@@ -167,7 +167,7 @@ Use these as Phase 2 block names, not final KiCad sheet names. Reconcile the eve
 3. **Power domains** - raw/conditioned +5 V rail, Heltec logic rail, solar/cell boundary, and source-interaction placeholder.
 4. **RS-485 field interface** - transceiver boundary, JST connector, termination resistor/jumper, and bus protection placeholder.
 5. **Ethernet module interface** - selected module host interface, supply, reset/interrupt signals if required, and connector.
-6. **microSD logging interface** - selected Würth WR-CRD direct socket, SPI signals, and local supply/decoupling boundary; no card-detect GPIO.
+6. **Local data logging** - use the Heltec module's 16 MB external flash for timestamped CSV logs; no removable microSD socket, SD interface or card-detect GPIO. Provisional 30-day retention target; confirm usable filesystem partition after firmware/OTA, NVS and filesystem allocation. LittleFS is the candidate filesystem.
 7. **Status LEDs** - pixel data, chain, supply boundary, and current-budget note.
 
 Add an **ATtiny1616 auxiliary I/O and status-LED** functional block/sheet boundary. Detailed circuits and protection are Phase 3 work. No separate GNSS circuit sheet is proposed because the receiver uses the Heltec's own interface. Do not add sheets for deferred bridge stages or CAN in this phase.
@@ -185,7 +185,7 @@ Add an **ATtiny1616 auxiliary I/O and status-LED** functional block/sheet bounda
 
 The header pin numbers and variant GPIO functions are already documented in [GPIO conflicts and assignments](GPIO%20conflicts%20and%20assignments.md) and the Heltec reference pinout diagrams. The open work is validating functional allocations and conflicts, not reconstructing the pin/net map.
 
-1. Allocate two ATtiny1616 GPIO outputs for Ethernet and microSD chip select and define safe inactive states for reset/boot.
+1. Allocate one ATtiny1616 GPIO output for Ethernet chip select and define a safe inactive state for reset/boot.
 2. Finalise WIZ820io control wiring and driver mode: PWDN low is normal operation; nRESET must be low for at least 2 us with 150 ms after release before use; nINT can be serviced by SPI polling of interrupt registers if the chosen driver supports it. Choose the reset net and polling approach.
 3. Define the ATtiny1616 I²C address, register map, polling interval, response-time requirements, timeout/recovery behaviour, and detailed responsibility boundary for auxiliary analogue/digital I/O. Allocate and verify the ATtiny1616 GPIOs for chip selects, LEDs and reset control. Do not invent protocol values or pin assignments.
 
