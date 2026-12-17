@@ -201,3 +201,18 @@ The header pin numbers and variant GPIO functions are already documented in [GPI
 The 5 V operating direction is established: use the bench-regulated path when bench power is available and provide a 3.3 V-to-5 V boost path when it is unavailable. Detailed source selection, boost feasibility against the 250 mA maximum, and backfeed prevention belong to circuit design; they are not additional Phase 2 approval blockers.
 
 After review, update the architecture and cross-variant allocation tables with approved choices and return for engineering approval. Do not freeze resource assignments or start detailed circuit/schematic work until the Phase 2 decisions are approved.
+
+## ATtiny1616 power monitoring and external RS-485 power control — 2026-12-17
+
+The ATtiny1616 functional allocation is extended to include:
+
+- Measure the solar input voltage.
+- Measure the bench PSU input voltage independently of the solar input.
+- Measure total current in use (the precise sensing point, current range, accuracy, bandwidth and shunt/sensor implementation remain circuit-design decisions).
+- Control one shared high-side switch on the +5 V supply feeding all external RS-485 modules. All external RS-485 modules are powered together; independent per-module switching is not required.
+
+The shared external RS-485 +5 V switch MUST default to OFF during ATtiny1616 reset/start-up or when its control output is high-impedance, unless a later explicitly approved safety analysis changes this. Select and verify a suitable high-side switch for the load and inrush current; the 250 mA combined PCB/transducer rail limit remains applicable.
+
+### Updated ATtiny1616 GPIO budget
+
+The ATtiny1616 has 17 general-purpose GPIOs after reserving PA0 for UPDI. Current functional allocation is nine GPIOs: I²C SDA/SCL (2), addressable LED data (1), ESP32-S3 reset (1), Ethernet active-low reset (1), solar input voltage sensing (1), bench PSU input voltage sensing (1), total-current sensing (1), and shared external RS-485 +5 V high-side switch control (1). This leaves eight unallocated GPIOs before the optional standalone UART breakout. The current two-pin UART breakout provision reduces the remaining count to six. Exact pin assignments and ADC multiplexing remain open; verify the selected pins support the required ADC functions and do not conflict with UPDI or peripheral configuration.
