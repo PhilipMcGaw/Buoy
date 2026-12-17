@@ -26,7 +26,7 @@ This decision supersedes earlier UART-link, selectable-jumper, and separate-I²C
 - I²C is the **only operational interface between the processors**, sharing the OLED bus on GPIO17 (SDA) and GPIO18 (SCL). The ESP32-S3 polls the 1616; no operational UART or interrupt line is required. Address, register map, polling interval, response-time requirements and recovery behaviour remain open.
 - The ATtiny1616 manages auxiliary analogue/digital I/O, addressable status LEDs, ESP32-S3 reset and Ethernet active-low reset. Ethernet CS is controlled directly by ESP32-S3 GPIO47.
 - Ethernet SPI data signals use the ESP32-S3; Ethernet CS is assigned to ESP32-S3 GPIO47 and active-low reset to an ATtiny1616 GPIO. The conservative ESP32-S3 GPIO audit remains at zero confirmed spare GPIOs.
-- The ATtiny1616 has 11 unassigned GPIOs after reserving PA0 for UPDI and functionally allocating two I²C pins, LED data, ESP32-S3 reset, Ethernet CS and Ethernet reset. If the optional standalone debug UART uses two further pins, 9 remain unassigned. Detailed auxiliary I/O allocation is still open.
+- The ATtiny1616 has 12 unassigned GPIOs after reserving PA0 for UPDI and functionally allocating two I²C pins, LED data, ESP32-S3 reset and Ethernet reset. If the optional standalone debug UART uses two further pins, 10 remain unassigned. Detailed auxiliary I/O allocation is still open.
 - Ethernet nRESET is active-low and MUST have an external pull-up to +3V3 to keep the module released during ESP32 reset/boot or GPIO high-impedance.
 - No microSD socket, SD interface, card-detect or SD chip-select is required. Local logging uses the Heltec module's 16 MB external flash; the provisional 30-day retention estimate is ~6.05 MB before filesystem overhead. LittleFS is the candidate filesystem, subject to partition-capacity verification.
 - The six-pin extended UPDI header from [PhilipMcGaw/UPDI-interface](https://github.com/PhilipMcGaw/UPDI-interface) remains the sole programming interface; its KiCad design is authoritative for connector footprint and pin assignment. The ESP32-S3 has no UPDI role.
@@ -54,9 +54,9 @@ See [Phase 1](Phase%201%20-%20Requirements%20and%20Source%20Review.md) for the f
 
 ## Open before Phase 2 approval
 
-1. Allocate and verify ATtiny1616 GPIOs for Ethernet chip select and active-low reset alongside auxiliary I/O. GPIO17/18 remain the shared OLED/ATtiny1616 I²C bus.
+1. Allocate and verify an ATtiny1616 GPIO for Ethernet active-low reset alongside auxiliary I/O; Ethernet CS is assigned to ESP32-S3 GPIO47. GPIO17/18 remain the shared OLED/ATtiny1616 I²C bus.
 2. Finalise WIZ820io control wiring and driver mode. WIZnet specifies PWDN low for normal operation and nRESET active low for at least 2 µs, followed by at least 150 ms after release before use. Its interrupt registers can be read over SPI, so nINT polling can avoid a dedicated GPIO if the chosen driver supports polling. Verify the ATtiny1616 control pins, safe reset defaults and external pull-up.
-3. Define the ATtiny1616 I²C register interface, polling interval, response-time requirements, and timeout/recovery behaviour. Allocate 1616 pins for LED data, auxiliary I/O, ESP32-S3 reset, Ethernet CS and Ethernet reset. Verify safe reset defaults and power sequencing.
+3. Define the ATtiny1616 I²C register interface, polling interval, response-time requirements, and timeout/recovery behaviour. Allocate 1616 pins for LED data, auxiliary I/O, ESP32-S3 reset and Ethernet reset; Ethernet CS is assigned to ESP32-S3 GPIO47. Verify safe reset defaults and power sequencing.
 
 ## Carry into Phase 3 or later
 
