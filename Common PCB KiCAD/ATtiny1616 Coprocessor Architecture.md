@@ -65,7 +65,7 @@ The selectable ESP32-S3/ATtiny1616 UART arrangement in earlier drafts is withdra
 
 ## Schematic and PCB requirements
 
-- Show the two three-way jumpers together as one UART-routing function.
+- Do not implement the two three-way UART jumpers. Route the ATtiny1616 UART to the programming/debug header only, for standalone engineering access.
 - Label the common ATtiny1616-side nets and both alternative host-side nets clearly.
 - Make the TX/RX crossover explicit in the schematic.
 - Annotate that the ESP32-S3 and debug-header UART connections are mutually exclusive.
