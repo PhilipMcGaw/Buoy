@@ -7,8 +7,8 @@ This decision supersedes earlier UART-link, selectable-jumper, and separate-I²C
 - ESP32-S3 is the I²C controller/master; ATtiny1616 is the I²C target/slave.
 - I²C is the **only operational interface between the processors**, sharing the OLED bus on GPIO17 (SDA) and GPIO18 (SCL). No additional ESP32 GPIO is needed for the processor link.
 - No operational UART or interrupt line is required. The ESP32-S3 polls the 1616; polling interval, response-time requirements, I²C address, register map, and protocol remain open.
-- Ethernet SPI data uses ESP32-S3 GPIO15/16/48; Ethernet CS and active-low reset are ATtiny1616 outputs. GPIO47 is not assigned. The current conservative ESP32-S3 audit finds zero confirmed spare GPIOs.
-- The ATtiny1616 manages auxiliary analogue/digital I/O and controls the addressable status LEDs, ESP32-S3 reset, Ethernet CS and Ethernet reset. It has 9 unassigned GPIOs after functional allocations, including the two pins used by the current standalone UART breakout. There is no separate GPIO-expander IC.
+- Ethernet SPI data uses ESP32-S3 GPIO15/16/48; Ethernet CS is ESP32-S3 GPIO47; active-low reset is an ATtiny1616 output. The current conservative ESP32-S3 audit finds zero confirmed spare GPIOs.
+- The ATtiny1616 manages auxiliary analogue/digital I/O and controls the addressable status LEDs, ESP32-S3 reset and Ethernet reset; ESP32-S3 GPIO47 controls Ethernet CS. It has 9 unassigned GPIOs after functional allocations, including the two pins used by the current standalone UART breakout. There is no separate GPIO-expander IC.
 - The six-pin extended UPDI header from [PhilipMcGaw/UPDI-interface](https://github.com/PhilipMcGaw/UPDI-interface) remains the sole programming interface; its KiCad design is authoritative for connector footprint and pin assignment. The ESP32-S3 has no UPDI role.
 - The ATtiny1616 UART is currently broken out to the extended programming/debug header for standalone engineering access. This provision may change in a later revision; it is not connected to the ESP32-S3.
 - The two proposed three-way UART solder jumpers are removed and MUST NOT be implemented.
