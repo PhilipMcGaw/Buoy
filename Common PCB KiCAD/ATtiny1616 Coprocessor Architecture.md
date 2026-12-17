@@ -33,7 +33,7 @@ This document records the agreed hardware architecture for programming the ATtin
 - The ATtiny1616 is the carrier-board I/O coprocessor.
 - Their sole operational connection is I²C: ESP32-S3 controller/master, ATtiny1616 target/slave, sharing GPIO17/SDA and GPIO18/SCL with the OLED.
 - No operational UART or interrupt line connects the processors. The ESP32-S3 polls the 1616.
-- The ATtiny1616 provides auxiliary analogue/digital I/O, addressable status-LED control, ESP32-S3 reset control, and WIZ820io Ethernet CS and active-low reset control.
+- The ATtiny1616 provides auxiliary analogue/digital I/O, addressable status-LED control, ESP32-S3 reset control, and WIZ820io active-low reset control; ESP32-S3 GPIO47 controls Ethernet CS.
 - Exact ATtiny1616 pin allocation, I²C address/protocol, polling behaviour, and reset circuitry remain to be defined.
 - The ATtiny1616 UART is for standalone engineering/debug access at the programming header only; it is not connected to the ESP32-S3.
 
@@ -86,7 +86,7 @@ The ATtiny1616 UART may be available at the programming/debug header for standal
 
 ## GPIO resource count and allocation status — 2026-12-17
 
-The ATtiny1616 20-pin package exposes 18 GPIO-capable pins (PA0–PA7, PB0–PB5 and PC0–PC3). PA0 is reserved for the established UPDI programming interface, leaving 17 general-purpose GPIOs. Five are currently allocated at the functional level: two for I²C, one for addressable LED data, one for ESP32-S3 reset and one for Ethernet active-low reset. This leaves **11 unassigned ATtiny1616 GPIOs** before detailed auxiliary analogue/digital I/O requirements are mapped. The current standalone UART breakout uses two further pins, leaving **10 unassigned GPIOs**. The debug UART is not an operational processor link.
+The ATtiny1616 20-pin package exposes 18 GPIO-capable pins (PA0–PA7, PB0–PB5 and PC0–PC3). PA0 is reserved for the established UPDI programming interface, leaving 17 general-purpose GPIOs. Five are currently allocated at the functional level: two for I²C, one for addressable LED data, one for ESP32-S3 reset and one for Ethernet active-low reset. This leaves **12 unassigned ATtiny1616 GPIOs** before detailed auxiliary analogue/digital I/O requirements are mapped. The current standalone UART breakout uses two further pins, leaving **10 unassigned GPIOs**. The debug UART is not an operational processor link.
 
 The current ESP32-S3 allocation has **zero confirmed spare GPIOs**. GPIO4/6/26 are proposed for RS-485 TX/RX/DE-RE; GPIO15/16/48 for Ethernet SPI SCLK/MOSI/MISO. Ethernet CS is assigned to ESP32-S3 GPIO47; active-low reset is assigned to an ATtiny1616 GPIO. GPIO33 and GPIO37 remain unresolved/reserved and must not be counted as free.
 
