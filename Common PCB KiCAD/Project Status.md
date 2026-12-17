@@ -70,3 +70,7 @@ See [Phase 1](Phase%201%20-%20Requirements%20and%20Source%20Review.md) for the f
 ## Deferred from the initial design
 
 CAN and bridge loads/stages are intentionally deferred. Auxiliary analogue/digital field I/O is managed by the ATtiny1616; detailed channel requirements and circuits remain to be defined. They are not unresolved Phase 2 features and must not receive GPIO allocations or circuit designs unless reopened by the user.
+
+## ATtiny1616 resource allocation update — 2026-12-17
+
+The ATtiny1616 now has nine functional GPIO allocations: I²C (2), addressable LED data (1), ESP32-S3 reset (1), Ethernet active-low reset (1), solar input voltage sensing (1), bench PSU input voltage sensing (1), total-current sensing (1), and one shared high-side switch controlling the +5 V supply to all external RS-485 modules (1). The shared switch must default OFF during ATtiny1616 reset/start-up. With 17 general-purpose GPIOs after PA0/UPDI reservation, eight remain before the optional two-pin standalone UART breakout, or six with it. Exact pin assignments and analogue measurement details remain open. The ESP32-S3 still has zero confirmed spare GPIOs; Ethernet CS remains GPIO47.
