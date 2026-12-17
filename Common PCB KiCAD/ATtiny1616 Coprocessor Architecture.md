@@ -106,3 +106,17 @@ The current ESP32-S3 allocation has **zero confirmed spare GPIOs**. GPIO4/6/26 a
 - [Project Status](Project%20Status.md)
 - [Design notes](Design%20notes.md)
 - [UPDI-interface KiCad design](https://github.com/PhilipMcGaw/UPDI-interface)
+
+## Additional power monitoring and external RS-485 supply control — 2026-12-17
+
+The ATtiny1616 also owns the following functions:
+
+- Independently measure solar input voltage and bench PSU input voltage.
+- Measure total current in use. The exact point at which current is measured, required range/accuracy/bandwidth, and the sensing topology remain open for circuit design.
+- Control a single shared high-side switch in the +5 V feed to all external RS-485 modules. The modules are switched as one group; per-module switching is not required.
+
+The shared RS-485 +5 V high-side switch must default OFF through ATtiny1616 reset and start-up, including while the GPIO is high-impedance. The switch component, load/inrush rating, reverse-current behaviour and fault handling remain to be selected and verified. The existing 250 mA combined PCB/transducer +5 V limit still applies.
+
+### GPIO budget update — 2026-12-17
+
+There are 17 general-purpose GPIOs after reserving PA0 for UPDI. Nine are now functionally allocated: two I²C, one LED data, one ESP32-S3 reset, one Ethernet reset, two independent input-voltage measurements, one total-current measurement and one shared RS-485 high-side switch control. Eight remain unallocated before the optional two-pin standalone UART breakout; six remain with that breakout. Exact pin assignments, ADC-capable pin selection and peripheral multiplexing remain open.
