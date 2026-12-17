@@ -4,6 +4,22 @@ Scope: Phase 1 evidence table and checked, provisional carrier GPIO allocation. 
 
 ## GNSS connector information
 
+## Agreed ATtiny1616 interface decision — 2026-12-17
+
+This decision supersedes earlier UART-link, selectable-jumper, and separate-I²C-expander proposals in this document.
+
+- ESP32-S3 is the I²C controller/master; ATtiny1616 is the I²C target/slave.
+- I²C is the **only operational interface between the processors**, sharing the OLED bus on GPIO17 (SDA) and GPIO18 (SCL). No additional ESP32 GPIO is needed for the processor link.
+- No operational UART or interrupt line is required. The ESP32-S3 polls the 1616; polling interval, response-time requirements, I²C address, register map, and protocol remain open.
+- The ATtiny1616 itself provides separate Ethernet and microSD chip-select outputs. There is no separate GPIO-expander IC.
+- The ATtiny1616 manages auxiliary analogue/digital I/O, addressable status LEDs, ESP32-S3 reset, and Ethernet-controller reset. Exact 1616 pins and reset circuitry remain to be designed.
+- The six-pin extended UPDI header from [PhilipMcGaw/UPDI-interface](https://github.com/PhilipMcGaw/UPDI-interface) remains the sole programming interface; its KiCad design is authoritative for connector footprint and pin assignment. The ESP32-S3 has no UPDI role.
+- The programming-header UART may connect directly to the ATtiny1616 UART for standalone engineering/debug access only. It is not connected to the ESP32-S3.
+- The two proposed three-way UART solder jumpers are removed and MUST NOT be implemented.
+
+Check shared-bus pull-ups, capacitance, address uniqueness, and power-up behaviour during circuit design. Reset circuitry must default the ESP32-S3 and Ethernet controller to released states. This decision does not freeze detailed pin assignments or circuitry.
+
+
 V4 R2 uses a Heltec-defined underside 1.25 mm, 8-way GNSS connector, and the user confirms the GNSS module comes with the V4. The lower-right GNSS connector in the [V4 pin map](References/Heltec%20WiFi%20LoRa%2032%20V4/V4_pinmap.png) lists: pin 1 GND; pin 2 GPIO34 / VGNSS_Ctrl; pin 3 3V3; pin 4 GPIO39 / GNSS_TX; pin 5 GPIO38 / GNSS_RX; pin 6 GPIO40 / GNSS_Wake; pin 7 GPIO41 / GNSS_PPS; pin 8 GPIO42 / GNSS_RST. These are Heltec-side wiring references; the carrier does not need a separate GNSS interface. The pin map already defines the connector; no further pin mapping decision is open.
 
 V4 R8 also has a Heltec-defined 8-way GNSS interface, documented in the lower-right corner of the [R8 pin map](References/Heltec%20WiFi%20LoRa%2032%20V4%20R8/WiFi%20LoRa%2032%20V4%20R8%20Pinmap.png). Its map changes pin 2 to GPIO42 / VGNSS_Ctrl and removes GNSS_RST from pin 8 (NC instead). The user confirms the GNSS module comes with the V4. Firmware must select GPIO34 for VGNSS_Ctrl on R2 or GPIO42 on R8. GPIO34 is left unused for carrier allocation; these variant pin differences do not require a separate carrier GNSS connector. The pin map already defines the connector.
@@ -62,7 +78,7 @@ The reviewed V4.2/V4.3 R2 and V4 R8 4.3.2 schematics show GPIO4, GPIO6, GPIO26, 
 
 The two 18-position J2/J3 headers provide the shared connector positions for V4 R2 and V4 R8. This does **not** make every GPIO functionally common: variant-specific onboard functions or loads appear on several shared positions, as shown in the tables above. For shared carrier functions, use only GPIOs proven unoccupied and equivalent across every supported revision.
 
-The pin-map and schematic check confirms GPIO4, GPIO6, GPIO26, GPIO47, and GPIO48 have no identified onboard function across the reviewed V4 R2 V4.2/V4.3 and V4 R8 V4.3.2 documents. The checked carrier allocation uses GPIO4/6/26 for RS-485 and GPIO15/16/48 for shared Ethernet/microSD SPI. GPIO47 is released from status-pixel control because the ATtiny1616 is the proposed LED controller. The former proposal to use GPIO17/18 as direct SPI chip selects is rejected: these pins are OLED SDA/SCL, so I2C activity can select and clock SPI devices. Choose two dedicated common GPIOs or an I2C GPIO expander.
+The pin-map and schematic check confirms GPIO4, GPIO6, GPIO26, GPIO47, and GPIO48 have no identified onboard function across the reviewed V4 R2 V4.2/V4.3 and V4 R8 V4.3.2 documents. The checked carrier allocation uses GPIO4/6/26 for RS-485 and GPIO15/16/48 for shared Ethernet/microSD SPI. GPIO47 is released from status-pixel control because the ATtiny1616 is the proposed LED controller. The former proposal to use GPIO17/18 as direct SPI chip selects is rejected: these pins are OLED SDA/SCL, so I2C activity can select and clock SPI devices. Use two ATtiny1616 GPIO outputs for Ethernet and microSD chip select; no additional ESP32 GPIOs or separate expander are required.
 
 P4/P5 expose GPIO15/16 and GPIO17/18 on both supported V4 variants. GPIO17/18 also connect to the OLED bus; keep them for I2C and do not directly repurpose them as SPI chip selects.
 
@@ -142,7 +158,7 @@ The V4.2 and V4 R8 schematics show two additional 2-pin headers (P4 and P5), car
 | Header GPIO pair | Heltec WiFi LoRa 32 V3.2 | Heltec WiFi LoRa 32 V4 R2 | Heltec WiFi LoRa 32 V4 R8 | Notes | Common status / function allocation |
 |---|---|---|---|---|---|
 | GPIO15 / GPIO16 | No equivalent top 2-pin header | GPIO15 / GPIO16 | GPIO15 / GPIO16 | Auxiliary pair on both supported V4 variants; no OLED signal shown on these GPIOs in the V4 pin maps | Checked proposed shared SPI SCLK/MOSI; verify function is common across V4 variants; header positions are common. |
-| GPIO17 / GPIO18 | No equivalent top 2-pin header | GPIO17 / GPIO18 | GPIO17 / GPIO18 | Auxiliary pair on both supported variants; also OLED_SDA / OLED_SCL | Keep for OLED I2C. Do not use directly as SPI chip selects; choose dedicated GPIOs or an I2C expander. |
+| GPIO17 / GPIO18 | No equivalent top 2-pin header | GPIO17 / GPIO18 | GPIO17 / GPIO18 | Auxiliary pair on both supported variants; also OLED_SDA / OLED_SCL | Keep for OLED I2C. Do not use directly as SPI chip selects; use ATtiny1616 GPIO outputs for the two chip-select signals. |
 
 ## Initial common-function GPIO proposal - not frozen
 
