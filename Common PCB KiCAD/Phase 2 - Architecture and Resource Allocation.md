@@ -23,7 +23,8 @@ flowchart LR
         JST[JST field connector - A/B and power/return]
         SD[Würth WR-CRD microSD socket]
         ETH[Ethernet module interface]
-        PIX[Addressable onboard status LEDs]\n        TINY[ATtiny1616: auxiliary analogue/digital I/O and status LEDs]
+        PIX[Addressable onboard status LEDs]
+        TINY[ATtiny1616: auxiliary analogue/digital I/O and status LEDs]
         PWR[Input conditioning and power-domain conversion]
         EXT[+5 V shared system and external-device rail]
     end
@@ -33,7 +34,8 @@ flowchart LR
     RS485 --- JST
     ESP <-->|SPI mode selected| SD
     ESP <-->|Module host interface - selection open| ETH
-    TINY -->|One-wire pixel data| PIX\n    ESP <-->|Status/control interface TBD; UART candidate| TINY
+    TINY -->|One-wire pixel data| PIX
+    ESP <-->|Status/control interface TBD; UART candidate| TINY
     PWR --> HOST
     PWR --> EXT
     EXT --> JST
