@@ -84,7 +84,7 @@ The same physical header pin positions are exposed on all V4 revisions, as confi
 | Ethernet | Shared SPI: GPIO15=SCLK, GPIO16=MOSI, GPIO48=MISO; chip select and active-low reset from ATtiny1616 | V4 R2/R8 peripherals | GPIO17/18 remain the shared OLED/ATtiny1616 I²C bus. The ATtiny1616 controls CS and nRESET; provide an external nRESET pull-up to +3V3. No microSD interface is fitted. |
 | OLED interface | GPIO17=OLED SDA; GPIO18=OLED SCL; GPIO21=OLED reset | V4 R2/R8 | Keep the operational status display on its existing I2C pins. Do not reset/disable it for routine SPI access; use independent chip-select resources. |
 | ATtiny1616 I²C interface | GPIO17=SDA; GPIO18=SCL (shared with OLED) | V4 R2/R8 | ESP32-S3 is I²C controller/master; ATtiny1616 is target/slave. Sole operational processor-to-processor interface; no interrupt or UART link. |
-| Ethernet chip select | ATtiny1616 GPIO; exact pin TBD | ATtiny1616 | Assigned to the ATtiny1616. Select a pin after mapping auxiliary I/O and verify a safe deselected state during power-up/reset. |
+| Ethernet chip select | ATtiny1616 GPIO; exact pin TBD | ATtiny1616 | Assigned to the ATtiny1616. Keep CS inactive high during ATtiny reset/boot and GPIO high-impedance; provide suitable hardware bias (external pull-up to +3V3 unless an internal bias is verified). Select a pin after mapping auxiliary I/O. |
 | Ethernet reset | ATtiny1616 GPIO; exact pin TBD | ATtiny1616 | Assigned to the ATtiny1616. Active-low nRESET requires an external pull-up to +3V3; verify reset pulse and post-reset delay against the module datasheet. |
 | ESP32-S3 reset | ATtiny1616-controlled reset output; exact ATtiny1616 pin/circuit TBD | ATtiny1616 | Define safe default released state and power-up sequencing during circuit design. |
 
