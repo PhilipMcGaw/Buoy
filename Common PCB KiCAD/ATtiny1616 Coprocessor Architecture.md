@@ -9,14 +9,16 @@ The common buoy controller is based on a Heltec WiFi LoRa 32 V4 module, which pr
 
 The ATtiny1616 is a separate processing device, not a replacement for the ESP32-S3. Its precise application responsibilities have not yet been specified in the available design decisions. Do not infer particular sensor, power-management, watchdog, communications, or real-time functions until they are agreed.
 
-This document records the agreed hardware architecture for the co-processor's programming and optional UART access. It does not define a schematic, pin allocation, firmware architecture, message protocol, or detailed circuit.
+This document records the agreed hardware architecture for ESP32-S3-controlled UPDI programming, the independent external UPDI header, and optional UART access. It does not define a schematic, pin allocation, firmware implementation, message protocol, or detailed circuit.
 
 ## Processor relationship
 
 - The ESP32-S3 remains the main application processor on the Heltec module.
 - The ATtiny1616 is a separate co-processor on the carrier PCB.
 - A permanent UART connection between the ESP32-S3 and ATtiny1616 is not required by the current design.
-- The ATtiny1616 MUST be independently programmable through the established extended UPDI programming interface.
+- The ATtiny1616 MUST be programmable through a dedicated UPDI programming path driven by the ESP32-S3.
+- The existing extended UPDI header MUST remain available as an independent external programming/debug route.
+- The ESP32-S3 programming path and external programmer path MUST be isolated or selected so they cannot drive the UPDI line simultaneously.
 - The ATtiny1616 MAY also be connected to the ESP32-S3 UART when the two processors are intended to communicate.
 - The same ATtiny1616 UART must be accessible from the programming/debug header when the ESP32-S3 is absent or is not being used for debugging.
 
@@ -34,7 +36,25 @@ The repository's KiCad schematic and PCB are the authoritative references for:
 
 Do not create a new connector, substitute a generic UPDI pinout, change the established pin assignment, or infer the connector details from a generic ATtiny1616 reference. Check the source repository's current KiCad design when implementing the connector.
 
-The UART signals on this header are debug access. They do not need to be permanently connected to the ATtiny1616.
+The UART signals on this header are debug access. They do not need to be permanently connected to the ATtiny1616. The header's UPDI signal is the independent external programming route; it is not the ESP32-S3's dedicated programming path.
+
+## Dedicated ESP32-S3 UPDI programming path
+
+The ESP32-S3 MUST have a dedicated hardware path to program the ATtiny1616 through its UPDI interface. This is a programming function, not an extension of the optional ATtiny UART routing.
+
+The intended programming path is:
+
+- ESP32-S3 programming control and firmware.
+- A suitable UPDI electrical interface between the ESP32-S3 and the ATtiny1616 UPDI pin.
+- The ATtiny1616 UPDI connection.
+
+The detailed implementation is not yet selected. Circuit design must establish the required single-wire signalling, direction control/receive feedback, voltage compatibility, line biasing, reset/start-up behaviour, and protection from contention. Do not assume that a direct ESP32 GPIO-to-UPDI connection is electrically sufficient.
+
+The existing six-pin extended UPDI header remains available for an external programmer. The ESP32-S3 path and external header path MUST be isolated or selected so that two programming sources cannot drive the UPDI line at the same time. Define a safe default state and make the active programming source unambiguous. The exact switching/isolation circuit, control GPIO, and whether selection is automatic or manually configured remain open.
+
+The ESP32-S3 firmware will need a UPDI programming implementation capable of erase, write, and verification operations for the ATtiny1616. The implementation/library, firmware transport and update workflow are not yet selected. Do not assume that the UART debug jumpers provide UPDI programming or that a conventional UART bootloader is required on the ATtiny1616.
+
+The existing UPDI-interface design is authoritative for the extended external header footprint and pin assignment. Its documented lack of high-voltage UPDI activation also applies to that external interface; do not claim recovery capability beyond the documented hardware.
 
 ## Selectable UART routing
 
@@ -70,7 +90,8 @@ No default fitted position has yet been approved. The design must make the chose
 - Fit/select both jumpers to the ESP32-S3 side.
 - The ESP32-S3 UART is then connected to the ATtiny1616 UART with TX/RX crossed.
 - The programming/debug header UART pins are isolated from the ATtiny1616 UART by the jumpers.
-- UPDI programming access remains available through the established programming interface.
+- The ESP32-S3 dedicated UPDI programming path is separate from this UART selection.
+- The external UPDI header remains available, subject to the programming-source isolation/selection arrangement.
 
 ### Standalone ATtiny1616 debug
 
@@ -107,7 +128,9 @@ The following remain undefined:
 - Whether the ESP32-S3 uses the UART during normal operation.
 - UART baud rate, framing, flow control, and timeout behaviour.
 - Message framing, command set, data ownership, and error handling, if a protocol is required.
-- Firmware update and recovery arrangements beyond the established UPDI programming interface.
+- ESP32-S3 UPDI programming implementation/library and firmware-update workflow.
+- UPDI source-selection/isolation circuit, control method, and safe default state.
+- Recovery arrangements, including the known absence of high-voltage UPDI activation in the existing external interface.
 - Startup sequencing and behaviour when either processor is absent or held in reset.
 
 Do not add a protocol, baud rate, or firmware feature to the requirements until it is agreed.
@@ -120,7 +143,9 @@ Do not add a protocol, baud rate, or firmware feature to the requirements until 
 4. Confirm the exact three-way solder-jumper symbol, footprint, pad numbering, and safe bridge positions in the target KiCad library.
 5. Confirm the default jumper positions and document the normal operating configuration.
 6. Verify ATtiny1616 supply voltage, UART logic levels, reset behaviour, and the programming/debug header's electrical requirements against the selected circuit and authoritative device documentation.
-7. Confirm that the existing UPDI-interface repository's connector design is available as the intended reusable reference or library item in the Buoy KiCad project.
+7. Design the dedicated ESP32-S3-to-UPDI electrical path and select a suitable UPDI programming implementation for the ESP32-S3.
+8. Define and verify isolation/selection between the ESP32-S3 programming path and the external UPDI header, including safe defaults and prevention of simultaneous drive.
+9. Confirm that the existing UPDI-interface repository's connector design is available as the intended reusable reference or library item in the Buoy KiCad project.
 
 ## Related records
 
