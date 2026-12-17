@@ -1,6 +1,6 @@
 # Phase 2 - Architecture and Resource Allocation
 
-Last reviewed: 2026-12-11
+Last reviewed: 2026-12-17
 Status: draft proposal for engineering review. No interface, GPIO mapping, power path, host electrical interface, or carrier footprint is frozen. Phase 2 defines architecture and resource boundaries only; it does not contain detailed circuits or a schematic. Mechanical PCB layout is a later step and is not a prerequisite for schematic capture. See [Project Status](Project%20Status.md) for the consolidated phase status and the split between Phase 2 decisions and later circuit/layout work.
 
 ## Basis and scope
@@ -87,6 +87,16 @@ This is a checked pin-function proposal, not an approved or frozen map. All V4 r
 | WIZ820io controls | PWDN low for normal operation; nRESET timing per WIZnet; nINT may be polled over SPI | V4 development function | WIZnet's module manual specifies active-low nRESET held for at least 2 us and at least 150 ms from release to PLL stability; PWDN low enables normal mode. W5200 interrupt registers can be read over SPI, so no nINT GPIO is needed if the selected driver supports polling. Choose the reset net and confirm driver polling support. |
 
 Under this proposal the V4 R2/R8 carrier map carries RS-485, status indication, and shared Ethernet/microSD SPI. GPIO15/16/48 carry SPI; chip-select resources must be revised because GPIO17/18 cannot double as direct CS and OLED I2C. Dedicated common GPIOs or an I2C GPIO expander are the options to resolve. The same physical header pins are present across V4 revisions, but GPIO functions can differ; only proven common/free functions may be allocated. This proposal is not approved or frozen. Remaining approval items are listed below.
+
+## ATtiny1616 co-processor
+
+An ATtiny1616 is intended as a separate co-processor alongside the Heltec module's ESP32-S3. Its application responsibilities are not yet defined; do not assign sensor, power-management, watchdog, or other functions by assumption.
+
+A permanent ESP32-S3-to-ATtiny1616 UART connection is not required. Provide optional UART access using two three-way solder jumpers, one for each ATtiny1616 UART signal. Each jumper selects either the ESP32-S3 UART or the UART pins on the programming/debug header. TX and RX must be crossed correctly, and the two jumpers must select the same host. The alternatives must remain mutually exclusive so the ESP32-S3 and debug header are never connected together through the ATtiny1616 UART.
+
+The ATtiny1616 MUST use the existing six-pin extended UPDI programming header from [PhilipMcGaw/UPDI-interface](https://github.com/PhilipMcGaw/UPDI-interface). That repository's KiCad schematic and PCB are authoritative for the connector footprint and exact pin assignment; do not substitute a generic UPDI header or invent a pinout. The header UART is debug access and need not be connected to the ATtiny1616 permanently.
+
+The jumper routing, optional host selection, and reuse of the UPDI header are architecture requirements. The ATtiny1616's application role, whether UART is used in normal operation, default jumper positions, ESP32-S3 GPIO assignment, supply/logic levels, and any inter-processor protocol remain open. See [ATtiny1616 Coprocessor Architecture](ATtiny1616%20Coprocessor%20Architecture.md) for the detailed record. This remains a draft proposal; it does not authorise detailed circuit or schematic implementation.
 
 ## Bus and interface boundaries
 
