@@ -12,7 +12,7 @@ This decision supersedes earlier UART-link, selectable-jumper, and separate-I²C
 - ESP32-S3 is the I²C controller/master; ATtiny1616 is the I²C target/slave.
 - I²C is the **only operational interface between the processors**, sharing the OLED bus on GPIO17 (SDA) and GPIO18 (SCL). No additional ESP32 GPIO is needed for the processor link.
 - No operational UART or interrupt line is required. The ESP32-S3 polls the 1616; polling interval, response-time requirements, I²C address, register map, and protocol remain open.
-- The ATtiny1616 itself provides separate Ethernet and microSD chip-select outputs. There is no separate GPIO-expander IC.
+- The ATtiny1616 provides the Ethernet-controller chip-select output. No microSD chip select is required; onboard ESP32 flash is the selected logging medium. There is no separate GPIO-expander IC.
 - The ATtiny1616 manages auxiliary analogue/digital I/O, addressable status LEDs, ESP32-S3 reset, and Ethernet-controller reset. Exact 1616 pins and reset circuitry remain to be designed.
 - The six-pin extended UPDI header from [PhilipMcGaw/UPDI-interface](https://github.com/PhilipMcGaw/UPDI-interface) remains the sole programming interface; its KiCad design is authoritative for connector footprint and pin assignment. The ESP32-S3 has no UPDI role.
 - The programming-header UART may connect directly to the ATtiny1616 UART for standalone engineering/debug access only. It is not connected to the ESP32-S3.
@@ -33,7 +33,7 @@ This document records the agreed hardware architecture for programming the ATtin
 - The ATtiny1616 is the carrier-board I/O coprocessor.
 - Their sole operational connection is I²C: ESP32-S3 controller/master, ATtiny1616 target/slave, sharing GPIO17/SDA and GPIO18/SCL with the OLED.
 - No operational UART or interrupt line connects the processors. The ESP32-S3 polls the 1616.
-- The ATtiny1616 provides auxiliary analogue/digital I/O, addressable status-LED control, Ethernet and microSD chip-select outputs, ESP32-S3 reset control, and Ethernet-controller reset control.
+- The ATtiny1616 provides auxiliary analogue/digital I/O, addressable status-LED control, Ethernet chip-select output, ESP32-S3 reset control, and Ethernet-controller reset control.
 - Exact ATtiny1616 pin allocation, I²C address/protocol, polling behaviour, and reset circuitry remain to be defined.
 - The ATtiny1616 UART is for standalone engineering/debug access at the programming header only; it is not connected to the ESP32-S3.
 
@@ -91,7 +91,7 @@ The ATtiny1616 UART may be available at the programming/debug header for standal
 1. Define detailed auxiliary analogue/digital I/O requirements (channel counts, electrical ranges, accuracy, bandwidth, protection, and safe states), and the division of responsibility between the ATtiny1616 and ESP32-S3.
 2. Define the addressable LED command/status model and confirm the provisional LED population and bench-verified current budget.
 3. Define the I²C address, register map, polling interval, response-time requirements, timeout/recovery behaviour, and error handling.
-4. Allocate ATtiny1616 pins for I²C, Ethernet and microSD chip selects, LED data, auxiliary I/O, and reset control; verify package pin availability and peripheral conflicts before schematic capture.
+4. Allocate ATtiny1616 pins for I²C, Ethernet chip select, LED data, auxiliary I/O, and reset control; verify package pin availability and peripheral conflicts before schematic capture.
 5. Design and verify safe ESP32-S3 and Ethernet-controller reset circuitry, including default released states, power sequencing, and behaviour if either processor is absent or held in reset.
 6. Verify the ATtiny1616 supply, I²C logic levels/pull-ups, programming/debug header electrical requirements, and standalone UART debug connection against authoritative device documentation.
 7. Implement and verify the existing six-pin extended UPDI header using the authoritative UPDI-interface KiCad design, including its documented electrical limitations.
