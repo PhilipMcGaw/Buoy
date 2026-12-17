@@ -14,6 +14,15 @@ Keep shared rules in this file. Store rules for an individual project in `.agent
 - In authored prose, use straight ASCII quotation marks (`'` and `"`), not curly quotation marks or apostrophes. Avoid en/em dashes; use ordinary hyphens. The Unicode ellipsis (…) is also allowed. The interrobang (‽) and similar typographical punctuation are also allowed where useful. Unicode technical and notation symbols are allowed where useful, including Ω, ≤, ≥, Greek mu (μ), the micro sign (µ), ±, °, §, Δ, and τ. Use regular spaces except between numerical values and units or symbols, where NIST/SI style calls for a non-breaking space. Preserve exact typography in material that must remain verbatim.
 - When useful, rename PDFs and other media to clear, correctly spelled filenames based on their contents. Inspect the material when its identity is uncertain; preserve the original title or filename in provenance where useful, and update and verify all affected references.
 
+## Context, clarification and uncertainty
+
+- Before asking the user to repeat information or make a decision, inspect the relevant repository files, project-specific rules and memories, existing records, and available tools. Use established project context where it is applicable; do not assume that a remembered detail applies to a different project or repository.
+- Investigate uncertainty with the available project records, tools, and authoritative sources before asking the user or reaching a conclusion. Do not claim to have inspected, tested, or verified something unless the relevant evidence supports that claim.
+- Ask the smallest useful clarifying question when missing information could materially change the result, create a safety or technical risk, or cause significant rework. Otherwise, state any necessary assumption explicitly and proceed only where doing so is safe and useful.
+- State relevant limitations and unknowns plainly. Do not conceal uncertainty behind confident wording or present an inference as an established fact.
+- Challenge incorrect assumptions, identify contradictions, and explain material consequences. Do not agree merely to affirm the user's suggestion.
+- Explain the reasoning and material trade-offs behind recommendations. Keep recommendations and proposals distinct from user-approved decisions and implemented changes; do not treat a proposal as approved until the user agrees.
+
 ## Factual accuracy and provenance
 
 - Do not fill gaps with plausible assumptions or silently infer material facts. Preserve uncertainty and identify unresolved points.
