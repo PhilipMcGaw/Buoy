@@ -84,6 +84,30 @@ P4/P5 expose GPIO15/16 and GPIO17/18 on both supported V4 variants. GPIO17/18 al
 
 The user has deferred bridge loads/stages and auxiliary I/O, so do not allocate pins to them in the initial design. A future single VNH7100BASTR implementation for two half-bridge legs could require four digital controls and one ADC sense input, but it remains deferred and is not an allocation target. GPIO5 is reserved across revisions; GPIO46 is unavailable by user direction. GPIO0/3/45 are ESP32-S3 strapping pins. Variant-specific GNSS, LoRa, OLED, USB, board-control, battery-sense and service functions remain reserved as applicable.
 
+## Current functional allocation and GPIO resource count — 2026-12-17
+
+The following is the current working allocation, not a frozen schematic pin map:
+
+| Function | GPIO / resource | Status |
+|---|---|---|
+| RS-485 TX | ESP32-S3 GPIO4 | Proposed allocation |
+| RS-485 RX | ESP32-S3 GPIO6 | Proposed allocation |
+| RS-485 DE/RE | ESP32-S3 GPIO26 | Proposed allocation |
+| Ethernet SPI SCLK | ESP32-S3 GPIO15 | Proposed allocation |
+| Ethernet SPI MOSI | ESP32-S3 GPIO16 | Proposed allocation |
+| Ethernet SPI MISO | ESP32-S3 GPIO48 | Proposed allocation |
+| Ethernet chip select | ESP32-S3 GPIO47 | Provisional candidate only; not frozen |
+| Ethernet reset (active-low nRESET) | ESP32-S3 GPIO TBD | Required ESP32-S3-controlled signal; no pin allocated |
+| OLED and ATtiny1616 I²C | ESP32-S3 GPIO17 SDA / GPIO18 SCL | Existing shared bus; retain both functions |
+| ATtiny1616 reset of ESP32-S3 | ATtiny1616 GPIO TBD | Functional allocation; exact pin open |
+| Status LED data | ATtiny1616 GPIO TBD | Functional allocation; exact pin open |
+
+**ESP32-S3 count:** zero confirmed spare GPIOs on the current conservative revision-safe allocation. GPIO47 is only a provisional CS candidate, and the separate Ethernet reset GPIO remains unresolved. GPIO33 and GPIO37 are held/reserved and are not included as available resources. This is an explicit resource conflict to resolve before freezing the GPIO map; do not silently assume an extra pin.
+
+**ATtiny1616 count:** 18 GPIO-capable pins on the 20-pin package; PA0 is reserved for UPDI, leaving 17 general-purpose pins. Two I²C pins, one LED-data pin and one ESP32-S3-reset pin are allocated functionally, leaving **13 unassigned GPIOs** before detailed auxiliary I/O allocation. If two pins are used for optional standalone UART debug at the extended UPDI header, **11 remain unassigned**. The UART is not an operational ESP32 link. Ethernet CS and Ethernet reset are not ATtiny1616 functions.
+
+For WIZ820io, hold PWDN low for normal operation. Active-low nRESET MUST have an external pull-up to +3V3. The stored WIZ820io timing reference specifies nRESET low for at least 2 µs and at least 150 ms after release before use. nINT polling over SPI may avoid a separate interrupt GPIO if supported by the selected driver. Confirm these details against the module manual during circuit design.
+
 ## Evidence and limitations
 
 - Heltec [V3.2 schematic](https://resource.heltec.cn/download/WiFi_LoRa_32_V3/WiFi_LoRa_32_V3.2_Schematic_Diagram.pdf), [V3.2 pin map](https://resource.heltec.cn/download/WiFi_LoRa_32_V3/Wi-Fi_LoRa32_V3.2_Pinmap.png), and [V3 product overview](https://wiki.heltec.org/docs/devices/open-source-hardware/esp32-series/lora-32/wifi-lora-32-v3/) are retained for historical comparison only; V3 is not a current carrier target.
