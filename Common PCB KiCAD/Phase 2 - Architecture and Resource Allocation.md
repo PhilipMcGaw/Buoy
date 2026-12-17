@@ -79,12 +79,13 @@ The same physical header pin positions are exposed on all V4 revisions, as confi
 | RS-485 TX | GPIO4 | Common V4 R2/R8; J3.15 | Present without an identified onboard load in reviewed V4.2/V4.3 R2 and V4.3.2 R8 documents. Candidate in reviewed sources; reserve unless this function is free across supported V4 revisions. |
 | RS-485 RX | GPIO6 | Common V4 R2/R8; J3.17 | Present without an identified onboard load in reviewed documents. Candidate in reviewed sources; reserve unless this function is free across supported V4 revisions. |
 | RS-485 DE/RE direction | GPIO26 | Common V4 R2/R8; J2.15 | Header label SPICS1 is an ESP alternate function; no onboard peripheral use identified in reviewed schematics. Hold transceiver disabled through reset and firmware startup. |
-| Status pixel data | ATtiny1616 GPIO, allocation TBD | ATtiny1616 | ATtiny1616 is the proposed LED controller. ESP32-S3 GPIO47 is released from the pixel-data proposal and remains an unallocated candidate, subject to cross-variant verification. |
+| Status pixel data | ATtiny1616 GPIO, allocation TBD | ATtiny1616 | ATtiny1616 is the proposed LED controller. ESP32-S3 GPIO47 is released from pixel data and is now only a provisional Ethernet CS candidate, subject to cross-variant verification. |
 | Shared SPI MISO | GPIO48 | Common V4 R2/R8; J2.14 | No onboard assignment identified in reviewed documents. Candidate in reviewed sources; reserve unless this function is free across supported V4 revisions. |
 | Ethernet | Shared SPI: GPIO15=SCLK, GPIO16=MOSI, GPIO48=MISO; Ethernet chip select from ESP32-S3 (GPIO TBD) | V4 R2/R8 peripherals | GPIO17/18 cannot directly be the chip select because they also carry OLED I2C. Use an ESP32-S3 GPIO output for Ethernet chip select; ensure the device remains deselected through reset and boot. No microSD interface is fitted. |
 | OLED interface | GPIO17=OLED SDA; GPIO18=OLED SCL; GPIO21=OLED reset | V4 R2/R8 | Keep the operational status display on its existing I2C pins. Do not reset/disable it for routine SPI access; use independent chip-select resources. |
 | ATtiny1616 I²C interface | GPIO17=SDA; GPIO18=SCL (shared with OLED) | V4 R2/R8 | ESP32-S3 is I²C controller/master; ATtiny1616 is target/slave. Sole operational processor-to-processor interface; no interrupt or UART link. |
-| Ethernet chip select | ESP32-S3 GPIO; exact pin TBD (GPIO47 is a candidate only) | ESP32-S3 | Verify availability across supported V4 variants/revisions. Hold Ethernet deselected during reset/boot. |
+| Ethernet chip select | ESP32-S3 GPIO; GPIO47 is a provisional candidate only | ESP32-S3 | Verify availability across supported V4 variants/revisions. Hold Ethernet deselected during reset/boot; do not freeze GPIO47 yet. |
+| Ethernet reset | ESP32-S3 GPIO; exact pin TBD | ESP32-S3 | Separate from chip select. Active-low nRESET requires an external pull-up to +3V3; exact GPIO is unresolved. |
 | ESP32-S3 reset | ATtiny1616-controlled reset output; exact ATtiny1616 pin/circuit TBD | ATtiny1616 | Define safe default released state and power-up sequencing during circuit design. |
 
 
@@ -111,7 +112,7 @@ Under this proposal the V4 R2/R8 carrier map carries RS-485, status indication, 
 
 ## ATtiny1616 co-processor
 
-An ATtiny1616 is intended as a separate co-processor alongside the Heltec module's ESP32-S3. Its confirmed functional responsibilities are auxiliary analogue/digital I/O and the addressable onboard status LEDs. The exact I/O channel counts, electrical ranges, accuracy/bandwidth requirements, protection, and division of low-level handling versus ESP32-S3 application logic remain to be defined.
+An ATtiny1616 is intended as a separate co-processor alongside the Heltec module's ESP32-S3. Its confirmed functional responsibilities are auxiliary analogue/digital I/O, the addressable onboard status LEDs, and reset control for the ESP32-S3. The exact I/O channel counts, electrical ranges, accuracy/bandwidth requirements, protection, and division of low-level handling versus ESP32-S3 application logic remain to be defined.
 
 The ESP32-S3-to-ATtiny1616 operational link is I²C on the shared OLED bus (GPIO17/18). No operational UART or interrupt is required. The ATtiny1616 UART may connect directly to the programming/debug header for standalone engineering access only. Do not implement the previously proposed three-way solder jumpers.
 
