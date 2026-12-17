@@ -92,7 +92,7 @@ The same physical header pin positions are exposed on all V4 revisions, as confi
 
 The checked V4 R2/R8 assignment proposal uses GPIO4/6/26 for RS-485 and GPIO15/16/48 for Ethernet SPI. GPIO47 is no longer proposed for pixel data; the status LEDs are controlled by the ATtiny1616. GPIO17/18 cannot safely act as Ethernet chip select because they are also OLED SDA/SCL. Use one ATtiny1616 GPIO output for Ethernet chip select, held inactive during reset and boot. microSD is removed from the architecture. Validate the final allocation and signal integrity later.
 
-V4 P4/P5 add GPIO15/16/17/18. GPIO15/16 plus GPIO48 carry the proposed SPI clock/data signals. GPIO17/18 remain OLED SDA/SCL and must not directly serve as SPI chip selects. Use ATtiny1616 GPIO outputs for the two chip-select signals, then define reset/boot pulls that keep both SPI devices deselected.
+V4 P4/P5 add GPIO15/16/17/18. GPIO15/16 plus GPIO48 carry the proposed Ethernet SPI clock/data signals. GPIO17/18 remain OLED SDA/SCL and must not directly serve as SPI chip select. Use one ATtiny1616 GPIO output for Ethernet chip select, then define a reset/boot pull that keeps the Ethernet device deselected. microSD is not fitted.
 
 ### Functional resource map proposal
 
