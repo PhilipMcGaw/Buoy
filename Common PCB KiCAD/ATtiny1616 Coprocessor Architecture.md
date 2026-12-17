@@ -86,7 +86,7 @@ The ATtiny1616 UART may be available at the programming/debug header for standal
 
 ## GPIO resource count and allocation status — 2026-12-17
 
-The ATtiny1616 20-pin package exposes 18 GPIO-capable pins (PA0–PA7, PB0–PB5 and PC0–PC3). PA0 is reserved for the established UPDI programming interface, leaving 17 general-purpose GPIOs. Six are currently allocated at the functional level: two for I²C, one for addressable LED data, one for ESP32-S3 reset, one for Ethernet active-low reset. This leaves **11 unassigned ATtiny1616 GPIOs** before detailed auxiliary analogue/digital I/O requirements are mapped. The current standalone UART breakout uses two further pins, leaving **10 unassigned GPIOs**. The debug UART is not an operational processor link.
+The ATtiny1616 20-pin package exposes 18 GPIO-capable pins (PA0–PA7, PB0–PB5 and PC0–PC3). PA0 is reserved for the established UPDI programming interface, leaving 17 general-purpose GPIOs. Five are currently allocated at the functional level: two for I²C, one for addressable LED data, one for ESP32-S3 reset and one for Ethernet active-low reset. This leaves **11 unassigned ATtiny1616 GPIOs** before detailed auxiliary analogue/digital I/O requirements are mapped. The current standalone UART breakout uses two further pins, leaving **10 unassigned GPIOs**. The debug UART is not an operational processor link.
 
 The current ESP32-S3 allocation has **zero confirmed spare GPIOs**. GPIO4/6/26 are proposed for RS-485 TX/RX/DE-RE; GPIO15/16/48 for Ethernet SPI SCLK/MOSI/MISO. Ethernet CS is assigned to ESP32-S3 GPIO47; active-low reset is assigned to an ATtiny1616 GPIO. GPIO33 and GPIO37 remain unresolved/reserved and must not be counted as free.
 
