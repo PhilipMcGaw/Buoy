@@ -1,6 +1,6 @@
 # Common PCB Project Status
 
-Status reviewed: 2026-12-11
+Status reviewed: 2026-12-17
 
 ## Overall status
 
@@ -19,6 +19,7 @@ Phase 1 requirements and available-source review are recorded and ready for clos
 ## Confirmed current baseline
 
 - **Controller scope:** Heltec WiFi LoRa 32 V4 R2 and V4 R8 only; V3 is excluded from carrier support. The user confirms every V4 revision breaks out the same physical header pins, though assigned GPIO functions can vary. The carrier uses only functions proven free across V4 R2/R8 and revisions; uncertain functions are reserved.
+- **ATtiny1616 co-processor:** An ATtiny1616 is intended alongside the Heltec ESP32-S3. Its application responsibilities are not yet defined. A permanent UART connection is not required; two three-way solder jumpers will select the ATtiny UART between the ESP32-S3 and the UART pins on the programming/debug header. The existing six-pin extended UPDI header from [UPDI-interface](https://github.com/PhilipMcGaw/UPDI-interface) MUST be reused, with its repository KiCad design authoritative for footprint and pin assignment. The default jumper positions, normal-use UART requirement, ESP32 GPIO assignment, electrical levels, and firmware/protocol remain open. See [ATtiny1616 Coprocessor Architecture](ATtiny1616%20Coprocessor%20Architecture.md).
 - **On-module OLED:** an operational status display for information such as IP address, firmware version, and date/time. It is not debug-only and should remain available during normal operation. Exact content/layout and refresh behaviour are firmware/UI details.
 - **GNSS:** supplied with the Heltec V4 through its defined underside 8-way header. The user-supplied diymore listing image shows the GNSS add-on board and cable, apparently marked Quectel L76KB-A58; the exact module SKU is not a carrier requirement. No separate carrier GNSS connector, receiver selection, or RF path is needed. GNSS adds no Phase 2 or schematic-capture decision; physical clearance belongs to PCB layout only. Firmware uses VGNSS_Ctrl GPIO34 on R2 or GPIO42 on R8; leave GPIO34 unallocated to carrier functions.
 - **USB-C:** use the port on the Heltec module for service; do not route USB data or add a USB connector on the carrier. Keep the module port physically accessible. Its VBUS may power the Heltec through the on-module path, so account for interaction with carrier 5 V injection at JP4.2.
@@ -32,12 +33,14 @@ Phase 1 requirements and available-source review are recorded and ready for clos
 - **Mechanical and assembly limits:** outline under 100 mm by 100 mm, two-layer FR-4, 1 oz copper; mounting-hole positions TBD. Passive components 0805 or larger, ICs SOIC, and other components at least 1.27 mm pitch, except microSD card-holder contacts.
 - **Development environment:** -10 C to +50 C ambient and conformal coating. Detailed enclosure, ingress, vibration, and other environmental qualification requirements are deferred.
 
-See [Phase 1](Phase%201%20-%20Requirements%20and%20Source%20Review.md) for the full requirements and evidence, [Phase 2](Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md) for the proposal, and [GPIO conflicts and assignments](GPIO%20conflicts%20and%20assignments.md) for the pin evidence and candidate map.
+See [Phase 1](Phase%201%20-%20Requirements%20and%20Source%20Review.md) for the full requirements and evidence, [Phase 2](Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md) for the proposal, [GPIO conflicts and assignments](GPIO%20conflicts%20and%20assignments.md) for the pin evidence and candidate map, and [ATtiny1616 Coprocessor Architecture](ATtiny1616%20Coprocessor%20Architecture.md) for the co-processor and optional UART routing proposal.
 
 ## Open before Phase 2 approval
 
 1. Replace the direct GPIO17/18 chip-select proposal. Those pins are also OLED SDA/SCL: an I2C START/data sequence can assert the Ethernet CS while clocking it, and SCL edges would toggle the microSD CS. Holding the OLED in reset does not prevent this conflict. Choose dedicated common GPIOs or an I2C GPIO expander for the two CS lines, with safe deselected states during reset/boot.
 2. Finalise WIZ820io control wiring and driver mode. WIZnet specifies PWDN low for normal operation and nRESET active low for at least 2 us, followed by at least 150 ms after release before use. Its interrupt registers can be read over SPI, so nINT polling can avoid a dedicated GPIO if the chosen driver supports polling. Select the reset connection and confirm the firmware polling approach.
+3. Define the ATtiny1616's co-processor responsibilities and whether its optional UART link is needed in normal operation. Confirm the default positions and implementation details for the two three-way UART-routing jumpers. The established extended UPDI header and mutually exclusive ESP32-S3/debug UART routing are recorded in the [co-processor architecture](ATtiny1616%20Coprocessor%20Architecture.md); do not invent a protocol or GPIO assignment before the remaining decisions are made.
+
 ## Carry into Phase 3 or later
 
 - Select and verify the exact RS-485 transceiver, JST family/pinout, bus biasing, protection, isolation approach, and cable/fault envelope. These remain open; the transceiver must operate from 3.3 V and have evidence of successful use in a compatible system.
