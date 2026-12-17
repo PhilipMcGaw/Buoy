@@ -85,7 +85,7 @@ The same physical header pin positions are exposed on all V4 revisions, as confi
 | OLED interface | GPIO17=OLED SDA; GPIO18=OLED SCL; GPIO21=OLED reset | V4 R2/R8 | Keep the operational status display on its existing I2C pins. Do not reset/disable it for routine SPI access; use independent chip-select resources. |
 | ATtiny1616 I²C interface | GPIO17=SDA; GPIO18=SCL (shared with OLED) | V4 R2/R8 | ESP32-S3 is I²C controller/master; ATtiny1616 is target/slave. Sole operational processor-to-processor interface; no interrupt or UART link. |
 | Ethernet chip select | ESP32-S3 GPIO; exact pin TBD (GPIO47 is a candidate only) | ESP32-S3 | Verify availability across supported V4 variants/revisions. Hold Ethernet deselected during reset/boot. |
-| ESP32-S3 reset | ATtiny1616-controlled reset output; exact pin/circuit TBD | ATtiny1616 | Define safe default released state and power-up sequencing during circuit design. |
+| ESP32-S3 reset | ATtiny1616-controlled reset output; exact ATtiny1616 pin/circuit TBD | ATtiny1616 | Define safe default released state and power-up sequencing during circuit design. |
 
 
 ### Resource-fit analysis
@@ -181,13 +181,21 @@ Add an **ATtiny1616 auxiliary I/O and status-LED** functional block/sheet bounda
 - Software card probe occurs at power-up. If the card is missing or initialisation fails, firmware should report logging unavailable without blocking controller boot. No powered card removal is expected.
 - Pixel data must not cause unintended light output or load a strapping pin during reset; confirm the selected pixel input behaviour and power-up state in circuit design.
 
+## GPIO resource count and unresolved allocation — 2026-12-17
+
+The current proposed ESP32-S3 allocation is GPIO4/6/26 for RS-485 TX/RX/DE-RE, GPIO15/16/48 for Ethernet SPI SCLK/MOSI/MISO, and GPIO47 as a **provisional Ethernet chip-select candidate only**. Ethernet reset is a separate ESP32-S3-controlled signal, but its GPIO is not allocated. GPIO33 and GPIO37 remain unresolved/reserved. On the conservative revision-safe basis, there are **zero confirmed spare ESP32-S3 GPIOs**; the Ethernet reset requirement therefore exposes an unresolved resource conflict. Do not count GPIO33 or GPIO37 as available without further cross-revision evidence, and do not freeze GPIO47 as CS yet.
+
+The ATtiny1616 has 18 GPIO-capable pins in its 20-pin package. PA0 is reserved for UPDI, leaving 17 general-purpose GPIOs. Two are assigned to I²C, one to LED data and one to ESP32-S3 reset, leaving **13 unassigned GPIOs** before auxiliary I/O channel allocation. If the optional standalone debug UART uses two additional pins, this becomes **11 unassigned GPIOs**. Ethernet chip select and Ethernet reset do not consume ATtiny1616 pins.
+
+For the selected development WIZnet WIZ820io (W5200), SPI is provisionally GPIO15=SCLK, GPIO16=MOSI and GPIO48=MISO. GPIO47 is the provisional CS candidate. PWDN is held low for normal operation. Active-low nRESET MUST have an external pull-up to +3V3 so the module remains released during ESP32 reset/boot or GPIO high-impedance. The WIZ820io timing basis is nRESET low for at least 2 µs, then wait at least 150 ms after release before use; verify against the stored module documentation when designing the circuit. nINT may be polled over SPI if the selected driver supports it.
+
 ## Decisions required before freezing Phase 2
 
 The header pin numbers and variant GPIO functions are already documented in [GPIO conflicts and assignments](GPIO%20conflicts%20and%20assignments.md) and the Heltec reference pinout diagrams. The open work is validating functional allocations and conflicts, not reconstructing the pin/net map.
 
-1. Allocate ESP32-S3 GPIOs for Ethernet chip select and reset; verify both across supported V4 variants/revisions. Fit an external pull-up to +3V3 on active-low Ethernet nRESET.
+1. Resolve the ESP32-S3 GPIO resource conflict for Ethernet chip select and reset. GPIO47 is a provisional CS candidate only; the reset GPIO remains unallocated and the current conservative count is zero confirmed spare GPIOs. Verify any proposed solution across supported V4 variants/revisions. Fit an external pull-up to +3V3 on active-low Ethernet nRESET.
 2. Finalise WIZ820io control wiring and driver mode: PWDN low is normal operation; nRESET must be low for at least 2 us with 150 ms after release before use; nINT can be serviced by SPI polling of interrupt registers if the chosen driver supports it. Choose the reset net and polling approach.
-3. Define the ATtiny1616 I²C address, register map, polling interval, response-time requirements, timeout/recovery behaviour, and detailed responsibility boundary for auxiliary analogue/digital I/O. Allocate and verify the ATtiny1616 GPIOs for LEDs and auxiliary I/O; Ethernet chip select and reset are ESP32-S3 functions. Do not invent protocol values or pin assignments.
+3. Define the ATtiny1616 I²C address, register map, polling interval, response-time requirements, timeout/recovery behaviour, and detailed responsibility boundary for auxiliary analogue/digital I/O. Allocate and verify ATtiny1616 GPIOs for LED data, auxiliary I/O and ESP32-S3 reset. Ethernet chip select and Ethernet reset are ESP32-S3 functions. Do not invent protocol values or pin assignments.
 
 The 5 V operating direction is established: use the bench-regulated path when bench power is available and provide a 3.3 V-to-5 V boost path when it is unavailable. Detailed source selection, boost feasibility against the 250 mA maximum, and backfeed prevention belong to circuit design; they are not additional Phase 2 approval blockers.
 
