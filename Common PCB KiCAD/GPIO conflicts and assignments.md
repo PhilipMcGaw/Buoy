@@ -104,7 +104,7 @@ The following is the current working allocation, not a frozen schematic pin map:
 
 **ESP32-S3 count:** zero confirmed spare GPIOs on the current conservative revision-safe allocation. GPIO47 is assigned to Ethernet CS; reset remains assigned to the ATtiny1616. GPIO33 and GPIO37 are held/reserved and are not included as available resources.
 
-**ATtiny1616 count:** 18 GPIO-capable pins on the 20-pin package; PA0 is reserved for UPDI, leaving 17 general-purpose pins. Two I²C pins, one LED-data pin, one ESP32-S3-reset pin, one Ethernet-reset pin is allocated, leaving **12 unassigned GPIOs** before detailed auxiliary I/O allocation. The current standalone UART breakout uses two pins at the extended UPDI header, leaving **10 unassigned GPIOs**. The UART is not an operational ESP32 link.
+**ATtiny1616 count:** 18 GPIO-capable pins on the 20-pin package; PA0 is reserved for UPDI, leaving 17 general-purpose pins. Nine are functionally allocated: two I²C pins, one LED-data pin, one ESP32-S3-reset pin, one Ethernet-reset pin, two independent input-voltage sensing pins, one total-current sensing pin, and one shared RS-485 high-side switch control. Eight remain before the optional two-pin standalone UART breakout; six remain with it. The UART is not an operational ESP32 link.
 
 For WIZ820io, hold PWDN low for normal operation. Active-low nRESET MUST have an external pull-up to +3V3. The stored WIZ820io timing reference specifies nRESET low for at least 2 µs and at least 150 ms after release before use. nINT polling over SPI may avoid a separate interrupt GPIO if supported by the selected driver. Confirm these details against the module manual during circuit design.
 

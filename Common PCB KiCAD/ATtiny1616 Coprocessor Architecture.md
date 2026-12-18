@@ -1,7 +1,7 @@
 # ATtiny1616 Coprocessor Architecture
 
 Last reviewed: 2026-12-17  
-Status: architecture proposal based on the user's recorded decisions. The ATtiny1616 manages auxiliary analogue/digital I/O and controls the addressable onboard status LEDs. Detailed channel requirements, status interface, and circuit implementation are not yet defined or approved.
+Status: architecture proposal based on the user's recorded decisions. The ATtiny1616 manages auxiliary analogue/digital I/O, addressable onboard status LEDs, ESP32-S3 and Ethernet reset, solar/bench voltage and total-current monitoring, and the shared external RS-485 +5 V high-side switch. Detailed channel requirements, status interface, GPIO assignment, and circuit implementation remain open.
 
 ## Purpose and scope
 
@@ -23,7 +23,7 @@ Check shared-bus pull-ups, capacitance, address uniqueness, and power-up behavio
 
 The common buoy controller is based on a Heltec WiFi LoRa 32 V4 module, which provides the ESP32-S3 host processor. An ATtiny1616 is also intended to be fitted as a small co-processor.
 
-The ATtiny1616 is a separate processing device, not a replacement for the ESP32-S3. It is intended to manage auxiliary analogue/digital I/O and the addressable LED chain used for onboard status indication. Exact I/O channel counts, electrical ranges, accuracy, bandwidth, protection, and the division of low-level handling versus ESP32-S3 application logic remain to be defined. Do not infer additional power-management or watchdog functions.
+The ATtiny1616 is a separate processing device, not a replacement for the ESP32-S3. It manages auxiliary analogue/digital I/O, onboard status LEDs, ESP32-S3 reset, Ethernet reset, independent solar and bench-input voltage measurements, total-current measurement, and one shared high-side switch for all external RS-485 +5 V loads. Exact I/O channel counts, electrical ranges, accuracy, bandwidth, protection, pin assignments, and the division of low-level handling versus ESP32-S3 application logic remain to be defined. No watchdog function has been assigned.
 
 This document records the agreed hardware architecture for programming the ATtiny1616 through the existing external six-pin extended UPDI header and for optional UART access. The ESP32-S3 does not manage or drive UPDI. It does not define a schematic, pin allocation, firmware implementation, message protocol, or detailed circuit.
 
@@ -86,7 +86,7 @@ The ATtiny1616 UART may be available at the programming/debug header for standal
 
 ## GPIO resource count and allocation status — 2026-12-17
 
-The ATtiny1616 20-pin package exposes 18 GPIO-capable pins (PA0–PA7, PB0–PB5 and PC0–PC3). PA0 is reserved for the established UPDI programming interface, leaving 17 general-purpose GPIOs. Five are currently allocated at the functional level: two for I²C, one for addressable LED data, one for ESP32-S3 reset and one for Ethernet active-low reset. This leaves **12 unassigned ATtiny1616 GPIOs** before detailed auxiliary analogue/digital I/O requirements are mapped. The current standalone UART breakout uses two further pins, leaving **10 unassigned GPIOs**. The debug UART is not an operational processor link.
+The ATtiny1616 20-pin package exposes 18 GPIO-capable pins (PA0–PA7, PB0–PB5 and PC0–PC3). PA0 is reserved for the established UPDI programming interface, leaving 17 general-purpose GPIOs. Nine are allocated at the functional level: two for I²C, one for addressable LED data, one for ESP32-S3 reset, one for Ethernet active-low reset, two for independent solar/bench voltage measurement, one for total-current measurement, and one for shared external RS-485 power switching. This leaves **eight unassigned GPIOs** before the optional two-pin standalone UART breakout, or **six** with the breakout. The debug UART is not an operational processor link.
 
 The current ESP32-S3 allocation has **zero confirmed spare GPIOs**. GPIO4/6/26 are proposed for RS-485 TX/RX/DE-RE; GPIO15/16/48 for Ethernet SPI SCLK/MOSI/MISO. Ethernet CS is assigned to ESP32-S3 GPIO47; active-low reset is assigned to an ATtiny1616 GPIO. GPIO33 and GPIO37 remain unresolved/reserved and must not be counted as free.
 
