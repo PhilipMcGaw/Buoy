@@ -1,7 +1,7 @@
 # ATtiny1616 Coprocessor Architecture
 
 Last reviewed: 2026-12-17  
-Status: architecture proposal based on the user's recorded decisions. The ATtiny1616 manages auxiliary analogue/digital I/O, addressable onboard status LEDs, ESP32-S3 and Ethernet reset, solar/bench voltage and total-current monitoring, and the shared external RS-485 +5 V high-side switch. Detailed channel requirements, status interface, GPIO assignment, and circuit implementation remain open.
+Status: architecture proposal based on the user's recorded decisions. The ATtiny1616 manages auxiliary analogue/digital I/O, addressable onboard status LEDs, ESP32-S3 and Ethernet reset, solar/bench voltage and total-current monitoring, and the shared external RS-485 +5 V high-side switch. Detailed channel requirements, status interface, exact GPIO assignments, and circuit implementation remain open. Select exact pins to fit the functions and actual wiring; among functionally equivalent pins, prefer the choice that simplifies routing and avoids unnecessary vias. Verify the candidate map against pin multiplexing, ADC capability, reset-safe behaviour, and PCB routing before freezing it.
 
 ## Purpose and scope
 
