@@ -12,14 +12,14 @@ Provide mutually exclusive ATtiny1614 SOIC-14 and ATtiny1616 SOIC-20 population 
 
 - ESP32-S3 is the I²C controller/master; ATtiny1614/1616 is the I²C target/slave.
 - I²C is the **only operational interface between the processors**, sharing the OLED bus on GPIO17 (SDA) and GPIO18 (SCL). No additional ESP32 GPIO is needed for the processor link.
-- No operational UART or interrupt line is required. The ESP32-S3 polls the 1616; polling interval, response-time requirements, I²C address, register map, and protocol remain open.
+- No operational UART or interrupt line is required. The ESP32-S3 polls the fitted ATtiny target at `0x30` or `0x31`, selected by PB2; polling interval, response-time requirements, register map, and protocol remain open.
 - Ethernet SPI data signals use ESP32-S3 GPIO15/16/48. Ethernet CS is ESP32-S3 GPIO47; active-low reset is ATtiny1614/1616-controlled, with its exact pin to be mapped. Keep CS inactive high during ESP32-S3 reset/boot and GPIO high-impedance; provide an external pull-up to +3V3. nRESET requires an external pull-up to +3V3.
 - The ATtiny1614/1616 manages auxiliary analogue/digital I/O, addressable status LEDs, ESP32-S3 reset and Ethernet active-low reset; ESP32-S3 GPIO47 controls Ethernet CS. The ESP32-S3 provides Ethernet SPI data signals.
 - The six-pin extended UPDI header from [PhilipMcGaw/UPDI-interface](https://github.com/PhilipMcGaw/UPDI-interface) remains the sole programming interface; its KiCad design is authoritative for connector footprint and pin assignment. The ESP32-S3 has no UPDI role.
 - The ATtiny1614/1616 UART is currently to be broken out to the extended programming/debug header for standalone engineering access. This provision may change in a later revision; it is not connected to the ESP32-S3.
 - The two proposed three-way UART solder jumpers are removed and MUST NOT be implemented.
 
-Check shared-bus pull-ups, capacitance, address uniqueness, and power-up behaviour during circuit design. Reset circuitry must default the ESP32-S3 and Ethernet controller to released states. This decision does not freeze detailed pin assignments or circuitry.
+Check shared-bus pull-ups, capacitance, address uniqueness, and power-up behaviour during circuit design. The existing Heltec V4 OLED is at `0x3C`; reserve `0x30` and `0x31` for the two ATtiny address-strap states. Reset circuitry must default the ESP32-S3 and Ethernet controller to released states. This decision does not freeze detailed pin assignments or circuitry.
 
 
 V4 R2 uses a Heltec-defined underside 1.25 mm, 8-way GNSS connector, and the user confirms the GNSS module comes with the V4. The lower-right GNSS connector in the [V4 pin map](References/Heltec%20WiFi%20LoRa%2032%20V4/V4_pinmap.png) lists: pin 1 GND; pin 2 GPIO34 / VGNSS_Ctrl; pin 3 3V3; pin 4 GPIO39 / GNSS_TX; pin 5 GPIO38 / GNSS_RX; pin 6 GPIO40 / GNSS_Wake; pin 7 GPIO41 / GNSS_PPS; pin 8 GPIO42 / GNSS_RST. These are Heltec-side wiring references; the carrier does not need a separate GNSS interface. The pin map already defines the connector; no further pin mapping decision is open.
@@ -296,7 +296,7 @@ The Arduino mappings below are transcribed from the megaTinyCore `txy4` and `txy
 ### Arduino and ADC interpretation
 
 - `PIN_PA4`, `PIN_PB0`, etc. are the preferred source-level identifiers for shared firmware. They name the physical port signal and remain consistent between the two package variants.
-- **Provisional I²C address strap:** use PB2 as a one-bit address input on both variants. A two-position selector connects PB2 through a 10 kΩ series resistor to GND (choice 0) or +3V3 (choice 1). Sample PB2 early at startup and cache the result before enabling USART0 or the I²C target. On the 1616, PB2 is subsequently reused as USART0 TX; the series resistor limits contention if UART TX drives opposite to the selected rail. PB3 remains USART0 RX. On the 1614, PB2 remains a normal GPIO input. Validate UART logic levels and current during circuit review. This is a provisional dual-use allocation, not a frozen pin assignment.
+- **Provisional I²C address strap:** use PB2 as a one-bit address input on both variants. A two-position selector connects PB2 through a 10 kΩ series resistor to GND (choice 0, 7-bit address `0x30`) or +3V3 (choice 1, 7-bit address `0x31`). Sample PB2 early at startup and cache the result before enabling USART0 or the I²C target. On the 1616, PB2 is subsequently reused as USART0 TX; the series resistor limits contention if UART TX drives opposite to the selected rail. PB3 remains USART0 RX. On the 1614, PB2 remains a normal GPIO input. Validate UART logic levels and current during circuit review. This is a provisional dual-use allocation, not a frozen pin assignment.
 - The Arduino digital numbers are variant-specific. For example, PA0 is D11 on the `txy4` variant and D17 on `txy6`; PB0 is D7 on `txy4` and D9 on `txy6`. Do not use bare digital numbers in shared code.
 - The Arduino analogue aliases identify pins for Arduino analogue APIs. On the 1614, A8 and A9 do not exist because PB5 and PB4 are not present. On the 1616, A8/A9 map to PB5/PB4 and A12–A15 map to PC0–PC3.
 - Both devices contain ADC0 and ADC1. The ATtiny1614 exposes ADC1 channels AIN0–AIN3 on PA4–PA7; the ATtiny1616 adds ADC1 channels AIN6–AIN9 on PC0–PC3. PB5 and PB4 are ADC0 channels AIN8 and AIN9 respectively, not ADC1 inputs. The current three measurements deliberately use ADC0 AIN4/AIN5/AIN6 on PA4/PA5/PA6, which are common to both devices.
@@ -314,3 +314,14 @@ The standalone USART0 assignment uses PB2=TX and PB3=RX, which are the default U
 - [Programming an ATtiny 1614 using UPDI](https://philipmcgaw.com/programming-an-attiny-1614-using-updi/) — practical Arduino IDE and UPDI workflow reference. Use it for setup guidance, not as the authority for physical pin numbering; verify pin examples against the datasheet and core variant files.
 - [megaTinyCore repository](https://github.com/SpenceKonde/megaTinyCore) — primary Arduino core reference. Relevant variant definitions: [txy4/pins_arduino.h](https://github.com/SpenceKonde/megaTinyCore/blob/master/megaavr/variants/txy4/pins_arduino.h) and [txy6/pins_arduino.h](https://github.com/SpenceKonde/megaTinyCore/blob/master/megaavr/variants/txy6/pins_arduino.h).
 - [Microchip ATtiny1614/1616/1617 datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/ATtiny1614-16-17-DataSheet-DS40002204A.pdf) — authority for electrical pin functions, ADC mux channels, package pinouts, and PORTMUX configuration.
+
+
+## Shared I²C address allocation — 2026-12-20
+
+| Device | 7-bit address | Notes |
+|---|---:|---|
+| Heltec V4 onboard OLED (SSD1315) | `0x3C` | Existing device on GPIO17/SDA and GPIO18/SCL |
+| ATtiny1614/1616 address choice 0 | `0x30` | PB2 LOW; selector to GND through 10 kΩ |
+| ATtiny1614/1616 address choice 1 | `0x31` | PB2 HIGH; selector to +3V3 through 10 kΩ |
+
+The project bus inventory currently identifies the OLED as the only other I²C target. `0x30` and `0x31` are valid, non-reserved 7-bit addresses and do not collide with the OLED. These two addresses are reserved for the ATtiny co-processor population options; only one ATtiny is fitted on the current mutually exclusive footprints. A future second co-processor can use the opposite strap state. Recheck the full bus inventory before adding any further I²C peripheral. Firmware must use 7-bit address constants, not address bytes shifted left by one.
