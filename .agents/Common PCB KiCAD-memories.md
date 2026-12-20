@@ -133,3 +133,8 @@ The Smart Buoy ATtiny1616 is additionally responsible for independently measurin
 ## ATtiny package pin-map reference — 2026-12-20
 
 The accepted working port, Arduino digital/analogue alias, ADC0/ADC1 channel, package-pin, and PORTMUX allocation is maintained in [GPIO conflicts and assignments](../Common%20PCB%20KiCAD/GPIO%20conflicts%20and%20assignments.md#attiny1614--attiny1616-port-arduino-and-adc-pin-map--2026-12-20). Use `PIN_PA*`, `PIN_PB*`, and `PIN_PC*` identifiers in shared firmware rather than variant-dependent Arduino digital numbers. PA1/PA2 I²C requires the alternate TWI0 pin-swap route; PB2/PB3 are the default USART0 pins for the 1616 engineering UART. The 1614 UART is unused. The [UPDI programming article](https://philipmcgaw.com/programming-an-attiny-1614-using-updi/) is a practical setup reference, while megaTinyCore variant definitions and the Microchip datasheet are authoritative for pin mappings and electrical functions.
+
+
+## Shared ATtiny firmware source requirement - 2026-12-20
+
+ATtiny1614 and ATtiny1616 must use one shared firmware source file/codebase, with the build target selected at compile time. Do not split them into separate firmware projects or duplicate application logic. Use port-based identifiers such as `PIN_PA4`; keep common behaviour shared and conditionally compile genuine hardware differences. ADC1, additional PB4/PB5/PC0-PC3 resources, and standalone engineering UART are 1616-only; the 1614 UART is unused. Both use I²C on PA1/PA2 via megaTinyCore's alternate TWI0 pin-swap route. Verify target macros and APIs against the installed core before implementation. This does not change the separate package-specific PCB footprints or Phase 2 approval gates.
