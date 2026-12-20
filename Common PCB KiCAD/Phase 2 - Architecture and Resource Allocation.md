@@ -16,7 +16,7 @@ Provide both ATtiny1614 SOIC-14 and ATtiny1616 SOIC-20 as separate, routed, mutu
 
 - ESP32-S3 is the I²C controller/master; ATtiny1614/1616 is the I²C target/slave.
 - I²C is the **only operational interface between the processors**, sharing the OLED bus on GPIO17 (SDA) and GPIO18 (SCL). No additional ESP32 GPIO is needed for the processor link.
-- No operational UART or interrupt line is required. The ESP32-S3 polls the fitted ATtiny target; polling interval, response-time requirements, I²C address, register map, and protocol remain open.
+- No operational UART or interrupt line is required. The ESP32-S3 polls the fitted ATtiny target at `0x30` or `0x31`, selected by PB2; polling interval, response-time requirements, register map, and protocol remain open.
 - Ethernet-controller chip select is assigned to ESP32-S3 GPIO47; active-low reset is assigned to an ATtiny1614/1616 GPIO, with its exact pin subject to detailed mapping. No microSD chip select is required; onboard ESP32 flash is the selected logging medium. There is no separate GPIO-expander IC.
 - The ATtiny1614/1616 manages auxiliary analogue/digital I/O, addressable status LEDs, ESP32-S3 reset, and WIZ820io active-low reset. The ESP32-S3 controls Ethernet chip select on GPIO47.
 - The six-pin extended UPDI header from [PhilipMcGaw/UPDI-interface](https://github.com/PhilipMcGaw/UPDI-interface) remains the sole programming interface; its KiCad design is authoritative for connector footprint and pin assignment. The ESP32-S3 has no UPDI role.
@@ -210,11 +210,11 @@ The remaining Phase 2 task is to start preliminary board placement/routing and u
 
 The WIZ820io hardware choices are established: ESP32-S3 GPIO47 owns CS; the ATtiny owns active-low nRESET (currently PB0 in the provisional map); external pull-ups hold CS and nRESET released; PWDN is low for normal operation. The remaining reset timing, driver initialisation, interrupt polling/readiness reporting and compatibility work are firmware tasks, not outstanding Phase 2 hardware choices.
 
-The I²C electrical connection is established on the shared ESP32-S3/OLED bus (GPIO17 SDA, GPIO18 SCL), with the ATtiny using PA1/PA2 via the alternate TWI0 route in the current provisional allocation. The I²C address, register map, polling interval, response-time requirements, timeout/recovery behaviour and error reporting are firmware-interface work, not PCB hardware-selection blockers.
+The I²C electrical connection is established on the shared ESP32-S3/OLED bus (GPIO17 SDA, GPIO18 SCL), with the ATtiny using PA1/PA2 via the alternate TWI0 route in the current provisional allocation. The Heltec V4 OLED uses 7-bit address `0x3C`; the ATtiny uses `0x30` when PB2 is LOW and `0x31` when PB2 is HIGH. These addresses are distinct and non-reserved. The register map, polling interval, response-time requirements, timeout/recovery behaviour and error reporting remain firmware-interface work, not PCB hardware-selection blockers.
 
 ## Firmware workstream (not Phase 2 hardware blockers)
 
-- Define and implement the ESP32-S3/ATtiny I²C contract: address, register map, command/data ownership, polling interval, response-time requirements, timeout/recovery behaviour and error reporting.
+- Implement the ESP32-S3/ATtiny I²C contract using the assigned 7-bit addresses (`0x30` or `0x31`, selected by PB2): define the register map, command/data ownership, polling interval, response-time requirements, timeout/recovery behaviour and error reporting.
 - Implement WIZ820io reset sequencing: hold nRESET low for at least 2 µs, wait at least 150 ms after release before use, keep PWDN low, initialise the driver, and report Ethernet readiness to the ESP32-S3. Poll interrupt registers over SPI if supported by the selected driver; no nINT GPIO is currently required.
 - Maintain one shared ATtiny1614/ATtiny1616 firmware source file, with compile-time target selection and conditional compilation only for genuine device differences.
 
@@ -290,8 +290,8 @@ This is a firm firmware architecture requirement. It does not close the remainin
 
 ## Provisional I²C address strap — 2026-12-20
 
-Reserve **PB2** as a one-bit I²C address-selection input on both ATtiny1614 and ATtiny1616 population options. Use a two-position selector to connect PB2 through a **10 kΩ series resistor** to GND (choice 0) or +3V3 (choice 1). Sample the input early during startup, cache the result, and select one of two firmware-defined 7-bit I²C addresses before enabling the I²C target interface.
+Reserve **PB2** as a one-bit I²C address-selection input on both ATtiny1614 and ATtiny1616 population options. Use a two-position selector to connect PB2 through a **10 kΩ series resistor** to GND (choice 0, 7-bit address `0x30`) or +3V3 (choice 1, 7-bit address `0x31`). Sample the input early during startup, cache the result, and configure the selected 7-bit I²C target address before enabling the I²C target interface.
 
 On the ATtiny1614, PB2 is otherwise spare and remains a normal GPIO input. On the ATtiny1616, PB2 is also the default USART0 TX pin: sample the strap before enabling USART0, then reuse PB2 as engineering UART TX. The 10 kΩ series resistor limits current if UART TX drives opposite to the strap level; validate UART levels and contention current during circuit review. PB3 remains USART0 RX. Do not re-read the strap while UART is active.
 
-This is a **provisional functional reservation**, not a frozen physical pin assignment. It provides two address choices for two co-processors on the same I²C bus. Check address uniqueness against the OLED and all other bus devices when defining the firmware address table. Revisit the PB2 allocation and selector routing during preliminary placement/routing, and verify both package footprints before approval.
+This is a **provisional functional reservation**, not a frozen physical pin assignment. It provides two address choices for two co-processors on the same I²C bus. The Heltec V4 onboard SSD1315 OLED uses `0x3C`; no other I²C targets are currently identified in the project bus inventory. The ATtiny addresses `0x30` and `0x31` are valid, non-reserved 7-bit addresses and do not collide with the OLED. Only one ATtiny is fitted on the current mutually exclusive footprints; a future second co-processor can use the opposite strap state. Revisit the PB2 allocation and selector routing during preliminary placement/routing, and verify both package footprints before approval.
