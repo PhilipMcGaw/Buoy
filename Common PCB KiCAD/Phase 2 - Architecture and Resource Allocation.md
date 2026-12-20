@@ -5,6 +5,9 @@ Status: draft proposal for engineering review. No interface, GPIO mapping, power
 
 ## Basis and scope
 
+Firmware architecture requirement: the ATtiny1614 and ATtiny1616 shall use one shared firmware source file/codebase, with the target selected at compile time and conditional compilation limited to genuine hardware differences. Use port-based pin identifiers (for example, `PIN_PA4`) in shared code. Keep common application behaviour shared; guard 1616-only ADC1, extra GPIO and engineering UART functionality at compile time. The I²C bus remains on PA1/PA2 using megaTinyCore's alternate TWI0 pin route. Verify the installed core's target macros and APIs rather than guessing. See [ATtiny1614 and ATtiny1616 Coprocessor Architecture](ATtiny1614%20and%20ATtiny1616%20Coprocessor%20Architecture.md).
+
+
 ## ATtiny1614 initial population and ATtiny1616 replacement provision - 2026-12-20
 
 This decision supersedes earlier UART-link, selectable-jumper, and separate-I²C-expander proposals in this document.
@@ -203,9 +206,9 @@ For the selected development WIZnet WIZ820io (W5200), SPI is provisionally GPIO1
 
 The header pin numbers and variant GPIO functions are already documented in [GPIO conflicts and assignments](GPIO%20conflicts%20and%20assignments.md) and the Heltec reference pinout diagrams. The open work is validating functional allocations and conflicts, not reconstructing the pin/net map.
 
-1. Verify that the 1614 GPIO allocation covers active-low Ethernet reset, power monitoring, shared external RS-485 power switching, and the eventual auxiliary I/O channels. Keep the 1616 alternate footprint routed to equivalent signals. Ethernet CS is assigned directly to ESP32-S3 GPIO47. Provide an external pull-up to +3V3 on active-low Ethernet nRESET.
+1. Verify the package-specific GPIO allocation for both mutually exclusive ATtiny1614 and ATtiny1616 options, including active-low Ethernet reset, power monitoring, shared external RS-485 power switching, and the eventual auxiliary I/O channels. Confirm the required auxiliary channels fit both variants; route equivalent functions to corresponding port signals while accounting for the 1616-only resources. Ethernet CS is assigned directly to ESP32-S3 GPIO47. Provide an external pull-up to +3V3 on active-low Ethernet nRESET.
 2. Finalise WIZ820io control wiring and driver mode. The ESP32-S3 owns Ethernet CS on GPIO47; the ATtiny1614/1616 owns active-low nRESET. Ensure CS defaults inactive high through ESP32-S3 reset/boot and GPIO high-impedance, using an external pull-up to +3V3. nRESET also requires an external pull-up; hold low for at least 2 µs and wait at least 150 ms after release before use. PWDN low is normal operation. nINT can be serviced by SPI polling of interrupt registers if the chosen driver supports it. Define startup/reset sequencing and ESP32 readiness reporting.
-3. Define the ATtiny1614/1616 I²C address, register map, polling interval, response-time requirements, timeout/recovery behaviour, and detailed responsibility boundary for auxiliary analogue/digital I/O. Validate the accepted package-specific pin map, including the PA1/PA2 alternate TWI0 route, PB2/PB3 USART0 route on the 1616, ADC channel selection, and safe reset behaviour. Do not invent protocol values or additional pin assignments.
+3. Define the ATtiny1614/1616 I²C address, register map, polling interval, response-time requirements, timeout/recovery behaviour, and detailed responsibility boundary for auxiliary analogue/digital I/O. Validate the accepted package-specific pin map, including the PA1/PA2 alternate TWI0 route, PB2/PB3 USART0 route on the 1616, ADC channel selection, and safe reset behaviour. Implement both targets from one shared firmware source file, using compile-time target selection for the genuine hardware differences.
 
 The accepted working package-specific pin map is documented in [GPIO conflicts and assignments](GPIO%20conflicts%20and%20assignments.md). It includes port names, megaTinyCore Arduino digital and analogue aliases, ADC0/ADC1 channels, and SOIC pin numbers. Validate the map against actual schematic connections, peripheral/ADC multiplexing, reset-safe behaviour, and intended component placement. Prefer assignments that simplify routing. Verify both footprints and ensure they cannot be populated together. The working allocation is not yet a frozen schematic or a substitute for the remaining Phase 2 approval.
 
@@ -263,3 +266,17 @@ The engineering 8P8C/RJ45 connector is additional to the existing JST RS-485 fie
 Both the six-pin header and RJ45 expose UPDI. The RJ45 is labelled **ENGINEERING - NOT ETHERNET**; it has no Ethernet magnetics or PoE and is not connected to the WIZ820io. The engineering cable is expected to be no longer than 300 mm. Keep UPDI routing short, provide a nearby ground return, and review cable capacitance and loading. The JST and RJ45 connectors are parallel access points to the same RS-485 bus, not independent channels. Review stubs, termination and topology. The +VSW_OUT implementation, back-power protection and connector current budget remain circuit-design items.
 
 This documentation update does not authorise detailed schematic implementation: Phase 2 approval gates remain in force.
+
+
+## Shared firmware source for ATtiny1614 and ATtiny1616 - 2026-12-20
+
+Maintain **one shared firmware source file/codebase** for both ATtiny1614 and ATtiny1616 targets. Do not create separate per-device firmware projects or duplicate application logic. Select the target device through the Arduino IDE/megaTinyCore build configuration and use compile-time target selection and conditional compilation only where the hardware genuinely differs.
+
+- Use port-based pin identifiers such as `PIN_PA4`, `PIN_PB0`, and `PIN_PC0` in shared code. Do not use variant-dependent Arduino digital pin numbers as the common pin abstraction.
+- Keep application logic, I²C target behaviour, diagnostics, monitoring, reset control, LED control, and external +5 V switching common wherever the hardware permits.
+- Isolate device-specific facilities behind compile-time conditions. In particular, ADC1 and the additional PB4/PB5/PC0-PC3 resources are ATtiny1616-only; the standalone engineering UART is connected only on the 1616. The 1614 does not use its UART.
+- Preserve the common I²C connection on PA1/PA2, using the required alternate TWI0 pin-swap configuration in megaTinyCore. Do not accidentally use the core's default PB1/PB0 Wire route.
+- Make unsupported target-specific features unavailable at compile time, and verify the actual megaTinyCore target-identification macros and peripheral APIs against the installed core before implementing them. Do not guess macro names.
+- Keep the two package-specific PCB footprints and their mutually exclusive population arrangement distinct from the firmware model: both hardware variants build from the same source, with the selected target configured at compile time.
+
+This is a firm firmware architecture requirement. It does not close the remaining Phase 2 electrical/resource approval gates or authorise detailed schematic capture.
