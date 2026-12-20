@@ -2,7 +2,7 @@
 
 Last reviewed: 2026-12-20
 
-## Component choice and replacement provision
+## Component population options
 
 Provide mutually exclusive ATtiny1614 SOIC-14 and ATtiny1616 SOIC-20 population options, with separate package-specific footprints and routing. The actual fitted device is an assembly choice and has not yet been specified. Mark the unpopulated option DNP and make the mutual-exclusion rule explicit in the schematic, PCB notes, and assembly information.
 
@@ -10,7 +10,7 @@ The ATtiny1614 has 12 GPIO-capable package pins, including PA0/UPDI, leaving 11 
 
 Both SOIC variants include ports PA0-PA7 and PB0-PB3; the 1616 adds PB4, PB5, and PC0-PC3. Shared port names do not mean shared package pin numbers. Check the package-specific multiplexed functions against the [Microchip ATtiny1614/1616/1617 datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/ATtiny1614-16-17-DataSheet-DS40002204A.pdf) before mapping I²C, UART, ADC, reset, and control signals.
 
-Route the same functional nets to the corresponding named pins on both separate footprints. Verify the package pin map and peripheral multiplexing for each part. Do not infer pin-number equivalence from the common device family. Confirm the extra footprint's board area, routing, solder access, UPDI/debug header wiring, safe states, and unpowered behaviour. The alternate is a future replacement provision, not permission to populate both devices.
+Route the same functional nets to the corresponding named pins on both separate footprints. Verify the package pin map and peripheral multiplexing for each part. Do not infer pin-number equivalence from the common device family. Confirm the extra footprint's board area, routing, solder access, UPDI/debug header wiring, safe states, and unpowered behaviour. The two parts are mutually exclusive population options; this is not permission to populate both devices.
 
 ## Processor relationship
 
