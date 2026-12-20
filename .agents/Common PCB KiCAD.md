@@ -17,6 +17,17 @@
 
 ## Technical discipline
 
+### Shared ATtiny firmware source requirement
+
+- ATtiny1614 and ATtiny1616 MUST be built from one shared firmware source file/codebase. Do not create separate firmware projects or duplicate application logic.
+- Select the device at compile time through the Arduino IDE/megaTinyCore target configuration. Use conditional compilation only for genuine hardware differences.
+- Use port-based pin identifiers such as `PIN_PA4`, not variant-dependent Arduino digital pin numbers, as the shared pin abstraction.
+- Keep common application behaviour shared. Guard 1616-only ADC1, additional GPIO and standalone engineering UART behind compile-time target checks; the 1614 UART is unused.
+- The shared I²C bus uses PA1/PA2 and requires megaTinyCore's alternate TWI0 pin-swap route. Do not silently use the default PB1/PB0 Wire pins.
+- Verify the installed megaTinyCore's actual target-identification macros and peripheral APIs before writing target-specific code. Never guess macro names.
+- This firmware rule does not override the separate package-specific PCB footprints, pin mapping, mutually exclusive population, or Phase 2 approval gates.
+
+
 ## ATtiny1614 initial population and ATtiny1616 replacement provision - 2026-12-20
 
 This decision supersedes earlier UART-link, selectable-jumper, and separate-I²C-expander proposals in this document.
