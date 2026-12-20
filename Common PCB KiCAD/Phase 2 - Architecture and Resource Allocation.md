@@ -204,7 +204,7 @@ For the selected development WIZnet WIZ820io (W5200), SPI is provisionally GPIO1
 
 ## Remaining work before Phase 2 can be frozen
 
-The logical ATtiny allocation has been checked for both package variants. The nine current functions fit both devices, and the three analogue measurements use ADC0 channels common to both. The ATtiny1614 has two remaining GPIOs (PB2/PB3); the ATtiny1616 uses PB2/PB3 for standalone engineering UART and retains six further GPIOs. Auxiliary analogue/digital channel requirements remain unspecified, so capacity for additional channels cannot yet be signed off against the 1614's two-pin margin.
+The logical ATtiny allocation has been checked for both package variants. The nine current functions fit both devices, and the three analogue measurements use ADC0 channels common to both. The ATtiny1614 has one remaining GPIO (PB3) after the provisional PB2 address-strap allocation. On the ATtiny1616, PB2 is sampled at boot as the address strap and then reused as USART0 TX, while PB3 remains USART0 RX; six further GPIOs remain spare. Auxiliary analogue/digital channel requirements remain unspecified, so capacity for additional channels cannot yet be signed off against the 1614's two-pin margin.
 
 The remaining Phase 2 task is to start preliminary board placement/routing and use it to review the provisional pin map. Try routing-friendly swaps where useful, then check each candidate against both package pinouts, peripheral muxing, ADC availability, safe reset behaviour, the UPDI/debug connector, and the shared firmware feature set. Update the logical and package-specific pin tables from the result. **Do not freeze the exact pin assignments until this routing review is complete.**
 
@@ -286,3 +286,12 @@ Maintain **one shared firmware source file/codebase** for both ATtiny1614 and AT
 - Keep the two package-specific PCB footprints and their mutually exclusive population arrangement distinct from the firmware model: both hardware variants build from the same source, with the selected target configured at compile time.
 
 This is a firm firmware architecture requirement. It does not close the remaining Phase 2 electrical/resource approval gates or authorise detailed schematic capture.
+
+
+## Provisional I²C address strap — 2026-12-20
+
+Reserve **PB2** as a one-bit I²C address-selection input on both ATtiny1614 and ATtiny1616 population options. Use a two-position selector to connect PB2 through a **10 kΩ series resistor** to GND (choice 0) or +3V3 (choice 1). Sample the input early during startup, cache the result, and select one of two firmware-defined 7-bit I²C addresses before enabling the I²C target interface.
+
+On the ATtiny1614, PB2 is otherwise spare and remains a normal GPIO input. On the ATtiny1616, PB2 is also the default USART0 TX pin: sample the strap before enabling USART0, then reuse PB2 as engineering UART TX. The 10 kΩ series resistor limits current if UART TX drives opposite to the strap level; validate UART levels and contention current during circuit review. PB3 remains USART0 RX. Do not re-read the strap while UART is active.
+
+This is a **provisional functional reservation**, not a frozen physical pin assignment. It provides two address choices for two co-processors on the same I²C bus. Check address uniqueness against the OLED and all other bus devices when defining the firmware address table. Revisit the PB2 allocation and selector routing during preliminary placement/routing, and verify both package footprints before approval.
