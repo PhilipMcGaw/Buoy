@@ -25,7 +25,7 @@
 - Keep common application behaviour shared. Guard 1616-only ADC1, additional GPIO and standalone engineering UART behind compile-time target checks; the 1614 UART is unused.
 - The shared I²C bus uses PA1/PA2 and requires megaTinyCore's alternate TWI0 pin-swap route. Do not silently use the default PB1/PB0 Wire pins.
 - Verify the installed megaTinyCore's actual target-identification macros and peripheral APIs before writing target-specific code. Never guess macro names.
-- This firmware rule does not override the separate package-specific PCB footprints, pin mapping, mutually exclusive population, or Phase 2 approval gates.
+- This firmware rule does not override the separate package-specific PCB footprints or mutually exclusive population. Exact pin assignments must remain provisional until preliminary board placement/routing has been used to assess routing-driven swaps against both variants.
 
 
 ## ATtiny1614 and ATtiny1616 mutually exclusive population options - 2026-12-20
