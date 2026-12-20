@@ -28,7 +28,7 @@
 - This firmware rule does not override the separate package-specific PCB footprints, pin mapping, mutually exclusive population, or Phase 2 approval gates.
 
 
-## ATtiny1614 initial population and ATtiny1616 replacement provision - 2026-12-20
+## ATtiny1614 and ATtiny1616 mutually exclusive population options - 2026-12-20
 
 This decision supersedes earlier UART-link, selectable-jumper, and separate-I²C-expander proposals in this document.
 
