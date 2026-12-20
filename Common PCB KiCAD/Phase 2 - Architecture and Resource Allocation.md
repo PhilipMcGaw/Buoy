@@ -25,7 +25,7 @@ Check shared-bus pull-ups, capacitance, address uniqueness, and power-up behavio
 
 This proposal carries forward the recorded Phase 1 requirements for Heltec WiFi LoRa 32 V4 R2 and V4 R8 only. The user removed V3 support on 2026-12-10. Both V4 variants' P4/P5 auxiliary headers are in scope; GPIO17/18 on those headers share the OLED I2C bus. The physical J2/J3 pin positions are common across V4 revisions; GPIO functions remain candidates only when proven free across V4 R2/R8 variants and revisions. See [Phase 1 requirements](Phase%201%20-%20Requirements%20and%20Source%20Review.md) and [GPIO conflicts and assignments](GPIO%20conflicts%20and%20assignments.md).
 
-In scope for the first architecture: Heltec module host interface, input power-domain boundaries, one RS-485 port, onboard ESP32 flash logging, a modular Ethernet interface, addressable onboard status LEDs, and an ATtiny1614/1616 co-processor managing auxiliary analogue/digital I/O and the status LEDs. GNSS remains on the Heltec V4 second header. Bridge loads and CAN remain deferred.
+In scope for the first architecture: Heltec module host interface, input power-domain boundaries, one RS-485 bus with both JST field and 8P8C engineering connectors, onboard ESP32 flash logging, a modular Ethernet interface, addressable onboard status LEDs, and an ATtiny1614/1616 co-processor managing auxiliary analogue/digital I/O and the status LEDs. GNSS remains on the Heltec V4 second header. Bridge loads and CAN remain deferred.
 
 ## Proposed functional architecture
 
@@ -38,7 +38,7 @@ flowchart LR
     subgraph Carrier[Common PCB functions]
         HOST[Variant-specific module host interface]
         RS485[3.3 V half-duplex RS-485 transceiver]
-        JST[JST field connector - A/B and power/return]
+        JST[JST field connector - A/B and power/return]\n        RJ45[8P8C engineering connector - pinout TBD]
 
         ETH[Ethernet module interface]
         PIX[Addressable onboard status LEDs]
@@ -49,7 +49,7 @@ flowchart LR
 
     ESP --- HOST
     ESP -->|UART TX/RX and direction| RS485
-    RS485 --- JST
+    RS485 --- JST\n    RS485 --- RJ45
 
     ESP -->|SPI data and GPIO47 chip select| ETH
     TINY -->|Active-low reset| ETH
@@ -61,6 +61,12 @@ flowchart LR
 ```
 
 The diagram is a functional boundary view. It does not prescribe a complete power circuit, module connector pinout, electrical protection circuit, or final bus pin mapping.
+
+### Additional 8P8C engineering connector
+
+Provide an 8P8C (RJ45-form-factor) engineering connector **in addition to** the existing JST RS-485 field connector. The JST remains available for its intended field transducer connection; adding the 8P8C must not remove or replace it. Both connectors are access points to the same half-duplex RS-485 bus, not independent channels, unless a later bus design explicitly changes that architecture. Treat their A/B connections as parallel bus taps and review stub length, termination location, cable topology and simultaneous connection assumptions.
+
+The 8P8C connector is **not Ethernet**. It is not connected to the WIZ820io Ethernet interface and has no Ethernet magnetics or PoE. Mark it **ENGINEERING — NOT ETHERNET** on schematic and silkscreen. The ATtiny1614 UART is not required and MUST NOT be routed to this connector. The existing six-pin extended UPDI header remains the sole ATtiny programming interface. Final 8P8C pin allocation, whether switched +5 V is present, and supply isolation/back-power protection remain circuit-design decisions; do not copy the UPDI-interface connector pinout without reviewing the Buoy's different programming and power architecture. Include any connector-fed external load within the 250 mA combined PCB/transducer limit.
 
 ### Controller and common pin interface
 
