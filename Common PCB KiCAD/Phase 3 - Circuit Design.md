@@ -24,6 +24,21 @@ Work is to be recorded in this document and in focused supporting design notes w
 
 ### 1. Power entry, source selection, and rail generation
 
+### Solar array — agreed topology
+
+The solar array uses **six identical 6 V, 100 mA RUNCCI-YUN mini panels in parallel**, with **one series Schottky blocking diode per panel**, before the six branches are combined onto the solar input rail. Each panel is mounted on a separate buoy face.
+
+- Nominal advertised array output before diode losses: 6 V, 600 mA, 3.6 W.
+- Each diode prevents current from the better-illuminated panels driving a shaded or dark panel.
+- The six diodes are individual branch-isolation devices; do not replace them with one diode after the parallel junction.
+- Confirm diode polarity in the schematic: panel positive to diode anode; diode cathode (banded end) to the common positive solar rail.
+- Diode selection must use measured/credible panel short-circuit current and open-circuit voltage, including cold-temperature Voc margin, forward voltage at the actual branch current, surge rating, leakage, and thermal dissipation.
+- The advertised 100 mA is a nominal product claim, not a verified Isc or guaranteed operating current. Do not size the diode solely from that figure.
+- The solar rail voltage will be below panel voltage by the Schottky forward drop. This loss must be included in the power budget and regulator headroom.
+- Confirm whether the six-panel array feeds the input ORing stage directly, and ensure its maximum open-circuit voltage is compatible with that stage.
+
+This topology is an agreed design requirement; exact diode part number and ratings remain to be selected and verified.
+
 Design the two-wire field input and all source interactions. Current requirements and constraints:
 
 - Field input: 5–24 V DC maximum, either wire orientation; AC input is excluded.
