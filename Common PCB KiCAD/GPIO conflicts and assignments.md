@@ -8,7 +8,7 @@ Scope: Phase 1 evidence table and checked, provisional carrier GPIO allocation. 
 
 This decision supersedes earlier UART-link, selectable-jumper, and separate-I²C-expander proposals in this document.
 
-ATtiny1614 is the initial population. Provide a separately routed, DNP ATtiny1616 SOIC footprint for a future replacement. The 14-pin and 20-pin packages are not pin-compatible and MUST NOT be populated together. Route the same functional nets to corresponding named pins on each footprint and verify each package's pin multiplexing and reset states.
+Provide mutually exclusive ATtiny1614 SOIC-14 and ATtiny1616 SOIC-20 population options, with separate package-specific footprints and routing. The actual fitted device is an assembly choice and has not yet been specified. The packages are not pin-compatible and MUST NOT be populated together. Route the functional nets to the corresponding named port signals on each footprint and verify each package's pin multiplexing and reset states.
 
 - ESP32-S3 is the I²C controller/master; ATtiny1614/1616 is the I²C target/slave.
 - I²C is the **only operational interface between the processors**, sharing the OLED bus on GPIO17 (SDA) and GPIO18 (SCL). No additional ESP32 GPIO is needed for the processor link.
