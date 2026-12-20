@@ -265,3 +265,51 @@ The engineering 8P8C/RJ45 connector is additional to the existing JST RS-485 fie
 Both the six-pin header and RJ45 expose UPDI. The RJ45 is labelled **ENGINEERING - NOT ETHERNET**; it has no Ethernet magnetics or PoE and is not connected to the WIZ820io. The engineering cable is expected to be no longer than 300 mm. Keep UPDI routing short, provide a nearby ground return, and review cable capacitance and loading. The JST and RJ45 connectors are parallel access points to the same RS-485 bus, not independent channels. Review stubs, termination and topology. The +VSW_OUT implementation, back-power protection and connector current budget remain circuit-design items.
 
 This documentation update does not authorise detailed schematic implementation: Phase 2 approval gates remain in force.
+
+## ATtiny1614 / ATtiny1616 port, Arduino and ADC pin map — 2026-12-20
+
+The following is the accepted working allocation for the ATtiny1614 and ATtiny1616 alternatives. It records the port signal, megaTinyCore Arduino digital number, Arduino analogue alias, ADC0 channel, ADC1 channel where present, and package-specific SOIC pin number. The devices are mutually exclusive; fit only one. This allocation does not authorise detailed schematic implementation before the remaining Phase 2 approval gates are closed.
+
+The Arduino mappings below are transcribed from the megaTinyCore `txy4` and `txy6` variant definitions. The physical pin numbers are from the Microchip ATtiny1614/1616 datasheet package pinouts.
+
+| Port signal | megaTinyCore digital name | Arduino analogue alias | ADC0 channel | ADC1 channel (1616 only) | ATtiny1614 SOIC-14 pin | ATtiny1616 SOIC-20 pin | Working allocation |
+|---|---:|---:|---:|---:|---:|---:|---|
+| PA0 | D11 (txy4) / D17 (txy6) | A0 | AIN0 | — | 10 | 16 | UPDI / RESET; reserve for programming |
+| PA1 | D8 (txy4) / D14 (txy6) | A1 | AIN1 | — | 11 | 17 | I²C SDA |
+| PA2 | D9 (txy4) / D15 (txy6) | A2 | AIN2 | — | 12 | 18 | I²C SCL |
+| PA3 | D10 (txy4) / D16 (txy6) | A3 | AIN3 | — | 13 | 19 | ESP32-S3 reset |
+| PA4 | D0 | A4 | AIN4 | AIN0 | 2 | 2 | Solar input voltage measurement |
+| PA5 | D1 | A5 | AIN5 | AIN1 | 3 | 3 | Bench PSU input voltage measurement |
+| PA6 | D2 | A6 | AIN6 | AIN2 | 4 | 4 | Total-current measurement |
+| PA7 | D3 | A7 | AIN7 | AIN3 | 5 | 5 | Addressable status LED data |
+| PB0 | D7 (txy4) / D9 (txy6) | A11 | AIN11 | — | 9 | 11 | Ethernet active-low nRESET |
+| PB1 | D6 (txy4) / D8 (txy6) | A10 | AIN10 | — | 8 | 10 | Shared external +5 V switch enable |
+| PB2 | D5 (txy4) / D7 (txy6) | — | — | — | 7 | 9 | UART TX; standalone engineering/debug only on 1616 |
+| PB3 | D4 (txy4) / D6 (txy6) | — | — | — | 6 | 8 | UART RX; standalone engineering/debug only on 1616 |
+| PB4 | Not present | A9 (txy6) | AIN9 | AIN5 | — | 7 | Spare — 1616 only |
+| PB5 | Not present | A8 (txy6) | AIN8 | AIN4 | — | 6 | Spare — 1616 only |
+| PC0 | Not present | — | — | AIN6 | — | 12 | Spare — 1616 only |
+| PC1 | Not present | — | — | AIN7 | — | 13 | Spare — 1616 only |
+| PC2 | Not present | — | — | AIN8 | — | 14 | Spare — 1616 only |
+| PC3 | Not present | — | — | AIN9 | — | 15 | Spare — 1616 only |
+
+### Arduino and ADC interpretation
+
+- `PIN_PA4`, `PIN_PB0`, etc. are the preferred source-level identifiers for shared firmware. They name the physical port signal and remain consistent between the two package variants.
+- The Arduino digital numbers are variant-specific. For example, PA0 is D11 on the `txy4` variant and D17 on `txy6`; PB0 is D7 on `txy4` and D9 on `txy6`. Do not use bare digital numbers in shared code.
+- The Arduino analogue aliases A0–A11 identify pins for Arduino analogue APIs. On the 1614, A8 and A9 do not exist because PB5 and PB4 are not present. On the 1616, A8 maps to PB5 and A9 maps to PB4.
+- ADC0 channel names (AIN0–AIN11) describe the hardware input multiplexer. ADC1 is an additional converter on the ATtiny1616; its channels are available on PA4–PA7, PB5, PB4, and PC0–PC3 as shown above. ADC1 is not present on the ATtiny1614.
+- The megaTinyCore source comments that its `AINn` constants are not recommended as ordinary pin identifiers. Use the port-based pin name or Arduino analogue alias for pin selection, and configure/select ADC1 explicitly when that converter is required.
+- PA0 is shown with its analogue alias and ADC0 channel for completeness only. It remains the UPDI/RESET pin and is reserved for programming; do not allocate it as a normal measurement input.
+
+### Peripheral multiplexing constraints
+
+The proposed I²C assignment uses PA1/PA2. In megaTinyCore these are the alternate TWI0 pins, so firmware must select the TWI0 pin-swap route for PA1=SDA and PA2=SCL. The core's default Wire pins are PB1/PB0; do not leave the default route selected because those pins are allocated to A10/A11 analogue measurement capability and other board functions.
+
+The standalone USART0 assignment uses PB2=TX and PB3=RX, which are the default USART0 pins in megaTinyCore. Retain this UART only for the ATtiny1616 engineering/debug connection; it is not an operational ESP32-S3 link. Confirm the six-pin extended UPDI header and RJ45 engineering connector wiring against the authoritative UPDI-interface KiCad design before schematic capture.
+
+### Programming references
+
+- [Programming an ATtiny 1614 using UPDI](https://philipmcgaw.com/programming-an-attiny-1614-using-updi/) — practical Arduino IDE and UPDI workflow reference. Use it for setup guidance, not as the authority for physical pin numbering; verify pin examples against the datasheet and core variant files.
+- [megaTinyCore repository](https://github.com/SpenceKonde/megaTinyCore) — primary Arduino core reference. Relevant variant definitions: [txy4/pins_arduino.h](https://github.com/SpenceKonde/megaTinyCore/blob/master/megaavr/variants/txy4/pins_arduino.h) and [txy6/pins_arduino.h](https://github.com/SpenceKonde/megaTinyCore/blob/master/megaavr/variants/txy6/pins_arduino.h).
+- [Microchip ATtiny1614/1616/1617 datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/ATtiny1614-16-17-DataSheet-DS40002204A.pdf) — authority for electrical pin functions, ADC mux channels, package pinouts, and PORTMUX configuration.
