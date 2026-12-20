@@ -32,17 +32,26 @@ These are recorded directions, not a frozen design. Electrical limits, component
 
 ## Design status and working method
 
-The common controller work is in **Phase 2 - Architecture and Resource Allocation**. Phase 1 requirements and source review are recorded and ready for formal closure. The Phase 2 architecture remains a draft; no architecture or GPIO map is frozen, and circuit design has not started.
+The common controller work is completing **Phase 2 - Architecture and Resource Allocation**, with **Phase 3 - Circuit Design** preparation underway. Phase 1 is documented and ready for formal closure. Phase 2 remains a draft: the exact ATtiny pin map is provisional pending preliminary placement/routing review and engineering approval. Phase 3 preparation may proceed, but detailed circuit design remains held until Phase 2 is approved. See [Common PCB Project Status](Common%20PCB%20KiCAD/Project%20Status.md) for the authoritative status.
 
-The design process is deliberately staged:
+ The design process is deliberately staged:
 
-1. Requirements and authoritative source review.
-2. System architecture, interfaces, power domains, and resource allocation.
-3. Circuit design and component selection.
-4. KiCad implementation.
-5. Verification and handover.
+```mermaid
+flowchart TD
+    P1[1. Requirements and source review] --> P2[2. Architecture and resource allocation]
+    P2 --> P3[3. Circuit design and component selection]
+    P3 --> P4[4. KiCad implementation]
+    P4 --> P5[5. Verification and handover]
+    P5 --> R[Reviewed design release]
+```
+
+Current position: Phase 1 is ready for formal closure; Phase 2 is undergoing its preliminary placement/routing review; Phase 3 preparation has started but detailed circuit design is held pending Phase 2 approval. The diagram shows the intended sequence, not approval of any design stage.
 
 Proposals, confirmed requirements, assumptions, and unresolved decisions should remain clearly distinguished. Do not treat a provisional schematic or pin choice as an approved design.
+
+## Engineering diagrams
+
+Use Mermaid diagrams where they clarify architecture, interfaces, signal or power paths, operating sequences, or state transitions. Keep diagrams small, focused, labelled, and consistent with the written requirements and tables. Mark proposed or provisional arrangements clearly; a diagram does not approve a design. Use block and flow diagrams for functional relationships, sequence diagrams for interactions over time, and state diagrams for modes and fault handling. Use tables for exact pinouts and ratings, and KiCad schematics as the authoritative representation of electrical connectivity. Diagrams supplement, and do not replace, circuit details, calculations, source evidence, or approval records. See the project-specific [agent rules](.agents/Common%20PCB%20KiCAD.md).
 
 Start with [Common PCB Project Status](Common%20PCB%20KiCAD/Project%20Status.md). It links the phase records, GPIO evidence, co-processor architecture, design notes, and focused power/protection discussions.
 
