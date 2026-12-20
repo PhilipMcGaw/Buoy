@@ -34,7 +34,7 @@ These are recorded directions, not a frozen design. Electrical limits, component
 
 The common controller work is completing **Phase 2 - Architecture and Resource Allocation**, with **Phase 3 - Circuit Design** preparation underway. Phase 1 is documented and ready for formal closure. Phase 2 remains a draft: the exact ATtiny pin map is provisional pending preliminary placement/routing review and engineering approval. Phase 3 preparation may proceed, but detailed circuit design remains held until Phase 2 is approved. See [Common PCB Project Status](Common%20PCB%20KiCAD/Project%20Status.md) for the authoritative status.
 
- The design process is deliberately staged:
+The design process is deliberately staged:
 
 ```mermaid
 flowchart TD
