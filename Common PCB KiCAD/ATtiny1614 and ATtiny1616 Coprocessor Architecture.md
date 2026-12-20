@@ -6,7 +6,7 @@ Last reviewed: 2026-12-20
 
 Provide mutually exclusive ATtiny1614 SOIC-14 and ATtiny1616 SOIC-20 population options, with separate package-specific footprints and routing. The actual fitted device is an assembly choice and has not yet been specified. Mark the unpopulated option DNP and make the mutual-exclusion rule explicit in the schematic, PCB notes, and assembly information.
 
-The ATtiny1614 has 12 GPIO-capable package pins, including PA0/UPDI, leaving 11 general-purpose GPIOs. The ATtiny1616 has 18 GPIO-capable package pins including PA0/UPDI, leaving 17. The current functional allocation uses nine GPIOs. The initial 1614 therefore has two GPIOs left, which the optional standalone UART breakout would consume. The 1616 replacement would leave eight GPIOs before UART or six with it. Auxiliary I/O channel requirements are not yet defined, so confirm that they fit the 1614 budget before freezing the architecture.
+The ATtiny1614 has 12 GPIO-capable package pins, including PA0/UPDI, leaving 11 general-purpose GPIOs. The ATtiny1616 has 18 GPIO-capable package pins including PA0/UPDI, leaving 17. The current functional allocation uses nine GPIOs. The ATtiny1614 therefore has two GPIOs left (PB2/PB3); its UART is not connected. The ATtiny1616 uses PB2/PB3 for standalone engineering UART and retains six further GPIOs (PB4/PB5/PC0–PC3). Auxiliary I/O channel requirements are not yet defined, so confirm that they fit the 1614's two-pin margin before freezing the allocation.
 
 Both SOIC variants include ports PA0-PA7 and PB0-PB3; the 1616 adds PB4, PB5, and PC0-PC3. Shared port names do not mean shared package pin numbers. Check the package-specific multiplexed functions against the [Microchip ATtiny1614/1616/1617 datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/ATtiny1614-16-17-DataSheet-DS40002204A.pdf) before mapping I²C, UART, ADC, reset, and control signals.
 
@@ -17,11 +17,11 @@ Route the same functional nets to the corresponding named pins on both separate 
 - The ESP32-S3 remains the main application processor on the Heltec module.
 - The fitted ATtiny1614 or ATtiny1616 is the carrier-board I/O co-processor.
 - Their only operational connection is I²C. The ESP32-S3 is controller/master and polls the ATtiny target/slave on GPIO17/SDA and GPIO18/SCL, shared with the OLED.
-- No operational UART or interrupt line connects the processors. The optional ATtiny UART is standalone engineering/debug access only.
+- No operational UART or interrupt line connects the processors. The ATtiny1616 UART is standalone engineering/debug access only; the 1614 UART is unused.
 - The co-processor manages auxiliary analogue/digital I/O, addressable status LEDs, ESP32-S3 reset, WIZ820io active-low reset, solar and bench-input voltage measurement, total-current measurement, and one shared +5 V high-side switch for all external RS-485 modules.
 - The shared external RS-485 supply switch MUST default OFF during reset/start-up or while its control output is high-impedance.
 - Ethernet SPI data uses the ESP32-S3. Ethernet CS is ESP32-S3 GPIO47. The co-processor controls active-low Ethernet reset. GPIO17/18 remain the shared OLED/I²C bus.
-- Exact ATtiny pins, auxiliary channel count/ranges, I²C address and protocol, polling behaviour, reset circuitry, and detailed electrical protection remain open.
+- Exact ATtiny port-pin assignments remain provisional pending board placement/routing review. Auxiliary channel count/ranges remain to be defined. I²C address/protocol and polling behaviour are firmware work; the agreed WIZ820io reset hardware is implemented and its timing/driver sequence is firmware work. Detailed electrical protection remains circuit-design work.
 
 ## Programming and debug connector
 
