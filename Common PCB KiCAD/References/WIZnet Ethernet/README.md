@@ -19,7 +19,7 @@ Reference notes for evaluating the WIZnet WIZ820io module (RS Stock No. 758-1032
 - Other module signals are active-low nINT, active-high PWDN, and active-low nRESET. The manual specifies a reset assertion of at least 2 us and a 150 ms wait after reset release before the PLL is stable.
 - The module uses two 1x6 headers at 2.54 mm pitch. The PCB is 23 mm x 25 mm.
 - The module operates from 3.3 V and supports 10/100BASE-TX. The W5200 provides eight hardware sockets and 32 KB internal TX/RX buffers.
-- No module GPIO allocation is frozen. SPI sharing with microSD, reset handling, PWDN strapping, and supply draw within the 250 mA system budget remain hardware design checks. Firmware and driver-stack choices are planned for later development.
+- The current provisional map assigns SPI to ESP32-S3 GPIO15/16/48, chip select to ESP32-S3 GPIO47, and active-low reset to an ATtiny1614/1616 GPIO. No microSD device shares the bus. Exact ATtiny1614/1616 pin assignment, reset and power-up circuitry, PWDN handling, and supply draw within the 250 mA system budget remain open. Firmware and driver-stack compatibility remain development work.
 
 ## Local file status
 

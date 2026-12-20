@@ -4,17 +4,19 @@ Scope: Phase 1 evidence table and checked, provisional carrier GPIO allocation. 
 
 ## GNSS connector information
 
-## Agreed ATtiny1616 interface decision — 2026-12-17
+## ATtiny1614 initial population and ATtiny1616 replacement provision - 2026-12-20
 
 This decision supersedes earlier UART-link, selectable-jumper, and separate-I²C-expander proposals in this document.
 
-- ESP32-S3 is the I²C controller/master; ATtiny1616 is the I²C target/slave.
+ATtiny1614 is the initial population. Provide a separately routed, DNP ATtiny1616 SOIC footprint for a future replacement. The 14-pin and 20-pin packages are not pin-compatible and MUST NOT be populated together. Route the same functional nets to corresponding named pins on each footprint and verify each package's pin multiplexing and reset states.
+
+- ESP32-S3 is the I²C controller/master; ATtiny1614/1616 is the I²C target/slave.
 - I²C is the **only operational interface between the processors**, sharing the OLED bus on GPIO17 (SDA) and GPIO18 (SCL). No additional ESP32 GPIO is needed for the processor link.
 - No operational UART or interrupt line is required. The ESP32-S3 polls the 1616; polling interval, response-time requirements, I²C address, register map, and protocol remain open.
-- Ethernet SPI data signals use ESP32-S3 GPIO15/16/48. Ethernet CS is ESP32-S3 GPIO47; active-low reset is ATtiny1616-controlled, with its exact pin to be mapped. Keep CS inactive high during ESP32-S3 reset/boot and GPIO high-impedance; provide an external pull-up to +3V3. nRESET requires an external pull-up to +3V3.
-- The ATtiny1616 manages auxiliary analogue/digital I/O, addressable status LEDs, ESP32-S3 reset and Ethernet active-low reset; ESP32-S3 GPIO47 controls Ethernet CS. The ESP32-S3 provides Ethernet SPI data signals.
+- Ethernet SPI data signals use ESP32-S3 GPIO15/16/48. Ethernet CS is ESP32-S3 GPIO47; active-low reset is ATtiny1614/1616-controlled, with its exact pin to be mapped. Keep CS inactive high during ESP32-S3 reset/boot and GPIO high-impedance; provide an external pull-up to +3V3. nRESET requires an external pull-up to +3V3.
+- The ATtiny1614/1616 manages auxiliary analogue/digital I/O, addressable status LEDs, ESP32-S3 reset and Ethernet active-low reset; ESP32-S3 GPIO47 controls Ethernet CS. The ESP32-S3 provides Ethernet SPI data signals.
 - The six-pin extended UPDI header from [PhilipMcGaw/UPDI-interface](https://github.com/PhilipMcGaw/UPDI-interface) remains the sole programming interface; its KiCad design is authoritative for connector footprint and pin assignment. The ESP32-S3 has no UPDI role.
-- The ATtiny1616 UART is currently to be broken out to the extended programming/debug header for standalone engineering access. This provision may change in a later revision; it is not connected to the ESP32-S3.
+- The ATtiny1614/1616 UART is currently to be broken out to the extended programming/debug header for standalone engineering access. This provision may change in a later revision; it is not connected to the ESP32-S3.
 - The two proposed three-way UART solder jumpers are removed and MUST NOT be implemented.
 
 Check shared-bus pull-ups, capacitance, address uniqueness, and power-up behaviour during circuit design. Reset circuitry must default the ESP32-S3 and Ethernet controller to released states. This decision does not freeze detailed pin assignments or circuitry.
@@ -72,17 +74,17 @@ The preceding table records available variant evidence; V3 is excluded from curr
 
 ## Common-pin screening across supplied variants
 
-The reviewed V4.2/V4.3 R2 and V4 R8 4.3.2 schematics show GPIO4, GPIO6, GPIO26, GPIO47 and GPIO48 without identified onboard assignments. The user confirms that these same physical header pins are broken out across V4 revisions; their GPIO functions can still vary. The proposal uses GPIO4/6/26 for RS-485 and GPIO48 for SPI MISO. The ATtiny1616 controls the addressable status LEDs; ESP32-S3 GPIO47 is assigned to Ethernet CS. Keep each function unallocated unless it is proven free across all relevant V4 variants/revisions; do not require an exact purchased revision to apply this rule.
+The reviewed V4.2/V4.3 R2 and V4 R8 4.3.2 schematics show GPIO4, GPIO6, GPIO26, GPIO47 and GPIO48 without identified onboard assignments. The user confirms that these same physical header pins are broken out across V4 revisions; their GPIO functions can still vary. The proposal uses GPIO4/6/26 for RS-485 and GPIO48 for SPI MISO. The ATtiny1614/1616 controls the addressable status LEDs; ESP32-S3 GPIO47 is assigned to Ethernet CS. Keep each function unallocated unless it is proven free across all relevant V4 variants/revisions; do not require an exact purchased revision to apply this rule.
 
 ### Common J2/J3 pin-function conclusion
 
 The two 18-position J2/J3 headers provide the shared connector positions for V4 R2 and V4 R8. This does **not** make every GPIO functionally common: variant-specific onboard functions or loads appear on several shared positions, as shown in the tables above. For shared carrier functions, use only GPIOs proven unoccupied and equivalent across every supported revision.
 
-The pin-map and schematic check confirms GPIO4, GPIO6, GPIO26, GPIO47, and GPIO48 have no identified onboard function across the reviewed V4 R2 V4.2/V4.3 and V4 R8 V4.3.2 documents. The checked carrier allocation uses GPIO4/6/26 for RS-485 and GPIO15/16/48 for Ethernet SPI. GPIO47 is assigned to Ethernet CS, not status-pixel control. GPIO17/18 are OLED SDA/SCL and the shared ATtiny1616 I²C bus. Ethernet CS is ESP32-S3 GPIO47 and active-low reset is an ATtiny1616 output; provide external pull-ups on both CS and nRESET to +3V3. The microSD interface has been removed; local logs use onboard ESP32 flash.
+The pin-map and schematic check confirms GPIO4, GPIO6, GPIO26, GPIO47, and GPIO48 have no identified onboard function across the reviewed V4 R2 V4.2/V4.3 and V4 R8 V4.3.2 documents. The checked carrier allocation uses GPIO4/6/26 for RS-485 and GPIO15/16/48 for Ethernet SPI. GPIO47 is assigned to Ethernet CS, not status-pixel control. GPIO17/18 are OLED SDA/SCL and the shared ATtiny1614/1616 I²C bus. Ethernet CS is ESP32-S3 GPIO47 and active-low reset is an ATtiny1614/1616 output; provide external pull-ups on both CS and nRESET to +3V3. The microSD interface has been removed; local logs use onboard ESP32 flash.
 
 P4/P5 expose GPIO15/16 and GPIO17/18 on both supported V4 variants. GPIO17/18 also connect to the OLED bus; keep them for I2C and do not directly repurpose them as SPI chip selects.
 
-The user has deferred bridge loads/stages and auxiliary I/O, so do not allocate pins to them in the initial design. A future single VNH7100BASTR implementation for two half-bridge legs could require four digital controls and one ADC sense input, but it remains deferred and is not an allocation target. GPIO5 is reserved across revisions; GPIO46 is unavailable by user direction. GPIO0/3/45 are ESP32-S3 strapping pins. Variant-specific GNSS, LoRa, OLED, USB, board-control, battery-sense and service functions remain reserved as applicable.
+CAN and bridge loads/stages remain deferred and are not allocation targets. Auxiliary analogue/digital I/O is in scope under ATtiny1614/1616 management; its channel requirements and circuits remain open. Do not assign those functions to ESP32-S3 GPIOs. A future single VNH7100BASTR implementation for two half-bridge legs could require four digital controls and one ADC sense input, but it remains deferred. GPIO5 is reserved across revisions; GPIO46 is unavailable by user direction. GPIO0/3/45 are ESP32-S3 strapping pins. Variant-specific GNSS, LoRa, OLED, USB, board-control, battery-sense and service functions remain reserved as applicable.
 
 ## Current functional allocation and GPIO resource count — 2026-12-17
 
@@ -97,14 +99,14 @@ The following is the current working allocation, not a frozen schematic pin map:
 | Ethernet SPI MOSI | ESP32-S3 GPIO16 | Proposed allocation |
 | Ethernet SPI MISO | ESP32-S3 GPIO48 | Proposed allocation |
 | Ethernet chip select | ESP32-S3 GPIO47 | Assigned to GPIO47; keep inactive high during ESP32-S3 reset/boot and GPIO high-impedance with an external pull-up to +3V3 |
-| Ethernet reset (active-low nRESET) | ATtiny1616 GPIO, exact pin TBD | Assigned to ATtiny1616; external pull-up to +3V3 required |
-| OLED and ATtiny1616 I²C | ESP32-S3 GPIO17 SDA / GPIO18 SCL | Existing shared bus; retain both functions |
-| ATtiny1616 reset of ESP32-S3 | ATtiny1616 GPIO TBD | Functional allocation; exact pin open |
-| Status LED data | ATtiny1616 GPIO TBD | Functional allocation; exact pin open |
+| Ethernet reset (active-low nRESET) | ATtiny1614/1616 GPIO, exact pin TBD | Assigned to ATtiny1614/1616; external pull-up to +3V3 required |
+| OLED and ATtiny1614/1616 I²C | ESP32-S3 GPIO17 SDA / GPIO18 SCL | Existing shared bus; retain both functions |
+| ATtiny1614/1616 reset of ESP32-S3 | ATtiny1614/1616 GPIO TBD | Functional allocation; exact pin open |
+| Status LED data | ATtiny1614/1616 GPIO TBD | Functional allocation; exact pin open |
 
-**ESP32-S3 count:** zero confirmed spare GPIOs on the current conservative revision-safe allocation. GPIO47 is assigned to Ethernet CS; reset remains assigned to the ATtiny1616. GPIO33 and GPIO37 are held/reserved and are not included as available resources.
+**ESP32-S3 count:** zero confirmed spare GPIOs on the current conservative revision-safe allocation. GPIO47 is assigned to Ethernet CS; reset remains assigned to the ATtiny1614/1616. GPIO33 and GPIO37 are held/reserved and are not included as available resources.
 
-**ATtiny1616 count:** 18 GPIO-capable pins on the 20-pin package; PA0 is reserved for UPDI, leaving 17 general-purpose pins. Nine are functionally allocated: two I²C pins, one LED-data pin, one ESP32-S3-reset pin, one Ethernet-reset pin, two independent input-voltage sensing pins, one total-current sensing pin, and one shared RS-485 high-side switch control. Eight remain before the optional two-pin standalone UART breakout; six remain with it. The UART is not an operational ESP32 link.
+**ATtiny package budget:** The initial 14-pin 1614 has 11 general-purpose pins after PA0/UPDI; nine are functionally allocated, leaving two before UART or none with the optional two-pin breakout. The 20-pin 1616 alternate has 17 general-purpose pins, leaving eight before or six after UART. The UART is not an operational ESP32 link; exact pin assignments remain open.
 
 For WIZ820io, hold PWDN low for normal operation. Active-low nRESET MUST have an external pull-up to +3V3. The stored WIZ820io timing reference specifies nRESET low for at least 2 µs and at least 150 ms after release before use. nINT polling over SPI may avoid a separate interrupt GPIO if supported by the selected driver. Confirm these details against the module manual during circuit design.
 
@@ -143,7 +145,7 @@ This retained comparison transcribes manufacturer pin maps for V3.2, V4 R2 (V4.2
 | J2.10 | GPIO35 / LED_Write / SPIIO6 / FSPID / SUBSPID | GPIO35 / LED_Write / SPIIO6 / FSPID / SUBSPID | GPIO35 / SPIIO6 / FSPID / SUBSPID | Partial - LED_Write moves to GPIO46 on R8 | No - LED_Write role differs; GPIO46 on R8. |
 | J2.11 | GPIO34 / SPIIO5 / FSPICS0 / SUBSPICS0 | GPIO34 / VGNSS_Ctrl / SPIIO5 / FSPICS0 / SUBSPICS0 | GPIO34 / SPIIO5 / FSPICS0 / SUBSPICS0 | Partial - VGNSS_Ctrl moves to GPIO42 on R8; V3 has no native GNSS interface | No - VGNSS_Ctrl role differs; moved to GPIO42 on R8. |
 | J2.12 | GPIO33 / SPIIO4 / FSPIHD / SUBSPIHD | GPIO33 / SPIIO4 / FSPIHD / SUBSPIHD | GPIO33 / SPIIO4 / FSPIHD / SUBSPIHD | Yes | No - hold for memory/SPI alternate functions. |
-| J2.13 | GPIO47 | GPIO47 | GPIO47 | Yes | Checked candidate in reviewed V4 documents; not assigned to status-pixel output because the ATtiny1616 controls the LEDs. GPIO47 is assigned to Ethernet SPI chip select. |
+| J2.13 | GPIO47 | GPIO47 | GPIO47 | Yes | Checked candidate in reviewed V4 documents; not assigned to status-pixel output because the ATtiny1614/1616 controls the LEDs. GPIO47 is assigned to Ethernet SPI chip select. |
 | J2.14 | GPIO48 | GPIO48 | GPIO48 | Yes | Checked candidate in reviewed V4 documents; proposed shared SPI MISO; verify this GPIO function is free across V4 revisions; otherwise reserve. |
 | J2.15 | GPIO26 / SPICS1 | GPIO26 / SPICS1 | GPIO26 / SPICS1 | Yes | Checked candidate in reviewed V4 documents; proposed RS-485 DE/RE; verify this GPIO function is free across V4 revisions; otherwise reserve. |
 | J2.16 | GPIO21 / OLED_RST | GPIO21 / OLED_RST | GPIO21 / OLED_RST | Yes | No - OLED reset. |
@@ -177,12 +179,12 @@ The V3.2 schematic/pin map, V4.2 and V4.3 R2 sources, and V4 R8 4.3.2 schematic/
 
 ### Additional V4 2-pin headers
 
-The V4.2 and V4 R8 schematics show two additional 2-pin headers (P4 and P5), carrying GPIO15/16 and GPIO17/18. The pin maps show GPIO17 and GPIO18 also serve the onboard OLED SDA/SCL signals. Populate P4/P5 on both supported variants. Keep GPIO17/18 on the shared OLED/ATtiny1616 I²C bus; the ESP32-S3 provides Ethernet SPI data signals on GPIO15/16/48, while the ESP32-S3 controls Ethernet CS on GPIO47 and the ATtiny1616 controls active-low reset. microSD is not fitted.
+The V4.2 and V4 R8 schematics show two additional 2-pin headers (P4 and P5), carrying GPIO15/16 and GPIO17/18. The pin maps show GPIO17 and GPIO18 also serve the onboard OLED SDA/SCL signals. Populate P4/P5 on both supported variants. Keep GPIO17/18 on the shared OLED/ATtiny1614/1616 I²C bus; the ESP32-S3 provides Ethernet SPI data signals on GPIO15/16/48, while the ESP32-S3 controls Ethernet CS on GPIO47 and the ATtiny1614/1616 controls active-low reset. microSD is not fitted.
 
 | Header GPIO pair | Heltec WiFi LoRa 32 V3.2 | Heltec WiFi LoRa 32 V4 R2 | Heltec WiFi LoRa 32 V4 R8 | Notes | Common status / function allocation |
 |---|---|---|---|---|---|
 | GPIO15 / GPIO16 | No equivalent top 2-pin header | GPIO15 / GPIO16 | GPIO15 / GPIO16 | Auxiliary pair on both supported V4 variants; no OLED signal shown on these GPIOs in the V4 pin maps | Checked proposed shared SPI SCLK/MOSI; verify function is common across V4 variants; header positions are common. |
-| GPIO17 / GPIO18 | No equivalent top 2-pin header | GPIO17 / GPIO18 | GPIO17 / GPIO18 | Auxiliary pair on both supported variants; also OLED_SDA / OLED_SCL | Keep for OLED I²C and ATtiny1616 communication. Do not use directly as Ethernet chip select; GPIO47 is the assigned CS output and the ATtiny1616 controls reset. The microSD interface is not fitted. |
+| GPIO17 / GPIO18 | No equivalent top 2-pin header | GPIO17 / GPIO18 | GPIO17 / GPIO18 | Auxiliary pair on both supported variants; also OLED_SDA / OLED_SCL | Keep for OLED I²C and ATtiny1614/1616 communication. Do not use directly as Ethernet chip select; GPIO47 is the assigned CS output and the ATtiny1614/1616 controls reset. The microSD interface is not fitted. |
 
 ## Initial common-function GPIO proposal - not frozen
 
@@ -196,7 +198,7 @@ The following is a checked resource-allocation proposal for review, not a frozen
 | GPIO47 | Ethernet SPI chip select | Checked common pin in reviewed V4 documents | Assigned to Ethernet CS; keep inactive high during ESP32-S3 reset/boot and GPIO high-impedance using an external pull-up to +3V3. |
 | GPIO48 | Shared SPI MISO | Checked common pin in reviewed V4 documents | Verify this function is common across V4 variants; otherwise reserve. |
 
-The checked shared map uses GPIO4/6/26 for RS-485 and GPIO15/16/48 for Ethernet SPI. The addressable status LEDs are controlled by the ATtiny1616; GPIO47 is assigned to Ethernet CS. GPIO17/18 are OLED SDA/SCL and the shared ATtiny1616 I²C bus; do not use them as direct Ethernet chip select. Ethernet CS is ESP32-S3 GPIO47; active-low reset is an ATtiny1616 output. The microSD interface has been removed; local logging uses onboard ESP32 flash. See the [Phase 2 functional resource map](Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md). Exact ATtiny1616 pins remain to be mapped; uncertain ESP32-S3 GPIO functions remain unallocated.
+The checked shared map uses GPIO4/6/26 for RS-485 and GPIO15/16/48 for Ethernet SPI. The addressable status LEDs are controlled by the ATtiny1614/1616; GPIO47 is assigned to Ethernet CS. GPIO17/18 are OLED SDA/SCL and the shared ATtiny1614/1616 I²C bus; do not use them as direct Ethernet chip select. Ethernet CS is ESP32-S3 GPIO47; active-low reset is an ATtiny1614/1616 output. The microSD interface has been removed; local logging uses onboard ESP32 flash. See the [Phase 2 functional resource map](Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md). Exact ATtiny1614/1616 pins remain to be mapped; uncertain ESP32-S3 GPIO functions remain unallocated.
 
 ### GPIO-matrix pin assignment proposal - not frozen
 
@@ -205,7 +207,7 @@ The ESP32-S3 GPIO matrix can route peripheral signals such as SPI to available G
 | Profile | GPIO assignment | Scope / restriction |
 |---|---|---|
 | V4 R2/R8 carrier | GPIO4=RS-485 TX; GPIO6=RS-485 RX; GPIO26=RS-485 DE/RE; GPIO47=Ethernet CS; GPIO15=SCLK; GPIO16=MOSI; GPIO48=MISO | Checked against reviewed V4.2/V4.3 R2 and V4.3.2 R8 sources; apply the settled rule: uncertain GPIO functions remain unallocated. |
-| V4 shared SPI controls | Ethernet SPI data on ESP32-S3; CS on GPIO47; active-low reset on ATtiny1616 | GPIO17/18 remain OLED SDA/SCL and shared I²C; they cannot serve as direct CS. CS MUST have an external pull-up to +3V3 to keep the module deselected through ESP32-S3 reset/boot and GPIO high-impedance; active-low nRESET also requires an external pull-up to +3V3 to keep the module released through ATtiny reset/boot and GPIO high-impedance. WIZ820io timing, if used, is nRESET low for at least 2 µs, then wait at least 150 ms after release. W5200 interrupt registers can be polled over SPI; confirm driver support. |
+| V4 shared SPI controls | Ethernet SPI data on ESP32-S3; CS on GPIO47; active-low reset on ATtiny1614/1616 | GPIO17/18 remain OLED SDA/SCL and shared I²C; they cannot serve as direct CS. CS MUST have an external pull-up to +3V3 to keep the module deselected through ESP32-S3 reset/boot and GPIO high-impedance; active-low nRESET also requires an external pull-up to +3V3 to keep the module released through ATtiny reset/boot and GPIO high-impedance. WIZ820io timing, if used, is nRESET low for at least 2 µs, then wait at least 150 ms after release. W5200 interrupt registers can be polled over SPI; confirm driver support. |
 
 The GPIO matrix routes the proposed SPI peripheral to GPIO15/16/48. This does not propose an external analogue switch or hardware mux. All assignments remain provisional until board-revision checks and interface validation are complete.
 
@@ -213,26 +215,11 @@ The GPIO matrix routes the proposed SPI peripheral to GPIO15/16/48. This does no
 
 The [RS listing](https://uk.rs-online.com/web/p/networking-modules/7581032) for stock number 758-1032 is WIZ820io, which contains a W5200 (not W5100/W5100S), RJ45 MAG-JACK, and supporting circuitry. The [WIZ820io User Manual](https://docs.wiznet.io/img/products/wiz820io/WIZ820io_User_Manual_V1.0.pdf) specifies SPI modes 0/3, 3.3 V power, two 1x6 headers at 2.54 mm pitch, and a 23 mm x 25 mm PCB. PWDN is active high: low enables normal operation. nRESET is active low: hold low at least 2 us and wait at least 150 ms after release before using the module. nINT is active low and signals host attention; W5200 interrupt status/mask registers are readable over SPI ([W5200 datasheet](https://docs.wiznet.io/img/products/w5200/W5200_DS_V140E.pdf)). Thus polling can avoid a dedicated nINT GPIO if the selected driver implements it. Reset-net selection and driver polling support remain to be confirmed.
 
-The user selected this module for the development iteration until development is complete; this does not select it for production. [WIZnet marks WIZ820io as not recommended for new designs and says technical support has ended](https://docs.wiznet.io/Product/Modules/Ethernet-Module/wiz820io). WIZnet's product page says W5200 is not supported by ioLibrary, while the [current ioLibrary repository](https://github.com/Wiznet/ioLibrary_Driver) lists W5200 as supported. Firmware will be developed later, so this documentation discrepancy is recorded for that work and does not block hardware circuit design. In the current V4-only scope, GPIO15/16/48 are proposed for SPI signals. GPIO17/18 remain the OLED/ATtiny1616 I²C bus. The ESP32-S3 provides Ethernet CS on GPIO47 and the ATtiny1616 provides active-low reset; fit external pull-ups on both signals and verify safe power-up behaviour. PWDN can be held low for normal operation. Revisit lifecycle and production replacement before production design.
+The user selected this module for the development iteration until development is complete; this does not select it for production. [WIZnet marks WIZ820io as not recommended for new designs and says technical support has ended](https://docs.wiznet.io/Product/Modules/Ethernet-Module/wiz820io). WIZnet's product page says W5200 is not supported by ioLibrary, while the [current ioLibrary repository](https://github.com/Wiznet/ioLibrary_Driver) lists W5200 as supported. Firmware will be developed later, so this documentation discrepancy is recorded for that work and does not block hardware circuit design. In the current V4-only scope, GPIO15/16/48 are proposed for SPI signals. GPIO17/18 remain the OLED/ATtiny1614/1616 I²C bus. The ESP32-S3 provides Ethernet CS on GPIO47 and the ATtiny1614/1616 provides active-low reset; fit external pull-ups on both signals and verify safe power-up behaviour. PWDN can be held low for normal operation. Revisit lifecycle and production replacement before production design.
 
-### Historical microSD component evaluation — superseded; not a project requirement
+## ATtiny1614/1616 power monitoring and external RS-485 power control — 2026-12-17
 
-The following is retained only as historical component research. The project no longer requires or populates a microSD socket; do not use this evaluation as an instruction to add one. The former microSD-specific assembly-pitch exception is inactive and does not apply to the current design. The previously considered socket was the Würth Elektronik WR-CRD 8-way horizontal push-push microSD socket, MPN 693071030811 (RS Stock No. 201-9071; Distrelec Article No. 304-39-960). RS showed it in stock on 2026-12-10. The [manufacturer datasheet](https://www.we-online.com/components/products/datasheet/693071030811.pdf) specifies eight card contacts and a mechanical card-detect switch. Its switch is open with no card and closed when a card is inserted. The socket itself contains no 5 V regulator or logic-level conversion; use the required microSD supply and interface directly from the ESP design. [RS lists the connector pitch as 0.9 mm](https://uk.rs-online.com/web/p/memory-card-connectors/2019071).
-
-The user selected SPI mode. The card uses CLK, CMD/MOSI, DAT0/MISO, and DAT3/chip-select; the mechanical detect switch is optional because firmware will probe presence at power-up and powered removal is not expected; no detect GPIO is needed. Shared SPI with WIZ820io is compatible in principle: mode 0 is common and the W5200 releases MISO after chip-select deassertion. Validate final carrier signal integrity and firmware/driver switching; confirm firmware/card compatibility up to 32 GB.
-
-The manufacturer's recommended SMT footprint is fine pitch, and the RS listing gives 0.9 mm pitch. At the time of the historical evaluation, a microSD-specific assembly exception was considered; it is no longer relevant because the socket was removed.
-
-
-Molex part 47219-2001 is an evaluated alternative. Molex describes it as an 8-contact, 1.10 mm-pitch, surface-mount hinged microSD socket with no card-detect switch. Its pitch was considered under the former microSD-specific assembly exception, which is now inactive; see the [Molex reference note](References/Molex%2047219-2001%20microSD%20Card%20Holder/README.md). Mechanical card detect is not required under the agreed power-up probe approach.
-
-### Adafruit 4682 microSD breakout module
-
-Adafruit PID 4682 is a complete SPI/SDIO microSD breakout, not the socket's manufacturer part number. The user reports its host header pitch as 2.45 mm, which meets the project's 1.27 mm hand-soldering threshold at the module interface; the fine-pitch card socket is factory-mounted on the breakout. Adafruit's [guide](https://cdn-learn.adafruit.com/downloads/pdf/adafruit-microsd-spi-sdio.pdf) specifies 3.3 V-only card power, SPI or SDIO signals, and DET card detection with an onboard 4.7 kOhm pull-up (low with no card, high with a card inserted). It has no voltage regulator or level shifter. The [Adafruit CAD parts directory](https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/4682%20Micro%20SD%20Breakout) provides 3D model files; the separate [PCB source repository](https://github.com/adafruit/Adafruit-MicroSD-SPI-or-SDIO-card-breakout-PCB) contains EagleCAD schematic and board files. Confirm host connector population/mounting, 32 GB support, and ESP firmware interface before selecting it. No ESP GPIOs are allocated yet.
-
-## ATtiny1616 power monitoring and external RS-485 power control — 2026-12-17
-
-| Function | ATtiny1616 GPIO allocation | Status |
+| Function | ATtiny1614/1616 GPIO allocation | Status |
 |---|---:|---|
 | I²C SDA/SCL to ESP32-S3 | 2 | Functional assignment; exact pins TBD |
 | Addressable status LED data | 1 | Functional assignment; exact pin TBD |
@@ -242,6 +229,14 @@ Adafruit PID 4682 is a complete SPI/SDIO microSD breakout, not the socket's manu
 | Bench PSU input voltage measurement | 1 | New functional assignment; ADC-capable pin TBD |
 | Total current measurement | 1 | New functional assignment; ADC-capable pin TBD; sensing point/circuit TBD |
 | Shared external RS-485 +5 V high-side switch control | 1 | New functional assignment; exact pin TBD; default OFF at reset/start-up |
-| **Total assigned** | **9** | **Eight GPIOs remain before UART breakout** |
+| **Total assigned** | **9** | **Package-specific remaining capacity is listed below** |
 
-The ATtiny1616 provides 17 general-purpose GPIOs after reserving PA0 for UPDI. The optional standalone UART breakout consumes two further GPIOs, leaving six unallocated. The RS-485 high-side switch is shared by all external modules; individual module switching is not required. These are functional allocations only; no exact ATtiny1616 GPIO assignment is frozen. Map the pins to suit signal function, peripheral/ADC capability, safe reset behaviour, and actual schematic wiring. Where candidate pins are functionally equivalent, prefer the assignment that simplifies component-to-component routing and avoids unnecessary vias. Check the resulting route in PCB layout before freezing the map.
+| Package budget | ATtiny1614 initial | ATtiny1616 alternate |
+|---|---:|---:|
+| Package GPIOs, including PA0/UPDI | 12 | 18 |
+| General-purpose GPIOs after PA0/UPDI | 11 | 17 |
+| Functional allocations | 9 | 9 |
+| Spare before optional UART breakout | 2 | 8 |
+| Spare with two-pin UART breakout | 0 | 6 |
+
+The RS-485 high-side switch is shared by all external modules; individual module switching is not required. These are functional allocations only; no exact ATtiny pin assignment is frozen. The auxiliary channel requirements must fit the 1614's two pins remaining before UART. Map both packages to suit signal function, ADC/peripheral capability, safe reset behaviour, and actual wiring. Where candidate pins are functionally equivalent, prefer assignments that simplify routing and avoid unnecessary vias. Check both package routes in PCB layout before freezing the map.

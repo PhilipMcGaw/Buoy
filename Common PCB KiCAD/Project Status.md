@@ -1,6 +1,6 @@
 # Common PCB Project Status
 
-Status reviewed: 2026-12-17
+Status reviewed: 2026-12-20
 
 ## Overall status
 
@@ -8,55 +8,74 @@ The project is in **Phase 2 - Architecture and Resource Allocation**. The Phase 
 
 Phase 1 requirements and available-source review are recorded and ready for closure. No unanswered user-level requirement decisions remain. Formal closure has not yet been recorded. Three grouped Phase 2 blockers remain before approval; six grouped design/verification work items carry into Phase 3 or later. Open engineering work is assigned to the phase where it can be resolved; it does not reopen requirements the user has already specified.
 
+## Documentation map
+
+Use this file as the current status summary. The linked records below are the detailed working sources; update the relevant record when a decision or evidence changes.
+
+| Record | Purpose |
+|---|---|
+| [Phase 1 - Requirements and Source Review](Phase%201%20-%20Requirements%20and%20Source%20Review.md) | Requirements baseline, source evidence, and evidence limits. Ready for formal closure. |
+| [Phase 2 - Architecture and Resource Allocation](Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md) | Draft architecture, resource budget, interfaces, power boundaries, and Phase 2 approval blockers. |
+| [GPIO conflicts and assignments](GPIO%20conflicts%20and%20assignments.md) | Heltec revision evidence, pin conflicts, and provisional carrier GPIO map. No microSD hardware is in scope. |
+| [ATtiny1614 and ATtiny1616 Coprocessor Architecture](ATtiny1614%20and%20ATtiny1616%20Coprocessor%20Architecture.md) | Current 1614 population, future 1616 footprint option, shared processor interface, and GPIO budget. |
+| [Design notes](Design%20notes.md) | Schematic/layout conventions and implementation constraints to apply in later phases. |
+| [Input Power Discussion](Input%20Power%20Discussion.md) and [Interface Protection Discussion](Interface%20Protection%20Discussion.md) | Focused engineering rationale and open circuit-design questions. |
+| [References](References/) | Manufacturer and third-party source files, with source notes where available. |
+
+The reusable [KiCad schematic-generation prompt](KiCad%20schematic-generation%20prompt%20-%20updated.md) is a process brief. Current decisions in this status file and the detailed records take precedence over stale baseline wording in that prompt.
+
 | Phase | Status | What remains |
 |---|---|---|
 | Phase 1 - Requirements and source review | Baseline recorded; ready for closure, closure not yet recorded | No user-level requirement decisions remain. The conservative revision-safe GPIO policy is settled; the pin/net matrix is recorded; functional allocation and validation remain Phase 2 work; physical fit, clearances, and mounting holes are PCB-layout work. |
 | Phase 2 - Architecture and resource allocation | Underway; draft only | Resolve the architecture-level items below, then obtain engineering approval before freezing the resource map. |
 | Phase 3 - Circuit design | Not started | Select exact parts and design the power input, RS-485, module controls, protection, and other circuits after Phase 2 approval and after the required envelopes are known. |
-| Phase 4 - KiCad implementation | Not started | Begin after architecture and circuit choices are approved. Use the latest stable KiCad; [10.0.8](https://www.kicad.org/download/windows/) is current as of 2026-12-11. Recheck before implementation. |
+| Phase 4 - KiCad implementation | Not started | Begin after architecture and circuit choices are approved. Agree and verify the target stable KiCad version at implementation time. |
 | Phase 5 - Verification and handover | Not started | ERC, documented exceptions, library checks, and the agreed handover outputs follow implementation. |
 
-## Confirmed current baseline
+## Current decisions and baseline
 
-## Agreed ATtiny1616 interface decision — 2026-12-17
+### ATtiny co-processor component update - 2026-12-20
 
-This decision supersedes earlier UART-link, selectable-jumper, and separate-I²C-expander proposals in this document.
+Use ATtiny1614 for the initial population. Provide a separately routed, DNP ATtiny1616 SOIC footprint as a future replacement option. The two footprints are not pin-compatible and MUST NOT be populated at the same time. This supersedes the earlier 1616-only component choice while retaining the agreed interface architecture.
 
-- ESP32-S3 is the I²C controller/master; ATtiny1616 is the I²C target/slave.
-- I²C is the **only operational interface between the processors**, sharing the OLED bus on GPIO17 (SDA) and GPIO18 (SCL). The ESP32-S3 polls the 1616; no operational UART or interrupt line is required. Address, register map, polling interval, response-time requirements and recovery behaviour remain open.
-- The ATtiny1616 manages auxiliary analogue/digital I/O, addressable status LEDs, ESP32-S3 reset and Ethernet active-low reset. Ethernet CS is controlled directly by ESP32-S3 GPIO47.
-- Ethernet SPI data signals use the ESP32-S3; Ethernet CS is assigned to ESP32-S3 GPIO47 and active-low reset to an ATtiny1616 GPIO. The conservative ESP32-S3 GPIO audit remains at zero confirmed spare GPIOs.
-- The ATtiny1616 has nine functional GPIO allocations (I²C, LED data, ESP32-S3 reset, Ethernet reset, solar and bench voltage measurement, total-current measurement, and shared external RS-485 power switching). Eight remain before the optional two-pin UART breakout, or six with it. Detailed auxiliary I/O allocation is still open.
+- ESP32-S3 is the I²C controller/master; the fitted ATtiny1614 or alternate ATtiny1616 is the I²C target/slave.
+- I²C is the **only operational interface between the processors**, sharing the OLED bus on GPIO17 (SDA) and GPIO18 (SCL). The ESP32-S3 polls the fitted ATtiny target; no operational UART or interrupt line is required. Address, register map, polling interval, response-time requirements and recovery behaviour remain open.
+- The fitted ATtiny1614 manages auxiliary analogue/digital I/O, addressable status LEDs, ESP32-S3 reset and Ethernet active-low reset. The ATtiny1616 footprint is the future replacement option. Ethernet CS is controlled directly by ESP32-S3 GPIO47.
+- Ethernet SPI data signals use the ESP32-S3; Ethernet CS is assigned to ESP32-S3 GPIO47 and active-low reset to the fitted ATtiny device. The conservative ESP32-S3 GPIO audit remains at zero confirmed spare GPIOs.
+- The ATtiny1614 exposes 11 general-purpose GPIOs after reserving PA0 for UPDI. Nine are allocated to I²C, LED data, ESP32-S3 reset, Ethernet reset, solar and bench voltage measurement, total-current measurement, and shared external RS-485 power switching. The optional two-pin standalone UART uses the remaining two, leaving no spare. The ATtiny1616 alternate has 17 general-purpose GPIOs and leaves six spare with UART fitted. Exact pin allocation and auxiliary channel capacity still require verification.
+- The 14-pin SOIC 1614 and 20-pin SOIC 1616 need separate, non-overlapping footprints. Route corresponding functional nets to each option and mark their footprints mutually exclusive. Confirm board area and exact package pin mapping during Phase 2 layout-aware allocation.
 - Ethernet nRESET is active-low and MUST have an external pull-up to +3V3 to keep the module released during ESP32 reset/boot or GPIO high-impedance.
 - No microSD socket, SD interface, card-detect or SD chip-select is required. Local logging uses the Heltec module's 16 MB external flash; the provisional 30-day retention estimate is ~6.05 MB before filesystem overhead. LittleFS is the candidate filesystem, subject to partition-capacity verification.
 - The six-pin extended UPDI header from [PhilipMcGaw/UPDI-interface](https://github.com/PhilipMcGaw/UPDI-interface) remains the sole programming interface; its KiCad design is authoritative for connector footprint and pin assignment. The ESP32-S3 has no UPDI role.
-- The programming-header UART may connect directly to the ATtiny1616 UART for standalone engineering/debug access only. It is not connected to the ESP32-S3.
+- The programming-header UART may connect to the fitted ATtiny device's UART for standalone engineering/debug access only. It is not connected to the ESP32-S3.
 - The two proposed three-way UART solder jumpers are removed and MUST NOT be implemented.
 
 Check shared-bus pull-ups, capacitance, address uniqueness, reset defaults and power-up behaviour during circuit design. This decision does not freeze detailed pin assignments or circuitry.
 
+### Other confirmed directions
+
 - **Controller scope:** Heltec WiFi LoRa 32 V4 R2 and V4 R8 only; V3 is excluded from carrier support. The user confirms every V4 revision breaks out the same physical header pins, though assigned GPIO functions can vary. The carrier uses only functions proven free across V4 R2/R8 and revisions; uncertain functions are reserved.
-- **ATtiny1616 co-processor:** The ATtiny1616 is the I²C target/slave and the ESP32-S3 is the I²C controller/master. I²C on the existing OLED bus (GPIO17/18) is the only operational interface between them; the ESP32 polls the 1616. No operational UART, interrupt line, separate GPIO expander, or three-way UART solder jumpers are required. The 1616 manages auxiliary analogue/digital I/O, status LEDs, ESP32-S3 reset and active-low Ethernet reset; ESP32-S3 GPIO47 controls Ethernet chip select. microSD is removed; onboard ESP32 flash is used for local logging. Exact 1616 pins, I²C protocol, polling parameters, and reset circuitry remain to be defined. The existing six-pin extended UPDI header from [UPDI-interface](https://github.com/PhilipMcGaw/UPDI-interface) remains the sole programming interface; its KiCad design is authoritative. The header UART may provide standalone debug access only and is not connected operationally to the ESP32-S3. See [ATtiny1616 Coprocessor Architecture](ATtiny1616%20Coprocessor%20Architecture.md).
+- **ATtiny co-processor:** ATtiny1614 is the initial population; a separately routed ATtiny1616 footprint is reserved as a future replacement. Their functional boundary and sole operational I²C connection to the ESP32-S3 are recorded in [ATtiny1614 and ATtiny1616 Coprocessor Architecture](ATtiny1614%20and%20ATtiny1616%20Coprocessor%20Architecture.md). Exact pins, I²C protocol, polling parameters, and reset circuitry remain open. The six-pin extended UPDI header remains the sole programming interface; standalone UART debug is optional and is not connected operationally to the ESP32-S3.
 - **On-module OLED:** an operational status display for information such as IP address, firmware version, and date/time. It is not debug-only and should remain available during normal operation. Exact content/layout and refresh behaviour are firmware/UI details.
 - **GNSS:** supplied with the Heltec V4 through its defined underside 8-way header. The user-supplied diymore listing image shows the GNSS add-on board and cable, apparently marked Quectel L76KB-A58; the exact module SKU is not a carrier requirement. No separate carrier GNSS connector, receiver selection, or RF path is needed. GNSS adds no Phase 2 or schematic-capture decision; physical clearance belongs to PCB layout only. Firmware uses VGNSS_Ctrl GPIO34 on R2 or GPIO42 on R8; leave GPIO34 unallocated to carrier functions.
 - **USB-C:** use the port on the Heltec module for service; do not route USB data or add a USB connector on the carrier. Keep the module port physically accessible. Its VBUS may power the Heltec through the on-module path, so account for interaction with carrier 5 V injection at JP4.2.
 - **RS-485:** one two-wire Modbus RTU bus, JST connection, software-selectable 9,600/19,200/38,400/57,600/115,200 baud, with 115,200 baud as default and maximum. Onboard 120 Ohm termination is bridged by default and disabled by opening its solder jumper. Combined PCB and transducer current MUST NOT exceed 250 mA at 5 V; nominal draw is unknown.
 - **Local data logging:** Use the Heltec module's 16 MB external flash for timestamped CSV logs; retrieve logs over Wi-Fi. No microSD socket, card interface or card-detect function is required. Provisional retention target: 30 days, based on one record every ~60 s containing date/time and 30 three-digit values (~140 bytes/record, ~202 kB/day, ~6.05 MB/30 days). Confirm usable LittleFS partition capacity after firmware/OTA, NVS and filesystem allocation; 16 MB is total flash, not all available for logs. LittleFS is the candidate filesystem. Buffer writes and define power-loss recovery, retention/full-storage behaviour and Wi-Fi export in firmware design.
 - **Ethernet:** WIZnet WIZ820io (W5200) selected for development only. It is not a production selection; revisit lifecycle and replacement before production.
-- **Status LEDs:** The PCB-mounted addressable NeoPixel-compatible LEDs are the board's onboard status indication; there is no separate onboard indicator LED. The ATtiny1616 owns LED data, freeing an ESP32-S3 GPIO. The population is provisional (up to eight); confirm current consumption on the bench and reduce the count if necessary to remain within the 250 mA combined PCB/transducer maximum. Firmware must enforce a brightness cap below full output. Define the status command/register model over the agreed I²C link; no operational UART is used.
+- **Status LEDs:** The PCB-mounted addressable NeoPixel-compatible LEDs are the board's onboard status indication; there is no separate onboard indicator LED. The fitted ATtiny1614, or future ATtiny1616 replacement, owns LED data, freeing an ESP32-S3 GPIO. The population is provisional (up to eight); confirm current consumption on the bench and reduce the count if necessary to remain within the 250 mA combined PCB/transducer maximum. Firmware must enforce a brightness cap below full output. Define the status command/register model over the agreed I²C link; no operational UART is used.
 - **Power:** a shared nominal +5 V rail serves the PCB and external RS-485 devices; references to 5.2 V mean this same rail. The user prefers Schottky diode OR of bench PSU and solar into the 5 V regulator input; bench input is at least 10 V DC upstream. When neither bench nor solar is available, provide a 3.3 V-to-5 V boost path. Verify the accessible solar voltage/current range, selected 3.3 V source capability, diode/regulator ratings, and backfeed behavior during circuit design. Installed use includes Li-ion cells and solar. Gateway input is DC only, two-wire and polarity-independent, 5-24 V DC maximum before regulation. The previous 24 V AC and 48 V peak assumptions are superseded. Transient margin, ratings, and hold-up duration remain circuit-design work.
 - **Power topology check:** The user's sketch appears to power the boost from Heltec Vext. Vext is rated up to 300 mA at 3.3 V, so even an ideal boost could supply less than 200 mA at 5 V. It cannot guarantee the revised 250 mA maximum; determine battery-mode load and available source power during circuit design.
 - **Power-mode derating proposal:** The user proposes a lower software-enforced load limit whenever bench power is absent, while retaining 250 mA as the absolute combined maximum. Source mode may be inferred from the regulator-input voltage after bench/solar OR over time: steady suggests bench supply and lighting-related fluctuation suggests solar; separate branch sensing is not required. Validate this heuristic and define its safe fallback, thresholds, and hysteresis. A divider to ADC1 is a candidate, but the current GPIO map has no spare common ADC1 pin and ESP32-S3 ADC2 is unsuitable with Wi-Fi active. The non-bench limit and loads firmware can control or measure remain open; a capable power path and hardware protection are still required.
 - **Mechanical and assembly limits:** maximum 100 mm by 100 mm outline, two-layer FR-4 with HASL finish and 1 oz copper; mounting-hole positions TBD. Passive components 0805 or larger, ICs SOIC, and other components at least 1.27 mm pitch.
 - **Development environment:** -10 C to +50 C ambient and conformal coating. Detailed enclosure, ingress, vibration, and other environmental qualification requirements are deferred.
 
-See [Phase 1](Phase%201%20-%20Requirements%20and%20Source%20Review.md) for the full requirements and evidence, [Phase 2](Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md) for the proposal, [GPIO conflicts and assignments](GPIO%20conflicts%20and%20assignments.md) for the pin evidence and candidate map, and [ATtiny1616 Coprocessor Architecture](ATtiny1616%20Coprocessor%20Architecture.md) for the agreed I²C co-processor interface and independent UPDI/debug arrangement.
+See [Phase 1](Phase%201%20-%20Requirements%20and%20Source%20Review.md) for the full requirements and evidence, [Phase 2](Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md) for the proposal, [GPIO conflicts and assignments](GPIO%20conflicts%20and%20assignments.md) for the pin evidence and candidate map, and [ATtiny1614 and ATtiny1616 Coprocessor Architecture](ATtiny1614%20and%20ATtiny1616%20Coprocessor%20Architecture.md) for the shared interface and future footprint provision.
 
 ## Open before Phase 2 approval
 
-1. Allocate and verify an ATtiny1616 GPIO for Ethernet active-low reset alongside auxiliary I/O; Ethernet CS is assigned to ESP32-S3 GPIO47. GPIO17/18 remain the shared OLED/ATtiny1616 I²C bus.
-2. Finalise WIZ820io control wiring and driver mode. WIZnet specifies PWDN low for normal operation and nRESET active low for at least 2 µs, followed by at least 150 ms after release before use. Its interrupt registers can be read over SPI, so nINT polling can avoid a dedicated GPIO if the chosen driver supports polling. Verify the ATtiny1616 control pins, safe reset defaults and external pull-up.
-3. Define the ATtiny1616 I²C register interface, polling interval, response-time requirements, and timeout/recovery behaviour. Allocate 1616 pins for LED data, auxiliary I/O, ESP32-S3 reset and Ethernet reset; Ethernet CS is assigned to ESP32-S3 GPIO47. Verify safe reset defaults and power sequencing.
+1. Allocate and verify ATtiny1614 GPIOs for all nine functional assignments and confirm auxiliary-I/O requirements fit. Keep the ATtiny1616 alternate footprint routed to equivalent functions; Ethernet CS remains ESP32-S3 GPIO47.
+2. Finalise WIZ820io control wiring and driver mode. WIZnet specifies PWDN low for normal operation and nRESET active low for at least 2 µs, followed by at least 150 ms after release before use. Its interrupt registers can be read over SPI, so nINT polling can avoid a dedicated GPIO if the chosen driver supports polling. Verify safe reset defaults and external pull-up for both ATtiny package options.
+3. Define the ATtiny I²C register interface, polling interval, response-time requirements, and timeout/recovery behaviour. Verify corresponding package pin mappings, safe reset defaults, and power sequencing for both footprints.
 
 ## Carry into Phase 3 or later
 
@@ -64,13 +83,13 @@ See [Phase 1](Phase%201%20-%20Requirements%20and%20Source%20Review.md) for the f
 - Complete the input conditioning and wide-input regulation design, including polarity protection, hold-up, transient protection, voltage derating, thermal limits, and source interaction. Provide a 3.3 V-to-5 V boost path for operation without bench power; determine the non-bench load limit and source-mode detection/firmware response, verify the chosen 3.3 V line can support controllable and fixed loads, and prevent backfeed from other 5 V sources. The 250 mA at 5 V cap remains the absolute combined maximum. No regulator or protection component is selected.
 - Confirm usable flash partition capacity for the 30-day log target, filesystem support, write buffering, power-loss recovery, storage-full/retention policy and Wi-Fi export behaviour.
 - Verify WIZ820io power/control requirements and development firmware-stack compatibility; do not treat its development selection as a production choice.
-- Confirm the addressable status-LED population and current budget on the bench. Reduce the number of LEDs if necessary to remain within the combined 250 mA maximum; measure prototype current at the maximum allowed brightness pattern. The ATtiny1616 is the proposed LED controller; status commands use the agreed I²C link, with register details still to be defined.
+- Confirm the addressable status-LED population and current budget on the bench. Reduce the number of LEDs if necessary to remain within the combined 250 mA maximum; measure prototype current at the maximum allowed brightness pattern. The fitted ATtiny1614 is the initial LED controller; status commands use the agreed I²C link, with register details still to be defined.
 - Define detailed component ratings, protection behaviour, manufacturing rules, and physical layout constraints before schematic and PCB release.
 
 ## Deferred from the initial design
 
-CAN and bridge loads/stages are intentionally deferred. Auxiliary analogue/digital field I/O is managed by the ATtiny1616; detailed channel requirements and circuits remain to be defined. They are not unresolved Phase 2 features and must not receive GPIO allocations or circuit designs unless reopened by the user.
+CAN and bridge loads/stages are intentionally deferred. Auxiliary analogue/digital field I/O is managed by the fitted ATtiny1614, with the ATtiny1616 as a future replacement option. Detailed channel requirements and circuits remain to be defined and must fit the initial device's GPIO budget before the map is frozen.
 
-## ATtiny1616 resource allocation update — 2026-12-17
+## ATtiny package resource allocation update - 2026-12-20
 
-The ATtiny1616 has nine functional GPIO allocations: I²C (2), addressable LED data (1), ESP32-S3 reset (1), Ethernet active-low reset (1), solar input voltage sensing (1), bench PSU input voltage sensing (1), total-current sensing (1), and one shared high-side switch controlling the +5 V supply to all external RS-485 modules (1). The shared switch must default OFF during ATtiny1616 reset/start-up. With 17 general-purpose GPIOs after PA0/UPDI reservation, eight remain before the optional two-pin standalone UART breakout, or six with it. These are functional counts only; exact package-pin assignments remain open. Select pins based on function, peripheral/ADC capability, safe reset behaviour, and actual wiring; where pins are equivalent, prefer those that simplify routing and avoid unnecessary vias. Verify the map in PCB layout before freezing it. The ESP32-S3 still has zero confirmed spare GPIOs; Ethernet CS remains GPIO47.
+Both SOIC variants include ports PA0-PA7 and PB0-PB3; the 1616 adds PB4, PB5, and PC0-PC3. Package pin numbers differ. The 14-pin ATtiny1614 provides 12 package GPIO pins including PA0/UPDI, leaving 11 general-purpose GPIOs. The 20-pin ATtiny1616 provides 18 including PA0/UPDI, leaving 17. The nine functional allocations therefore leave two pins on the 1614; the optional two-pin UART breakout uses that remaining capacity. The 1616 option leaves eight pins before or six after the UART breakout. Confirm ADC and peripheral multiplexing, reset-safe states, the six-pin UPDI/debug header wiring, and footprint spacing for both variants before freezing the design.

@@ -1,0 +1,63 @@
+# ATtiny1614 and ATtiny1616 Coprocessor Architecture
+
+Last reviewed: 2026-12-20
+
+## Component choice and replacement provision
+
+Use ATtiny1614 in the initial population. Provide a separately routed ATtiny1616 SOIC footprint as a future replacement option. Fit only one device: the 14-pin SOIC ATtiny1614 and 20-pin SOIC ATtiny1616 are not footprint-compatible. Mark the alternate footprint DNP and make the mutual-exclusion rule explicit in the schematic, PCB notes, and assembly information.
+
+The ATtiny1614 has 12 GPIO-capable package pins, including PA0/UPDI, leaving 11 general-purpose GPIOs. The ATtiny1616 has 18 GPIO-capable package pins including PA0/UPDI, leaving 17. The current functional allocation uses nine GPIOs. The initial 1614 therefore has two GPIOs left, which the optional standalone UART breakout would consume. The 1616 replacement would leave eight GPIOs before UART or six with it. Auxiliary I/O channel requirements are not yet defined, so confirm that they fit the 1614 budget before freezing the architecture.
+
+Both SOIC variants include ports PA0-PA7 and PB0-PB3; the 1616 adds PB4, PB5, and PC0-PC3. Shared port names do not mean shared package pin numbers. Check the package-specific multiplexed functions against the [Microchip ATtiny1614/1616/1617 datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/ATtiny1614-16-17-DataSheet-DS40002204A.pdf) before mapping I²C, UART, ADC, reset, and control signals.
+
+Route the same functional nets to the corresponding named pins on both separate footprints. Verify the package pin map and peripheral multiplexing for each part. Do not infer pin-number equivalence from the common device family. Confirm the extra footprint's board area, routing, solder access, UPDI/debug header wiring, safe states, and unpowered behaviour. The alternate is a future replacement provision, not permission to populate both devices.
+
+## Processor relationship
+
+- The ESP32-S3 remains the main application processor on the Heltec module.
+- The fitted ATtiny1614 is the carrier-board I/O co-processor; the ATtiny1616 is the planned alternate.
+- Their only operational connection is I²C. The ESP32-S3 is controller/master and polls the ATtiny target/slave on GPIO17/SDA and GPIO18/SCL, shared with the OLED.
+- No operational UART or interrupt line connects the processors. The optional ATtiny UART is standalone engineering/debug access only.
+- The co-processor manages auxiliary analogue/digital I/O, addressable status LEDs, ESP32-S3 reset, WIZ820io active-low reset, solar and bench-input voltage measurement, total-current measurement, and one shared +5 V high-side switch for all external RS-485 modules.
+- The shared external RS-485 supply switch MUST default OFF during reset/start-up or while its control output is high-impedance.
+- Ethernet SPI data uses the ESP32-S3. Ethernet CS is ESP32-S3 GPIO47. The co-processor controls active-low Ethernet reset. GPIO17/18 remain the shared OLED/I²C bus.
+- Exact ATtiny pins, auxiliary channel count/ranges, I²C address and protocol, polling behaviour, reset circuitry, and detailed electrical protection remain open.
+
+## Programming and debug connector
+
+The existing six-pin extended UPDI header from [PhilipMcGaw/UPDI-interface](https://github.com/PhilipMcGaw/UPDI-interface) is the sole programming interface for either ATtiny option. That repository's KiCad schematic and PCB are authoritative for the connector footprint and pin assignment. Do not substitute a generic UPDI pinout or add an ESP32-controlled UPDI path or source-selection circuit.
+
+The programming-header UART may connect to the fitted ATtiny's UART for standalone engineering access. It is not an ESP32 communications path. Check the existing header's UART wiring against the selected ATtiny package pin map before routing both footprints. Do not implement the withdrawn three-way UART solder jumpers. The referenced UPDI design does not provide high-voltage UPDI activation; do not claim recovery capability beyond that hardware.
+
+## Electrical and implementation constraints
+
+- Power the fitted device from the nominal +3V3 logic rail. Verify tolerance, power sequencing, and unpowered-I/O behaviour.
+- Keep the ESP32-S3 and Ethernet controller in their released states through reset and power-up. Active-low Ethernet nRESET requires an external pull-up to +3V3.
+- Check I²C pull-ups, bus capacitance, address uniqueness, and sharing with the OLED.
+- Preserve safe reset defaults for measurement and switch outputs. Keep the external RS-485 supply switch off until deliberately enabled.
+- Add a schematic note stating the ATtiny supply is +3V3 and any UART debug I/O is 3.3 V logic. Mark the populated device position "3V3 ONLY" on the PCB.
+- Keep the two ATtiny footprints clearly marked as mutually exclusive. Identify which footprint is populated and which is DNP in assembly outputs.
+- Add accessible test points for useful ATtiny UART signals and ground where practical, without adding long stubs to fast signal paths.
+
+## Firmware and communications
+
+The ESP32-S3 polls the ATtiny over the shared I²C link. Define the I²C address, register map, command/data ownership, polling interval, response-time requirements, timeout/recovery behaviour, and error reporting during firmware design. Do not invent values before they are agreed. The ATtiny handles local analogue acquisition, digital I/O, and LED updates between I²C transactions.
+
+## GPIO resource summary
+
+| Resource | ATtiny1614 initial | ATtiny1616 alternate |
+|---|---:|---:|
+| Package GPIO pins including PA0/UPDI | 12 | 18 |
+| General-purpose GPIO after PA0/UPDI | 11 | 17 |
+| Functional allocations | 9 | 9 |
+| Remaining before optional UART breakout | 2 | 8 |
+| Remaining with two-pin UART breakout | 0 | 6 |
+
+These are functional counts, not a pin map. Confirm ADC/peripheral multiplexing and safe reset behaviour, then select pins that suit the actual schematic and routing. Preserve the current conservative ESP32-S3 audit of zero confirmed spare GPIOs; GPIO33/37 remain reserved or unresolved.
+
+## Related records
+
+- [Project Status](Project%20Status.md)
+- [Phase 2 - Architecture and Resource Allocation](Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md)
+- [GPIO conflicts and assignments](GPIO%20conflicts%20and%20assignments.md)
+- [Design notes](Design%20notes.md)
