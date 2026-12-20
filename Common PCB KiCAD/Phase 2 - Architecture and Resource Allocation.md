@@ -20,7 +20,7 @@ Provide both ATtiny1614 SOIC-14 and ATtiny1616 SOIC-20 as separate, routed, mutu
 - Ethernet-controller chip select is assigned to ESP32-S3 GPIO47; active-low reset is assigned to an ATtiny1614/1616 GPIO, with its exact pin subject to detailed mapping. No microSD chip select is required; onboard ESP32 flash is the selected logging medium. There is no separate GPIO-expander IC.
 - The ATtiny1614/1616 manages auxiliary analogue/digital I/O, addressable status LEDs, ESP32-S3 reset, and WIZ820io active-low reset. The ESP32-S3 controls Ethernet chip select on GPIO47.
 - The six-pin extended UPDI header from [PhilipMcGaw/UPDI-interface](https://github.com/PhilipMcGaw/UPDI-interface) remains the sole programming interface; its KiCad design is authoritative for connector footprint and pin assignment. The ESP32-S3 has no UPDI role.
-- The ATtiny1614/1616 UART is currently to be broken out to the extended programming/debug header for standalone engineering access. This is a present design provision and may be changed in a later revision. It is not connected to the ESP32-S3.
+- The ATtiny1616 UART on PB2/PB3 is to be broken out to the extended programming/debug header and RJ45 for standalone engineering access. The ATtiny1614 UART is unused; PB2/PB3 remain two spare GPIOs in that population. Neither UART is an operational ESP32-S3 link.
 - The two proposed three-way UART solder jumpers are removed and MUST NOT be implemented.
 
 Check shared-bus pull-ups, capacitance, address uniqueness, and power-up behaviour during circuit design. Reset circuitry must default the ESP32-S3 and Ethernet controller to released states. This decision does not freeze detailed pin assignments or circuitry.
