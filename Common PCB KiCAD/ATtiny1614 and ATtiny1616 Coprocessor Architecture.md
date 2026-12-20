@@ -55,6 +55,21 @@ The ESP32-S3 polls the ATtiny over the shared I²C link. Define the I²C address
 
 These are functional counts, not a pin map. Confirm ADC/peripheral multiplexing and safe reset behaviour, then select pins that suit the actual schematic and routing. Preserve the current conservative ESP32-S3 audit of zero confirmed spare GPIOs; GPIO33/37 remain reserved or unresolved.
 
+
+
+## Shared firmware source for ATtiny1614 and ATtiny1616 - 2026-12-20
+
+Maintain **one shared firmware source file/codebase** for both ATtiny1614 and ATtiny1616 targets. Do not create separate per-device firmware projects or duplicate application logic. Select the target device through the Arduino IDE/megaTinyCore build configuration and use compile-time target selection and conditional compilation only where the hardware genuinely differs.
+
+- Use port-based pin identifiers such as `PIN_PA4`, `PIN_PB0`, and `PIN_PC0` in shared code. Do not use variant-dependent Arduino digital pin numbers as the common pin abstraction.
+- Keep application logic, I²C target behaviour, diagnostics, monitoring, reset control, LED control, and external +5 V switching common wherever the hardware permits.
+- Isolate device-specific facilities behind compile-time conditions. In particular, ADC1 and the additional PB4/PB5/PC0-PC3 resources are ATtiny1616-only; the standalone engineering UART is connected only on the 1616. The 1614 does not use its UART.
+- Preserve the common I²C connection on PA1/PA2, using the required alternate TWI0 pin-swap configuration in megaTinyCore. Do not accidentally use the core's default PB1/PB0 Wire route.
+- Make unsupported target-specific features unavailable at compile time, and verify the actual megaTinyCore target-identification macros and peripheral APIs against the installed core before implementing them. Do not guess macro names.
+- Keep the two package-specific PCB footprints and their mutually exclusive population arrangement distinct from the firmware model: both hardware variants build from the same source, with the selected target configured at compile time.
+
+This is a firm firmware architecture requirement. It does not close the remaining Phase 2 electrical/resource approval gates or authorise detailed schematic capture.
+
 ## Related records
 
 - [Project Status](Project%20Status.md)
