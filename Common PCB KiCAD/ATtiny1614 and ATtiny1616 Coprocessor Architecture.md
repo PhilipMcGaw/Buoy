@@ -15,7 +15,7 @@ Route the same functional nets to the corresponding named pins on both separate 
 ## Processor relationship
 
 - The ESP32-S3 remains the main application processor on the Heltec module.
-- The fitted ATtiny1614 is the carrier-board I/O co-processor; the ATtiny1616 is the planned alternate.
+- The fitted ATtiny1614 or ATtiny1616 is the carrier-board I/O co-processor.
 - Their only operational connection is I²C. The ESP32-S3 is controller/master and polls the ATtiny target/slave on GPIO17/SDA and GPIO18/SCL, shared with the OLED.
 - No operational UART or interrupt line connects the processors. The optional ATtiny UART is standalone engineering/debug access only.
 - The co-processor manages auxiliary analogue/digital I/O, addressable status LEDs, ESP32-S3 reset, WIZ820io active-low reset, solar and bench-input voltage measurement, total-current measurement, and one shared +5 V high-side switch for all external RS-485 modules.
@@ -63,7 +63,7 @@ Maintain **one shared firmware source file/codebase** for both ATtiny1614 and AT
 
 - Use port-based pin identifiers such as `PIN_PA4`, `PIN_PB0`, and `PIN_PC0` in shared code. Do not use variant-dependent Arduino digital pin numbers as the common pin abstraction.
 - Keep application logic, I²C target behaviour, diagnostics, monitoring, reset control, LED control, and external +5 V switching common wherever the hardware permits.
-- Isolate device-specific facilities behind compile-time conditions. In particular, ADC1 and the additional PB4/PB5/PC0-PC3 resources are ATtiny1616-only; the standalone engineering UART is connected only on the 1616. The 1614 does not use its UART.
+- Isolate device-specific facilities behind compile-time conditions. In particular, additional PB4/PB5/PC0-PC3 GPIO resources and ADC1 channels AIN6-AIN9 on PC0-PC3 are ATtiny1616-only; ADC1 itself is present on both devices, with AIN0-AIN3 on PA4-PA7 common to both; the standalone engineering UART is connected only on the 1616. The 1614 does not use its UART.
 - Preserve the common I²C connection on PA1/PA2, using the required alternate TWI0 pin-swap configuration in megaTinyCore. Do not accidentally use the core's default PB1/PB0 Wire route.
 - Make unsupported target-specific features unavailable at compile time, and verify the actual megaTinyCore target-identification macros and peripheral APIs against the installed core before implementing them. Do not guess macro names.
 - Keep the two package-specific PCB footprints and their mutually exclusive population arrangement distinct from the firmware model: both hardware variants build from the same source, with the selected target configured at compile time.
@@ -108,4 +108,4 @@ The working ATtiny1614/1616 port allocation, including megaTinyCore digital numb
 
 Use port-based identifiers such as `PIN_PA4` in shared firmware. Bare Arduino digital numbers differ between the `txy4` and `txy6` variants. The I²C assignment PA1/PA2 requires the alternate TWI0 pin-swap route in megaTinyCore; the default Wire pins PB1/PB0 are not the selected bus pins. USART0 uses its default PB2/PB3 route for standalone engineering/debug access on the 1616 only.
 
-The allocation remains subject to the outstanding Phase 2 approval gates and electrical checks. Do not treat this documentation as authorisation to begin detailed schematic capture.
+The logical functional allocation is checked, but exact port-pin assignments remain provisional until preliminary board placement/routing has been used to evaluate routing-driven pin swaps. Do not freeze the map before that review. The current nine shared functions fit both devices; the ATtiny1614 has only two GPIOs remaining for any additional auxiliary I/O requirements.
