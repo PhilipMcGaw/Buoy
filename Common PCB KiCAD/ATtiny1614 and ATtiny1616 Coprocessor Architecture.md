@@ -86,3 +86,11 @@ The engineering 8P8C/RJ45 connector is additional to the existing JST RS-485 fie
 Both the six-pin header and RJ45 expose UPDI. The RJ45 is labelled **ENGINEERING - NOT ETHERNET**; it has no Ethernet magnetics or PoE and is not connected to the WIZ820io. The engineering cable is expected to be no longer than 300 mm. Keep UPDI routing short, provide a nearby ground return, and review cable capacitance and loading. The JST and RJ45 connectors are parallel access points to the same RS-485 bus, not independent channels. Review stubs, termination and topology. The +VSW_OUT implementation, back-power protection and connector current budget remain circuit-design items.
 
 This documentation update does not authorise detailed schematic implementation: Phase 2 approval gates remain in force.
+
+## Accepted working port and Arduino pin allocation — 2026-12-20
+
+The working ATtiny1614/1616 port allocation, including megaTinyCore digital numbers, analogue aliases, ADC0/ADC1 channels, package pin numbers, and peripheral-mux constraints, is documented in [GPIO conflicts and assignments](GPIO%20conflicts%20and%20assignments.md#attiny1614--attiny1616-port-arduino-and-adc-pin-map--2026-12-20). That table is the detailed pin-map reference and supersedes earlier statements in this document that all exact ATtiny pin assignments remain TBD.
+
+Use port-based identifiers such as `PIN_PA4` in shared firmware. Bare Arduino digital numbers differ between the `txy4` and `txy6` variants. The I²C assignment PA1/PA2 requires the alternate TWI0 pin-swap route in megaTinyCore; the default Wire pins PB1/PB0 are not the selected bus pins. USART0 uses its default PB2/PB3 route for standalone engineering/debug access on the 1616 only.
+
+The allocation remains subject to the outstanding Phase 2 approval gates and electrical checks. Do not treat this documentation as authorisation to begin detailed schematic capture.
