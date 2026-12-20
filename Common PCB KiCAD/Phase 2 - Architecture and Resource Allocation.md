@@ -8,15 +8,15 @@ Status: draft proposal for engineering review. No interface, GPIO mapping, power
 Firmware architecture requirement: the ATtiny1614 and ATtiny1616 shall use one shared firmware source file/codebase, with the target selected at compile time and conditional compilation limited to genuine hardware differences. Use port-based pin identifiers (for example, `PIN_PA4`) in shared code. Keep common application behaviour shared; guard 1616-only ADC1, extra GPIO and engineering UART functionality at compile time. The I²C bus remains on PA1/PA2 using megaTinyCore's alternate TWI0 pin route. Verify the installed core's target macros and APIs rather than guessing. See [ATtiny1614 and ATtiny1616 Coprocessor Architecture](ATtiny1614%20and%20ATtiny1616%20Coprocessor%20Architecture.md).
 
 
-## ATtiny1614 initial population and ATtiny1616 replacement provision - 2026-12-20
+## ATtiny1614 and ATtiny1616 mutually exclusive population options - 2026-12-20
 
 This decision supersedes earlier UART-link, selectable-jumper, and separate-I²C-expander proposals in this document.
 
-Use ATtiny1614 for the initial population. Provide a separate, routed, DNP ATtiny1616 SOIC footprint as a future replacement option. The 14-pin and 20-pin packages are not pin-compatible; populate only one. Route equivalent functional nets to the corresponding package pins and verify board area and pin multiplexing for both.
+Provide both ATtiny1614 SOIC-14 and ATtiny1616 SOIC-20 as separate, routed, mutually exclusive population options. The actual fitted device is an assembly choice and has not yet been specified. The packages are not pin-compatible; populate only one. Route equivalent functional nets to corresponding port signals and verify package pin mapping and peripheral multiplexing for both.
 
 - ESP32-S3 is the I²C controller/master; ATtiny1614/1616 is the I²C target/slave.
 - I²C is the **only operational interface between the processors**, sharing the OLED bus on GPIO17 (SDA) and GPIO18 (SCL). No additional ESP32 GPIO is needed for the processor link.
-- No operational UART or interrupt line is required. The ESP32-S3 polls the 1616; polling interval, response-time requirements, I²C address, register map, and protocol remain open.
+- No operational UART or interrupt line is required. The ESP32-S3 polls the fitted ATtiny target; polling interval, response-time requirements, I²C address, register map, and protocol remain open.
 - Ethernet-controller chip select is assigned to ESP32-S3 GPIO47; active-low reset is assigned to an ATtiny1614/1616 GPIO, with its exact pin subject to detailed mapping. No microSD chip select is required; onboard ESP32 flash is the selected logging medium. There is no separate GPIO-expander IC.
 - The ATtiny1614/1616 manages auxiliary analogue/digital I/O, addressable status LEDs, ESP32-S3 reset, and WIZ820io active-low reset. The ESP32-S3 controls Ethernet chip select on GPIO47.
 - The six-pin extended UPDI header from [PhilipMcGaw/UPDI-interface](https://github.com/PhilipMcGaw/UPDI-interface) remains the sole programming interface; its KiCad design is authoritative for connector footprint and pin assignment. The ESP32-S3 has no UPDI role.
