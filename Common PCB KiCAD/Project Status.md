@@ -93,3 +93,28 @@ CAN and bridge loads/stages are intentionally deferred. Auxiliary analogue/digit
 ## ATtiny package resource allocation update - 2026-12-20
 
 Both SOIC variants include ports PA0-PA7 and PB0-PB3; the 1616 adds PB4, PB5, and PC0-PC3. Package pin numbers differ. The 14-pin ATtiny1614 provides 12 package GPIO pins including PA0/UPDI, leaving 11 general-purpose GPIOs. The 20-pin ATtiny1616 provides 18 including PA0/UPDI, leaving 17. The nine functional allocations therefore leave two pins on the 1614; the optional two-pin UART breakout uses that remaining capacity. The 1616 option leaves eight pins before or six after the UART breakout. Confirm ADC and peripheral multiplexing, reset-safe states, the six-pin UPDI/debug header wiring, and footprint spacing for both variants before freezing the design.
+
+## ATtiny population and engineering connector clarification - 2026-12-20
+
+This clarification supersedes earlier statements that the ATtiny1616 is only a future replacement, that RJ45 pins 7/8 are always NC, or that UPDI is available only at the six-pin header.
+
+Show both ATtiny1614 and ATtiny1616 on the Common PCB schematic. Use separate package-specific footprints and routing because their packages and pin numbering differ. They are mutually exclusive: populate one device and mark the other DNP in the schematic, BOM and assembly outputs. The selected population is a build/assembly choice and is not yet specified.
+
+The ESP32-S3 and fitted ATtiny communicate operationally over I²C only (GPIO17/SDA and GPIO18/SCL, shared with the OLED). UART is not an operational processor link. The ATtiny1614 UART is not used. The ATtiny1616 UART TX/RX is retained for standalone engineering debug and must be routed to both the six-pin extended engineering header and RJ45 pins 7/8. Thus RJ45 pins 7/8 are NC for the 1614 population and UART TX/RX for the 1616 population.
+
+The engineering 8P8C/RJ45 connector is additional to the existing JST RS-485 field connector. Its established cable pinout is:
+
+| Pin | Signal |
+|---:|---|
+| 1 | UPDI |
+| 2 | GND |
+| 3 | RS-485 A |
+| 4 | GND |
+| 5 | +VSW_OUT |
+| 6 | RS-485 B |
+| 7 | UART TX (1616 population only; NC for 1614) |
+| 8 | UART RX (1616 population only; NC for 1614) |
+
+Both the six-pin header and RJ45 expose UPDI. The RJ45 is labelled **ENGINEERING - NOT ETHERNET**; it has no Ethernet magnetics or PoE and is not connected to the WIZ820io. The engineering cable is expected to be no longer than 300 mm. Keep UPDI routing short, provide a nearby ground return, and review cable capacitance and loading. The JST and RJ45 connectors are parallel access points to the same RS-485 bus, not independent channels. Review stubs, termination and topology. The +VSW_OUT implementation, back-power protection and connector current budget remain circuit-design items.
+
+This documentation update does not authorise detailed schematic implementation: Phase 2 approval gates remain in force.
