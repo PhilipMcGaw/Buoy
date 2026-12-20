@@ -229,15 +229,15 @@ The user selected this module for the development iteration until development is
 | Bench PSU input voltage measurement | 1 | New functional assignment; ADC-capable pin TBD |
 | Total current measurement | 1 | New functional assignment; ADC-capable pin TBD; sensing point/circuit TBD |
 | Shared external RS-485 +5 V high-side switch control | 1 | New functional assignment; exact pin TBD; default OFF at reset/start-up |
-| **Total assigned** | **9** | **Package-specific remaining capacity is listed below** |
+| **Total assigned, including provisional address strap** | **10** | **PB2 is dual-used as 1616 UART TX after strap sampling** |
 
 | Package budget | ATtiny1614 initial | ATtiny1616 alternate |
 |---|---:|---:|
 | Package GPIOs, including PA0/UPDI | 12 | 18 |
 | General-purpose GPIOs after PA0/UPDI | 11 | 17 |
-| Functional allocations | 9 | 9 |
-| Spare before optional UART breakout | 2 | 8 |
-| Spare with two-pin UART breakout | 0 | 6 |
+| Functional allocations, including address strap | 10 | 10 |
+| Spare before optional UART RX breakout | 1 | 7 |
+| Spare with 1616 engineering UART TX/RX | 1 | 6 |
 
 The RS-485 high-side switch is shared by all external modules; individual module switching is not required. These are functional allocations only; no exact ATtiny pin assignment is frozen. The auxiliary channel requirements must fit the 1614's two pins remaining before UART. Map both packages to suit signal function, ADC/peripheral capability, safe reset behaviour, and actual wiring. Where candidate pins are functionally equivalent, prefer assignments that simplify routing and avoid unnecessary vias. Check both package routes in PCB layout before freezing the map.
 
