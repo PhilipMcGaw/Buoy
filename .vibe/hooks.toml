@@ -1,0 +1,5 @@
+[[hooks]]
+name = "load-agent-rules"
+type = "session_start"
+match = "startup"
+command = "jq -Rs '{hook_specific_output: {additional_context: .}}' .agents/AGENTS.md"
