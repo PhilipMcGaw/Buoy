@@ -284,7 +284,7 @@ The Arduino mappings below are transcribed from the megaTinyCore `txy4` and `txy
 | PA7 | D3 | A7 | AIN7 | AIN3 | 5 | 5 | Addressable status LED data |
 | PB0 | D7 (txy4) / D9 (txy6) | A11 | AIN11 | — | 9 | 11 | Ethernet active-low nRESET |
 | PB1 | D6 (txy4) / D8 (txy6) | A10 | AIN10 | — | 8 | 10 | Shared external +5 V switch enable |
-| PB2 | D5 (txy4) / D7 (txy6) | — | — | — | 7 | 9 | UART TX; standalone engineering/debug only on 1616 |
+| PB2 | D5 (txy4) / D7 (txy6) | — | — | — | 7 | 9 | **Provisional I²C address strap** on both variants; sample at boot before enabling USART0, then reuse as engineering UART TX on 1616. Fit a 10 kΩ series resistor in the strap path to limit contention. |
 | PB3 | D4 (txy4) / D6 (txy6) | — | — | — | 6 | 8 | UART RX; standalone engineering/debug only on 1616 |
 | PB4 | Not present | A9 (txy6) | AIN9 | — | — | 7 | Spare — 1616 only |
 | PB5 | Not present | A8 (txy6) | AIN8 | — | — | 6 | Spare — 1616 only |
@@ -296,6 +296,7 @@ The Arduino mappings below are transcribed from the megaTinyCore `txy4` and `txy
 ### Arduino and ADC interpretation
 
 - `PIN_PA4`, `PIN_PB0`, etc. are the preferred source-level identifiers for shared firmware. They name the physical port signal and remain consistent between the two package variants.
+- **Provisional I²C address strap:** use PB2 as a one-bit address input on both variants. A two-position selector connects PB2 through a 10 kΩ series resistor to GND (choice 0) or +3V3 (choice 1). Sample PB2 early at startup and cache the result before enabling USART0 or the I²C target. On the 1616, PB2 is subsequently reused as USART0 TX; the series resistor limits contention if UART TX drives opposite to the selected rail. PB3 remains USART0 RX. On the 1614, PB2 remains a normal GPIO input. Validate UART logic levels and current during circuit review. This is a provisional dual-use allocation, not a frozen pin assignment.
 - The Arduino digital numbers are variant-specific. For example, PA0 is D11 on the `txy4` variant and D17 on `txy6`; PB0 is D7 on `txy4` and D9 on `txy6`. Do not use bare digital numbers in shared code.
 - The Arduino analogue aliases identify pins for Arduino analogue APIs. On the 1614, A8 and A9 do not exist because PB5 and PB4 are not present. On the 1616, A8/A9 map to PB5/PB4 and A12–A15 map to PC0–PC3.
 - Both devices contain ADC0 and ADC1. The ATtiny1614 exposes ADC1 channels AIN0–AIN3 on PA4–PA7; the ATtiny1616 adds ADC1 channels AIN6–AIN9 on PC0–PC3. PB5 and PB4 are ADC0 channels AIN8 and AIN9 respectively, not ADC1 inputs. The current three measurements deliberately use ADC0 AIN4/AIN5/AIN6 on PA4/PA5/PA6, which are common to both devices.
