@@ -1,5 +1,9 @@
 # Common PCB KiCAD - Project memories
 
+## Engineering diagram convention - 2026-12-20
+
+The user agreed that Mermaid and other text-based diagrams should be added to the Buoy documentation where they improve clarity or illustrate a useful example. Apply the project-specific diagram rules in [Common PCB KiCAD project rules](Common%20PCB%20KiCAD.md). Use Mermaid for functional architecture, interfaces, process flow, interactions and state transitions; keep diagrams focused and explicitly provisional where the underlying design is not approved. Tables remain preferable for exact pinouts and ratings, and KiCad schematics remain authoritative for electrical connectivity. The repository README now includes a lifecycle diagram and a concise diagramming convention; the Phase 2 architecture diagram was checked and corrected for valid Mermaid syntax.
+
 ## ATtiny population and engineering connector clarification - 2026-12-20
 
 This clarification supersedes earlier statements that the ATtiny1616 is only a future replacement, that RJ45 pins 7/8 are always NC, or that UPDI is available only at the six-pin header.
