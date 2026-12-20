@@ -34,13 +34,17 @@ The reusable [KiCad schematic-generation prompt](KiCad%20schematic-generation%20
 
 ## Current decisions and baseline
 
+### Shared ATtiny firmware source - 2026-12-20
+
+Both ATtiny1614 and ATtiny1616 must be supported by one shared firmware source file/codebase. The build target is selected at compile time; conditional compilation is limited to real hardware differences. Use port-based identifiers such as `PIN_PA4`, keep common application behaviour shared, and guard 1616-only ADC1, extra GPIO and engineering UART features. PA1/PA2 I²C requires megaTinyCore's alternate TWI0 route. Verify target macros and APIs against the installed core before implementation. See [ATtiny coprocessor architecture](ATtiny1614%20and%20ATtiny1616%20Coprocessor%20Architecture.md).
+
 ### ATtiny co-processor component update - 2026-12-20
 
 Use ATtiny1614 for the initial population. Provide a separately routed, DNP ATtiny1616 SOIC footprint as a future replacement option. The two footprints are not pin-compatible and MUST NOT be populated at the same time. This supersedes the earlier 1616-only component choice while retaining the agreed interface architecture.
 
 - ESP32-S3 is the I²C controller/master; the fitted ATtiny1614 or alternate ATtiny1616 is the I²C target/slave.
 - I²C is the **only operational interface between the processors**, sharing the OLED bus on GPIO17 (SDA) and GPIO18 (SCL). The ESP32-S3 polls the fitted ATtiny target; no operational UART or interrupt line is required. Address, register map, polling interval, response-time requirements and recovery behaviour remain open.
-- The fitted ATtiny1614 manages auxiliary analogue/digital I/O, addressable status LEDs, ESP32-S3 reset and Ethernet active-low reset. The ATtiny1616 footprint is the future replacement option. Ethernet CS is controlled directly by ESP32-S3 GPIO47.
+- The fitted ATtiny1614 or ATtiny1616 manages auxiliary analogue/digital I/O, addressable status LEDs, ESP32-S3 reset, Ethernet active-low reset, voltage/current monitoring, and shared external RS-485 power switching. The two devices are mutually exclusive population options; the actual fitted population is an assembly choice and has not yet been specified. Ethernet CS is controlled directly by ESP32-S3 GPIO47.
 - Ethernet SPI data signals use the ESP32-S3; Ethernet CS is assigned to ESP32-S3 GPIO47 and active-low reset to the fitted ATtiny device. The conservative ESP32-S3 GPIO audit remains at zero confirmed spare GPIOs.
 - The ATtiny1614 exposes 11 general-purpose GPIOs after reserving PA0 for UPDI. Nine are allocated to I²C, LED data, ESP32-S3 reset, Ethernet reset, solar and bench voltage measurement, total-current measurement, and shared external RS-485 power switching. The optional two-pin standalone UART uses the remaining two, leaving no spare. The ATtiny1616 alternate has 17 general-purpose GPIOs and leaves six spare with UART fitted. Exact pin allocation and auxiliary channel capacity still require verification.
 - The 14-pin SOIC 1614 and 20-pin SOIC 1616 need separate, non-overlapping footprints. Route corresponding functional nets to each option and mark their footprints mutually exclusive. Confirm board area and exact package pin mapping during Phase 2 layout-aware allocation.
