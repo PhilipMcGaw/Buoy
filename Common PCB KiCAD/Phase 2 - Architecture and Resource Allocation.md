@@ -41,7 +41,8 @@ flowchart LR
     subgraph Carrier[Common PCB functions]
         HOST[Variant-specific module host interface]
         RS485[3.3 V half-duplex RS-485 transceiver]
-        JST[JST field connector - A/B and power/return]\n        RJ45[8P8C engineering connector - pinout TBD]
+        JST[JST field connector - A/B and power/return]
+        RJ45[8P8C engineering connector]
 
         ETH[Ethernet module interface]
         PIX[Addressable onboard status LEDs]
@@ -52,7 +53,8 @@ flowchart LR
 
     ESP --- HOST
     ESP -->|UART TX/RX and direction| RS485
-    RS485 --- JST\n    RS485 --- RJ45
+    RS485 --- JST
+    RS485 --- RJ45
 
     ESP -->|SPI data and GPIO47 chip select| ETH
     TINY -->|Active-low reset| ETH
