@@ -4,7 +4,7 @@ Last reviewed: 2026-12-20
 
 ## Component choice and replacement provision
 
-Use ATtiny1614 in the initial population. Provide a separately routed ATtiny1616 SOIC footprint as a future replacement option. Fit only one device: the 14-pin SOIC ATtiny1614 and 20-pin SOIC ATtiny1616 are not footprint-compatible. Mark the alternate footprint DNP and make the mutual-exclusion rule explicit in the schematic, PCB notes, and assembly information.
+Provide mutually exclusive ATtiny1614 SOIC-14 and ATtiny1616 SOIC-20 population options, with separate package-specific footprints and routing. The actual fitted device is an assembly choice and has not yet been specified. Mark the unpopulated option DNP and make the mutual-exclusion rule explicit in the schematic, PCB notes, and assembly information.
 
 The ATtiny1614 has 12 GPIO-capable package pins, including PA0/UPDI, leaving 11 general-purpose GPIOs. The ATtiny1616 has 18 GPIO-capable package pins including PA0/UPDI, leaving 17. The current functional allocation uses nine GPIOs. The initial 1614 therefore has two GPIOs left, which the optional standalone UART breakout would consume. The 1616 replacement would leave eight GPIOs before UART or six with it. Auxiliary I/O channel requirements are not yet defined, so confirm that they fit the 1614 budget before freezing the architecture.
 
