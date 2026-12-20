@@ -15,6 +15,16 @@
 - **Phase 4 - KiCad implementation:** start only after architecture and component choices are approved and the target KiCad version is agreed. Use valid, portable project libraries and reviewable hierarchical sheets.
 - **Phase 5 - verification and handover:** run ERC, resolve genuine errors, document intentional exceptions, verify library references, and provide the deliverables listed in the source prompt. ERC success is not electrical, EMC, or production validation.
 
+## Engineering diagrams and visual documentation
+
+- Use Mermaid diagrams where they materially improve understanding of architecture, functional boundaries, signal or power paths, interactions, sequences, or state transitions.
+- Choose the diagram type to match the question: flowcharts for process and decision flow; block/flow diagrams for functional architecture and interfaces; sequence diagrams for interactions over time; state diagrams for operating modes and fault handling.
+- Keep each diagram focused and readable. Prefer several small diagrams over one dense system-wide diagram. Give blocks, interfaces, signals, and states meaningful names.
+- Mark proposals and provisional arrangements explicitly. A diagram is not evidence of approval and MUST NOT make an unresolved topology, pin assignment, component, or electrical limit appear settled.
+- Keep diagrams consistent with the current requirements, pin/resource tables, component records, and status documents. Update all affected representations when a decision changes.
+- Use Markdown tables for exact pinouts, ratings, comparisons, and tabular data. Use KiCad schematics as the authoritative representation of electrical connectivity; Mermaid diagrams are functional or explanatory views, not substitutes for schematics, calculations, datasheets, or verification.
+- Mermaid source MUST remain text-based in Markdown so it can be reviewed and version-controlled. Check syntax and ensure labels and connections reflect the documented design status.
+
 ## Technical discipline
 
 ### Shared ATtiny firmware source requirement
