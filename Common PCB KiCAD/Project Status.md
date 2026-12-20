@@ -16,6 +16,7 @@ Use this file as the current status summary. The linked records below are the de
 |---|---|
 | [Phase 1 - Requirements and Source Review](Phase%201%20-%20Requirements%20and%20Source%20Review.md) | Requirements baseline, source evidence, and evidence limits. Ready for formal closure. |
 | [Phase 2 - Architecture and Resource Allocation](Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md) | Draft architecture, resource budget, interfaces, power boundaries, and Phase 2 approval blockers. |
+| [Phase 3 - Circuit Design](Phase%203%20-%20Circuit%20Design.md) | Circuit-design workstreams, entry conditions, open electrical envelopes, and approval criteria. Preparation only until Phase 2 is approved. |
 | [GPIO conflicts and assignments](GPIO%20conflicts%20and%20assignments.md) | Heltec revision evidence, pin conflicts, and provisional carrier GPIO map. No microSD hardware is in scope. |
 | [ATtiny1614 and ATtiny1616 Coprocessor Architecture](ATtiny1614%20and%20ATtiny1616%20Coprocessor%20Architecture.md) | Mutually exclusive ATtiny1614/1616 population options, shared processor interface, provisional pin allocation, and GPIO budget. |
 | [Design notes](Design%20notes.md) | Schematic/layout conventions and implementation constraints to apply in later phases. |
@@ -28,7 +29,7 @@ The reusable [KiCad schematic-generation prompt](KiCad%20schematic-generation%20
 |---|---|---|
 | Phase 1 - Requirements and source review | Baseline recorded; ready for closure, closure not yet recorded | No user-level requirement decisions remain. The conservative revision-safe GPIO policy is settled; the pin/net matrix is recorded; functional allocation and validation remain Phase 2 work; physical fit, clearances, and mounting holes are PCB-layout work. |
 | Phase 2 - Architecture and resource allocation | Underway; functional allocation reviewed, exact pin map provisional | Start preliminary board placement/routing, evaluate routing-friendly pin swaps for both ATtiny package options, update the pin map, then obtain engineering approval before freezing it. |
-| Phase 3 - Circuit design | Not started | Select exact parts and design the power input, RS-485, module controls, protection, and other circuits after Phase 2 approval and after the required envelopes are known. |
+| Phase 3 - Circuit design | Preparation started; detailed design held pending Phase 2 approval | Establish source/load budgets and electrical envelopes, then design and review power, RS-485, ATtiny, host/Ethernet, protection and auxiliary I/O circuits. See [Phase 3 - Circuit Design](Phase%203%20-%20Circuit%20Design.md). |
 | Phase 4 - KiCad implementation | Not started | Begin after architecture and circuit choices are approved. Agree and verify the target stable KiCad version at implementation time. |
 | Phase 5 - Verification and handover | Not started | ERC, documented exceptions, library checks, and the agreed handover outputs follow implementation. |
 
