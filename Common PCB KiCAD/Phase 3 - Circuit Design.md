@@ -24,20 +24,22 @@ Work is to be recorded in this document and in focused supporting design notes w
 
 ### 1. Power entry, source selection, and rail generation
 
-### Solar array — agreed topology
+### Solar array — candidate panel and proposed topology
 
-The solar array uses **six identical 6 V, 100 mA RUNCCI-YUN mini panels in parallel**, with **one series Schottky blocking diode per panel**, before the six branches are combined onto the solar input rail. Each panel is mounted on a separate buoy face.
+The current panel under consideration is the **RUNCCI-YUN 6 V, 100 mA, 90 × 60 mm polycrystalline mini panel** (Amazon listing: https://amzn.eu/d/0cdKXTuS). This is a candidate part only: no panels have been purchased or measured, and the listing is not a manufacturer datasheet. Do not treat the advertised electrical values as verified design limits.
 
-- Nominal advertised array output before diode losses: 6 V, 600 mA, 3.6 W.
+The proposed array architecture is **six panels in parallel**, one on each buoy face, with **one series Schottky blocking diode per panel** before the six branches are combined onto the solar input rail. The topology is the current design intent; the panel part and diode part remain provisional.
+
+- Listing-derived nominal arithmetic only: 6 V, 100 mA and 0.6 W per panel; six panels would nominally represent 6 V, 600 mA and 3.6 W before diode losses. These are not guaranteed operating values.
 - Each diode prevents current from the better-illuminated panels driving a shaded or dark panel.
 - The six diodes are individual branch-isolation devices; do not replace them with one diode after the parallel junction.
-- Confirm diode polarity in the schematic: panel positive to diode anode; diode cathode (banded end) to the common positive solar rail.
-- Diode selection must use measured/credible panel short-circuit current and open-circuit voltage, including cold-temperature Voc margin, forward voltage at the actual branch current, surge rating, leakage, and thermal dissipation.
-- The advertised 100 mA is a nominal product claim, not a verified Isc or guaranteed operating current. Do not size the diode solely from that figure.
-- The solar rail voltage will be below panel voltage by the Schottky forward drop. This loss must be included in the power budget and regulator headroom.
-- Confirm whether the six-panel array feeds the input ORing stage directly, and ensure its maximum open-circuit voltage is compatible with that stage.
+- Schematic polarity: panel positive to diode anode; diode cathode (banded end) to the common positive solar rail.
+- Select diode ratings using verified panel Isc and Voc (including cold-temperature Voc margin), expected branch current, forward voltage, surge rating, leakage, and thermal dissipation. Do not size solely from the listing's advertised 100 mA.
+- Include the Schottky forward drop in the solar rail and regulator-headroom calculations.
+- Check the candidate's actual dimensions, wiring, mechanical mounting and environmental suitability before procurement.
+- Confirm that the array's maximum open-circuit voltage is compatible with the input ORing and conversion stages.
 
-This topology is an agreed design requirement; exact diode part number and ratings remain to be selected and verified.
+Because the panel is not yet in hand, Phase 3 must use manufacturer data where obtainable, otherwise clearly labelled conservative design assumptions and an explicit verification item for prototype evaluation. Physical panel measurement is not an entry condition for circuit design.
 
 Design the two-wire field input and all source interactions. Current requirements and constraints:
 
