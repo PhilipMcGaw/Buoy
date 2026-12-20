@@ -42,7 +42,7 @@ The programming-header UART may connect to the fitted ATtiny's UART for standalo
 
 ## Firmware and communications
 
-The ESP32-S3 polls the ATtiny over the shared I²C link. Define the I²C address, register map, command/data ownership, polling interval, response-time requirements, timeout/recovery behaviour, and error reporting during firmware design. Do not invent values before they are agreed. The ATtiny handles local analogue acquisition, digital I/O, and LED updates between I²C transactions.
+The ESP32-S3 polls the ATtiny over the shared I²C link using the assigned 7-bit address `0x30` (PB2 LOW) or `0x31` (PB2 HIGH). Define the register map, command/data ownership, polling interval, response-time requirements, timeout/recovery behaviour, and error reporting during firmware design. The ATtiny handles local analogue acquisition, digital I/O, and LED updates between I²C transactions.
 
 ## GPIO resource summary
 
