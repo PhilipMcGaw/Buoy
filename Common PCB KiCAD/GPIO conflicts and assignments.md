@@ -4,7 +4,7 @@ Scope: Phase 1 evidence table and checked, provisional carrier GPIO allocation. 
 
 ## GNSS connector information
 
-## ATtiny1614 initial population and ATtiny1616 replacement provision - 2026-12-20
+## ATtiny1614 and ATtiny1616 mutually exclusive population options - 2026-12-20
 
 This decision supersedes earlier UART-link, selectable-jumper, and separate-I²C-expander proposals in this document.
 
@@ -268,11 +268,11 @@ This documentation update does not authorise detailed schematic implementation: 
 
 ## ATtiny1614 / ATtiny1616 port, Arduino and ADC pin map — 2026-12-20
 
-The following is the accepted working allocation for the ATtiny1614 and ATtiny1616 alternatives. It records the port signal, megaTinyCore Arduino digital number, Arduino analogue alias, ADC0 channel, ADC1 channel where present, and package-specific SOIC pin number. The devices are mutually exclusive; fit only one. This allocation does not authorise detailed schematic implementation before the remaining Phase 2 approval gates are closed.
+The following is the provisional working allocation for the ATtiny1614 and ATtiny1616 alternatives. It records the port signal, megaTinyCore Arduino digital number, Arduino analogue alias, ADC0 channel, ADC1 channel where present, and package-specific SOIC pin number. The devices are mutually exclusive; fit only one. The functional allocation has been checked for logical resource and peripheral compatibility, but exact pin assignments remain provisional until initial board placement/routing has been used to evaluate routing-driven pin swaps. Do not freeze the map yet.
 
 The Arduino mappings below are transcribed from the megaTinyCore `txy4` and `txy6` variant definitions. The physical pin numbers are from the Microchip ATtiny1614/1616 datasheet package pinouts.
 
-| Port signal | megaTinyCore digital name | Arduino analogue alias | ADC0 channel | ADC1 channel (1616 only) | ATtiny1614 SOIC-14 pin | ATtiny1616 SOIC-20 pin | Working allocation |
+| Port signal | megaTinyCore digital name | Arduino analogue alias | ADC0 channel | ADC1 channel (where available) | ATtiny1614 SOIC-14 pin | ATtiny1616 SOIC-20 pin | Working allocation |
 |---|---:|---:|---:|---:|---:|---:|---|
 | PA0 | D11 (txy4) / D17 (txy6) | A0 | AIN0 | — | 10 | 16 | UPDI / RESET; reserve for programming |
 | PA1 | D8 (txy4) / D14 (txy6) | A1 | AIN1 | — | 11 | 17 | I²C SDA |
@@ -286,19 +286,19 @@ The Arduino mappings below are transcribed from the megaTinyCore `txy4` and `txy
 | PB1 | D6 (txy4) / D8 (txy6) | A10 | AIN10 | — | 8 | 10 | Shared external +5 V switch enable |
 | PB2 | D5 (txy4) / D7 (txy6) | — | — | — | 7 | 9 | UART TX; standalone engineering/debug only on 1616 |
 | PB3 | D4 (txy4) / D6 (txy6) | — | — | — | 6 | 8 | UART RX; standalone engineering/debug only on 1616 |
-| PB4 | Not present | A9 (txy6) | AIN9 | AIN5 | — | 7 | Spare — 1616 only |
-| PB5 | Not present | A8 (txy6) | AIN8 | AIN4 | — | 6 | Spare — 1616 only |
-| PC0 | Not present | — | — | AIN6 | — | 12 | Spare — 1616 only |
-| PC1 | Not present | — | — | AIN7 | — | 13 | Spare — 1616 only |
-| PC2 | Not present | — | — | AIN8 | — | 14 | Spare — 1616 only |
-| PC3 | Not present | — | — | AIN9 | — | 15 | Spare — 1616 only |
+| PB4 | Not present | A9 (txy6) | AIN9 | — | — | 7 | Spare — 1616 only |
+| PB5 | Not present | A8 (txy6) | AIN8 | — | — | 6 | Spare — 1616 only |
+| PC0 | Not present | A12 (txy6) | — | AIN6 | — | 12 | Spare — 1616 only |
+| PC1 | Not present | A13 (txy6) | — | AIN7 | — | 13 | Spare — 1616 only |
+| PC2 | Not present | A14 (txy6) | — | AIN8 | — | 14 | Spare — 1616 only |
+| PC3 | Not present | A15 (txy6) | — | AIN9 | — | 15 | Spare — 1616 only |
 
 ### Arduino and ADC interpretation
 
 - `PIN_PA4`, `PIN_PB0`, etc. are the preferred source-level identifiers for shared firmware. They name the physical port signal and remain consistent between the two package variants.
 - The Arduino digital numbers are variant-specific. For example, PA0 is D11 on the `txy4` variant and D17 on `txy6`; PB0 is D7 on `txy4` and D9 on `txy6`. Do not use bare digital numbers in shared code.
-- The Arduino analogue aliases A0–A11 identify pins for Arduino analogue APIs. On the 1614, A8 and A9 do not exist because PB5 and PB4 are not present. On the 1616, A8 maps to PB5 and A9 maps to PB4.
-- ADC0 channel names (AIN0–AIN11) describe the hardware input multiplexer. ADC1 is an additional converter on the ATtiny1616; its channels are available on PA4–PA7, PB5, PB4, and PC0–PC3 as shown above. ADC1 is not present on the ATtiny1614.
+- The Arduino analogue aliases identify pins for Arduino analogue APIs. On the 1614, A8 and A9 do not exist because PB5 and PB4 are not present. On the 1616, A8/A9 map to PB5/PB4 and A12–A15 map to PC0–PC3.
+- Both devices contain ADC0 and ADC1. The ATtiny1614 exposes ADC1 channels AIN0–AIN3 on PA4–PA7; the ATtiny1616 adds ADC1 channels AIN6–AIN9 on PC0–PC3. PB5 and PB4 are ADC0 channels AIN8 and AIN9 respectively, not ADC1 inputs. The current three measurements deliberately use ADC0 AIN4/AIN5/AIN6 on PA4/PA5/PA6, which are common to both devices.
 - The megaTinyCore source comments that its `AINn` constants are not recommended as ordinary pin identifiers. Use the port-based pin name or Arduino analogue alias for pin selection, and configure/select ADC1 explicitly when that converter is required.
 - PA0 is shown with its analogue alias and ADC0 channel for completeness only. It remains the UPDI/RESET pin and is reserved for programming; do not allocate it as a normal measurement input.
 
