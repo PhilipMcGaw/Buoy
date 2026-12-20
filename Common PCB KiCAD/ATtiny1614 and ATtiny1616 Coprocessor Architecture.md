@@ -22,7 +22,7 @@ Route the same functional nets to the corresponding named pins on both separate 
 - The co-processor manages auxiliary analogue/digital I/O, addressable status LEDs, ESP32-S3 reset, WIZ820io active-low reset, solar and bench-input voltage measurement, total-current measurement, and one shared +5 V high-side switch for all external RS-485 modules.
 - The shared external RS-485 supply switch MUST default OFF during reset/start-up or while its control output is high-impedance.
 - Ethernet SPI data uses the ESP32-S3. Ethernet CS is ESP32-S3 GPIO47. The co-processor controls active-low Ethernet reset. GPIO17/18 remain the shared OLED/I²C bus.
-- Exact ATtiny port-pin assignments remain provisional pending board placement/routing review. Auxiliary channel count/ranges remain to be defined. I²C address/protocol and polling behaviour are firmware work; the agreed WIZ820io reset hardware is implemented and its timing/driver sequence is firmware work. Detailed electrical protection remains circuit-design work.
+- Exact ATtiny port-pin assignments remain provisional pending board placement/routing review. Auxiliary channel count/ranges remain to be defined. The two I²C target addresses are assigned below; register map, command/data ownership, polling behaviour, timeout/recovery and error reporting remain firmware work. The agreed WIZ820io reset hardware is implemented and its timing/driver sequence is firmware work. Detailed electrical protection remains circuit-design work.
 
 ## Programming and debug connector
 
@@ -110,3 +110,14 @@ The working ATtiny1614/1616 port allocation, including megaTinyCore digital numb
 Use port-based identifiers such as `PIN_PA4` in shared firmware. Bare Arduino digital numbers differ between the `txy4` and `txy6` variants. The I²C assignment PA1/PA2 requires the alternate TWI0 pin-swap route in megaTinyCore; the default Wire pins PB1/PB0 are not the selected bus pins. USART0 uses its default PB2/PB3 route for standalone engineering/debug access on the 1616 only. PB2 is provisionally dual-used as the address strap: sample it before enabling USART0 TX, with a 10 kΩ series resistor in the strap path.
 
 The logical functional allocation is checked, but exact port-pin assignments remain provisional until preliminary board placement/routing has been used to evaluate routing-driven pin swaps. Do not freeze the map before that review. The current nine shared functions fit both devices; the ATtiny1614 has only two GPIOs remaining for any additional auxiliary I/O requirements.
+
+
+## Shared I²C address allocation — 2026-12-20
+
+| Device | 7-bit address | Assignment |
+|---|---:|---|
+| Heltec WiFi LoRa 32 V4 onboard OLED (SSD1315) | `0x3C` | Existing onboard display; shared bus on GPIO17/SDA and GPIO18/SCL |
+| ATtiny1614/1616, address choice 0 | `0x30` | PB2 LOW; selector connected to GND through 10 kΩ |
+| ATtiny1614/1616, address choice 1 | `0x31` | PB2 HIGH; selector connected to +3V3 through 10 kΩ |
+
+The ESP32-S3 is the sole I²C controller/master. The two ATtiny addresses are reserved for two possible co-processors; only one ATtiny is fitted on the current mutually exclusive footprint arrangement. If a second ATtiny is populated in a future design, set its strap to the other state. The current project bus inventory identifies no other I²C targets. Re-scan and review the complete bus inventory whenever another peripheral is added. Store and use these as **7-bit addresses** in firmware APIs; do not use the shifted address-byte values.
