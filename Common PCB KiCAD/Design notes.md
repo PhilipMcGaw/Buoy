@@ -60,3 +60,12 @@ The UPDI-interface KiCad schematic was reviewed as the user's established drafti
 - For the buoy's 3.3 V ESP32-S3 interface, power the transceiver from +3V3. Confirm pinout, driver/receiver enable logic, logic-level compatibility and power-up behaviour against the datasheet during circuit design. Do not assume a 5 V-powered receiver output is safe for a non-5-V-tolerant MCU input.
 - **Shared baud-rate constraint:** the UPDI-interface RS-485 link is to operate at the same baud rate as the buoy common PCB or a lower rate; it must not exceed the buoy's configured rate. The buoy's currently specified selectable rates are 9,600, 19,200, 38,400, 57,600 and 115,200 baud, with 115,200 baud as its maximum/default. The transceiver's 40 Mbit/s capability is component headroom, not an intended operating rate.
 - The selected component does not close the separate bus-design decisions. Termination, biasing, protection, isolation, connector/pinout and field cable envelope remain subject to their respective design reviews.
+
+
+## Additional 8P8C engineering connector
+
+The Common PCB is to provide an 8P8C (RJ45-form-factor) engineering connector **in addition to**, not instead of, the existing JST RS-485 field connector. It is not Ethernet: do not connect it to the WIZ820io Ethernet interface, and do not provide Ethernet magnetics or PoE. Label the connector clearly **ENGINEERING — NOT ETHERNET** on the schematic and PCB silkscreen.
+
+The ATtiny1614 does not require its UART connected to this connector. Do not allocate or route ATtiny UART TX/RX to the 8P8C. The six-pin extended UPDI header remains the sole ATtiny programming interface. The RJ45 connector's final pinout, whether it carries switched +5 V, and how it shares the RS-485 A/B pair with the JST connector must be explicitly reviewed and documented during circuit design; do not assume a pinout from the UPDI-interface board. Check for unintended back-power paths and include any external load in the 250 mA combined PCB/transducer budget.
+
+The two connectors are additional physical access points to the field interface, not two independent RS-485 channels. Unless a later bus review specifies otherwise, treat their A/B connections as parallel taps on the same half-duplex bus. Review stub length, termination placement, connector use and cable topology accordingly. The existing JST remains available for the intended field transducer connection.
