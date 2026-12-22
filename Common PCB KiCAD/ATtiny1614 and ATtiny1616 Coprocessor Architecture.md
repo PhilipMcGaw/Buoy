@@ -19,10 +19,24 @@ Route the same functional nets to the corresponding named pins on both separate 
 - Their only operational connection is I²C. The ESP32-S3 is controller/master and polls the ATtiny target/slave on GPIO17/SDA and GPIO18/SCL, shared with the OLED.
 - No operational UART or interrupt line connects the processors. The ATtiny1616 UART is standalone engineering/debug access only; the 1614 UART is unused.
 - **Provisional I²C address strap:** PB2 on both variants. Sample PB2 at boot before enabling USART0; on the 1616, reuse PB2 as USART0 TX after sampling. Use a two-position selector to GND (choice 0) or +3V3 (choice 1), with a 10 kΩ series resistor in the strap path to limit contention when PB2 later drives UART TX. PB3 remains USART0 RX on the 1616.
-- The co-processor manages auxiliary analogue/digital I/O, addressable status LEDs, ESP32-S3 reset, WIZ820io active-low reset, solar and bench-input voltage measurement, total-current measurement, and one shared +5 V high-side switch for all external RS-485 modules.
+- The co-processor manages auxiliary analogue/digital I/O, addressable status LEDs, ESP32-S3 reset, WIZ820io active-low reset, solar and bench-input voltage measurement, shunt-based total-current measurement, and one shared +5 V high-side switch for all external RS-485 modules. On the ATtiny1616, solar voltage also identifies the active 5 V source path, and downstream loads can be disconnected when the battery is low.
 - The shared external RS-485 supply switch MUST default OFF during reset/start-up or while its control output is high-impedance.
 - Ethernet SPI data uses the ESP32-S3. Ethernet CS is ESP32-S3 GPIO47. The co-processor controls active-low Ethernet reset. GPIO17/18 remain the shared OLED/I²C bus.
 - Exact ATtiny port-pin assignments remain provisional pending board placement/routing review. Auxiliary channel count/ranges remain to be defined. The two I²C target addresses are assigned below; register map, command/data ownership, polling behaviour, timeout/recovery and error reporting remain firmware work. The agreed WIZ820io reset hardware is implemented and its timing/driver sequence is firmware work. Detailed electrical protection remains circuit-design work.
+
+## Power-source identification and load shedding - 2026-12-22
+
+The ATtiny1616 participates in local power supervision using the existing analogue measurements and current shunt:
+
+- **Solar input voltage:** measured on the analogue input provisionally allocated to PA4. Above 6 V indicates the direct solar-fed 5 V path; below 6 V indicates that the 3.3 V-to-5 V boost converter is supplying the 5 V rail.
+- **Bench PSU voltage:** measured independently on the analogue input provisionally allocated to PA5. Do not infer bench availability from the solar reading.
+- **Total current:** measured through the existing shunt, with the analogue input provisionally allocated to PA6. The exact shunt location, value, power rating, range, accuracy and bandwidth remain circuit-design items.
+- **Battery-low response:** the ATtiny1616 can disconnect downstream loads when the battery is low. The battery-low detection mechanism and threshold, load priority, controlled load groups, switch topology and reconnection policy are not yet specified.
+- Keep the ATtiny1616 and the circuitry required for monitoring and control powered while downstream loads are disconnected, so that supervision and recovery remain possible.
+- The 6 V value is a nominal source-path classification boundary, not a guaranteed physical switching point. ADC scaling, threshold tolerance, filtering, hysteresis and state handling around the boundary must be defined during detailed design.
+- Solar voltage is an indication of source-path state, not a direct measurement of available solar power. Use shunt current and battery condition alongside it when making load-shedding decisions.
+
+The functional behaviour is recorded; no new analogue pin assignment, battery-monitor circuit, load-switch component or circuit topology is approved by this note.
 
 ## Programming and debug connector
 
