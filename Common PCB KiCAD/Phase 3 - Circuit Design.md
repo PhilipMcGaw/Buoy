@@ -55,6 +55,21 @@ Design the two-wire field input and all source interactions. Current requirement
 
 **First design priority:** establish a source/load power budget and resolve the battery-mode 5 V capability before selecting the regulator or finalising the input protection.
 
+### ATtiny source-state detection and load supervision
+
+The ATtiny1616 is intended to identify the active 5 V supply path using the solar-input voltage measured on its analogue input (provisionally PA4):
+
+- **Solar input above 6 V:** classify the system as operating from the direct solar-fed 5 V path.
+- **Solar input below 6 V:** classify the system as operating from the 3.3 V-to-5 V boost-converter path.
+- Treat 6 V as the nominal transition boundary. The analogue threshold tolerance, filtering, sampling interval, hysteresis and behaviour close to the boundary must be established during circuit and firmware design. Do not assume an exact, instantaneous changeover at 6.000 V.
+- The bench PSU is measured independently on its own analogue input (provisionally PA5), so bench presence/state is not inferred solely from the solar measurement.
+- Total current is measured through the existing shunt (provisionally PA6). Voltage-based source-state classification and shunt-based current measurement are complementary: the former identifies the intended supply path; the latter measures actual current draw.
+- The ATtiny1616 can disconnect downstream loads when the battery is low. Define the battery-low detection input/criterion, thresholds, load priority, switch granularity, safe states and reconnection policy during circuit/firmware design. Do not assume every load is independently switched; the currently documented external RS-485 +5 V switch controls all external RS-485 modules together.
+- The ATtiny and the circuitry needed for source/current/battery supervision must remain powered when downstream loads are shed. Verify this against the final power-domain schematic.
+- Source-state detection is not a measurement of available solar power. A solar voltage above the threshold does not, by itself, prove that the panels can sustain every load; use measured current and battery condition when applying load limits.
+
+The source-state behaviour above records the user's functional description. It does not approve a specific regulator, ORing topology, load-switch component, threshold tolerance or circuit implementation.
+
 ### 2. RS-485 field and engineering interface
 
 - Transceiver selection recorded: STMicroelectronics ST4E1240DT, powered from +3V3, subject to datasheet pinout and electrical review.
@@ -79,7 +94,7 @@ Design the common support circuitry for mutually exclusive SOIC-14 ATtiny1614 an
 - Address strap on PB2: LOW selects 7-bit address 0x30; HIGH selects 0x31. The strap is sampled at boot. On the 1616, PB2 is subsequently reused as USART0 TX; PB3 is USART0 RX. Include the documented 10 kOhm series resistance and verify contention current and logic levels.
 - PA3 controls ESP32-S3 reset; PB0 controls active-low Ethernet reset in the current provisional map. Provide safe released states during reset and high-impedance conditions.
 - PB1 controls the shared external +5 V high-side switch, which must default OFF during reset/start-up and high impedance.
-- PA4, PA5 and PA6 are provisionally allocated to solar voltage, bench-input voltage and total-current measurement respectively. Design divider/scaling, filtering, input protection, reference strategy, calibration access and fault behaviour after the measurement ranges are known.
+- PA4, PA5 and PA6 are provisionally allocated to solar voltage, bench-input voltage and total-current measurement respectively. PA4 measures the solar input; PA5 independently measures the bench input; PA6 measures current using the existing shunt. Design divider/scaling, filtering, input protection, reference strategy, calibration access and fault behaviour after the measurement ranges are known. The shunt's exact position, value, power rating, measurement range, accuracy and bandwidth still require circuit review.
 - PA7 drives the addressable status LED chain. Confirm LED data-level compatibility, power injection, current budget and brightness-limited load.
 - Add accessible test points for useful supply, reset, I²C, UPDI/debug and measurement signals without creating problematic stubs.
 - Exact pin allocation remains provisional until the Phase 2 placement/routing review is complete.
