@@ -227,7 +227,7 @@ The user selected this module for the development iteration until development is
 | Ethernet active-low reset | 1 | Functional assignment; exact pin TBD |
 | Solar input voltage measurement | 1 | New functional assignment; ADC-capable pin TBD |
 | Bench PSU input voltage measurement | 1 | New functional assignment; ADC-capable pin TBD |
-| Total current measurement | 1 | New functional assignment; ADC-capable pin TBD; sensing point/circuit TBD |
+| Total current measurement | 1 | New functional assignment; shunt-based measurement is present; exact sensing point, shunt value/rating and analogue front end remain TBD |
 | Shared external RS-485 +5 V high-side switch control | 1 | New functional assignment; exact pin TBD; default OFF at reset/start-up |
 | **Total assigned, including provisional address strap** | **10** | **PB2 is dual-used as 1616 UART TX after strap sampling** |
 
@@ -280,7 +280,7 @@ The Arduino mappings below are transcribed from the megaTinyCore `txy4` and `txy
 | PA3 | D10 (txy4) / D16 (txy6) | A3 | AIN3 | — | 13 | 19 | ESP32-S3 reset |
 | PA4 | D0 | A4 | AIN4 | AIN0 | 2 | 2 | Solar input voltage measurement |
 | PA5 | D1 | A5 | AIN5 | AIN1 | 3 | 3 | Bench PSU input voltage measurement |
-| PA6 | D2 | A6 | AIN6 | AIN2 | 4 | 4 | Total-current measurement |
+| PA6 | D2 | A6 | AIN6 | AIN2 | 4 | 4 | Shunt-based total-current measurement |
 | PA7 | D3 | A7 | AIN7 | AIN3 | 5 | 5 | Addressable status LED data |
 | PB0 | D7 (txy4) / D9 (txy6) | A11 | AIN11 | — | 9 | 11 | Ethernet active-low nRESET |
 | PB1 | D6 (txy4) / D8 (txy6) | A10 | AIN10 | — | 8 | 10 | Shared external +5 V switch enable |
