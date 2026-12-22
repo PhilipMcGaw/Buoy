@@ -230,8 +230,11 @@ The ATtiny1614/1616 functional allocation is extended to include:
 
 - Measure the solar input voltage.
 - Measure the bench PSU input voltage independently of the solar input.
-- Measure total current in use (the precise sensing point, current range, accuracy, bandwidth and shunt/sensor implementation remain circuit-design decisions).
+- Measure total current in use through the existing shunt. Its exact sensing point, shunt value and power rating, current range, accuracy, bandwidth, filtering and ADC scaling remain circuit-design decisions.
 - Control one shared high-side switch on the +5 V supply feeding all external RS-485 modules. All external RS-485 modules are powered together; independent per-module switching is not required.
+- On the ATtiny1616, use the measured solar input voltage to identify the active 5 V source path: above 6 V indicates the direct solar-fed path; below 6 V indicates that the 3.3 V-to-5 V boost converter is supplying the 5 V rail. The bench PSU has its own independent voltage measurement. The 6 V threshold is a nominal functional boundary; tolerance, filtering and hysteresis remain to be designed.
+- The ATtiny1616 can disconnect downstream loads when the battery is low. The battery-low detection criterion, load priority, exact switch grouping and reconnection behaviour remain to be defined. The supervisor and its measurement/control circuitry must remain powered while downstream loads are disconnected.
+- Solar voltage identifies the intended source path, not available solar wattage. Combine source-state information with the shunt current measurement and battery condition when managing loads.
 
 The shared external RS-485 +5 V switch MUST default to OFF during ATtiny1614/1616 reset/start-up or when its control output is high-impedance, unless a later explicitly approved safety analysis changes this. Select and verify a suitable high-side switch for the load and inrush current; the 250 mA combined PCB/transducer rail limit remains applicable.
 
