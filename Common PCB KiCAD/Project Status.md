@@ -35,6 +35,10 @@ The reusable [KiCad schematic-generation prompt](KiCad%20schematic-generation%20
 
 ## Current decisions and baseline
 
+### ATtiny1616 source-state detection and load shedding - 2026-12-22
+
+The ATtiny1616 uses separate analogue measurements for solar input and bench PSU input, plus an existing shunt measurement of total current. The solar input measurement identifies the 5 V source path: above 6 V indicates the direct solar-fed path; below 6 V indicates that the 3.3 V-to-5 V boost converter is supplying the 5 V rail. The bench PSU is measured independently. The ATtiny1616 can disconnect downstream loads when the battery is low. The 6 V boundary is nominal; tolerance, filtering and hysteresis remain circuit-design work. Battery-low detection criteria, load priority, exact switch grouping and reconnection behaviour remain open. The supervisor must remain powered during load shedding. See [Phase 3 - Circuit Design](Phase%203%20-%20Circuit%20Design.md), [Phase 2 - Architecture and Resource Allocation](Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md), [Input Power Discussion](Input%20Power%20Discussion.md), and [ATtiny coprocessor architecture](ATtiny1614%20and%20ATtiny1616%20Coprocessor%20Architecture.md).
+
 ### Shared ATtiny firmware source - 2026-12-20
 
 Both ATtiny1614 and ATtiny1616 must be supported by one shared firmware source file/codebase. The build target is selected at compile time; conditional compilation is limited to real hardware differences. Use port-based identifiers such as `PIN_PA4`, keep common application behaviour shared, and guard 1616-only additional ADC1 channels on PC0–PC3, extra GPIO and engineering UART features; ADC1 itself exists on both devices. PA1/PA2 I²C requires megaTinyCore's alternate TWI0 route. Verify target macros and APIs against the installed core before implementation. See [ATtiny coprocessor architecture](ATtiny1614%20and%20ATtiny1616%20Coprocessor%20Architecture.md).
