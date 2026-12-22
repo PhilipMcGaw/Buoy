@@ -1,5 +1,10 @@
 # Common PCB KiCAD - Project memories
 
+## Standard engineering 8P8C connector selection - 2026-12-22
+
+The preferred standard 8P8C socket is Amphenol 54602-908LF (RS Components stock 182-3029), unshielded, right-angle and through-hole; the manufacturer specifies tab-down latch orientation and snap locating pegs. It is an engineering-only connector, not Ethernet. The established pinout is 1 UPDI, 2 GND, 3 RS-485 A, 4 GND, 5 +VSW_OUT, 6 RS-485 B, 7 UART TX (ATtiny1616 only; NC for 1614), 8 UART RX (ATtiny1616 only; NC for 1614). Both the six-pin extended UPDI header and RJ45 expose UPDI. It is additional to the JST RS-485 field connector; both are taps on the same bus. Engineering cable length is expected to be no more than 300 mm. The footprint remains unverified against the manufacturer's mechanical drawing. The switched-supply implementation, back-power protection, connector current budget and bus topology remain open. See the [Labbook standard-part record](https://github.com/PhilipMcGaw/labbook/blob/main/pages/sites/projects/kicad/components/connectors/rj45_8p8c.txt) and the Common PCB Phase 2 and Project Status records.
+
+
 ## Engineering diagram convention - 2026-12-20
 
 The user agreed that Mermaid and other text-based diagrams should be added to the Buoy documentation where they improve clarity or illustrate a useful example. Apply the project-specific diagram rules in [Common PCB KiCAD project rules](Common%20PCB%20KiCAD.md). Use Mermaid for functional architecture, interfaces, process flow, interactions and state transitions; keep diagrams focused and explicitly provisional where the underlying design is not approved. Tables remain preferable for exact pinouts and ratings, and KiCad schematics remain authoritative for electrical connectivity. The repository README now includes a lifecycle diagram and a concise diagramming convention; the Phase 2 architecture diagram was checked and corrected for valid Mermaid syntax.
