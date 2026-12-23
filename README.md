@@ -24,7 +24,7 @@ The recorded functional direction includes:
 - GNSS using the Heltec-defined interface.
 - RS-485 for external transducers, with a shared nominal +5 V rail.
 - Local timestamped CSV logging to the Heltec module's 16 MB external flash using LittleFS, with Wi-Fi retrieval; no microSD hardware is fitted.
-- Wi-Fi OTA firmware updates for the ESP32-S3, with authenticated images, recoverable rollback, adequate-power checks, and preservation of LittleFS logs; ATtiny co-processor update support remains to be established.
+- Wi-Fi OTA firmware updates for the ESP32-S3 only, with authenticated images, recoverable rollback, adequate-power checks, and preservation of LittleFS logs. ATtiny1614/1616 firmware is programmed locally through the six-pin extended UPDI header using an external programmer; remote UPDI programming from the ESP32-S3 is explicitly out of scope.
 - Solar and Li-ion battery operation, plus bench and field DC inputs during development.
 - Addressable status LEDs and auxiliary I/O managed by one fitted ATtiny co-processor: mutually exclusive ATtiny1614 SOIC-14 or ATtiny1616 SOIC-20 population options, using one shared firmware codebase.
 - WIZnet WIZ820io Ethernet for the development iteration; production hardware remains undecided.
