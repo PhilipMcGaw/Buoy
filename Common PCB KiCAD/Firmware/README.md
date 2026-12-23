@@ -15,7 +15,7 @@ megaTinyCore. Do not create separate 1614 and 1616 firmware projects.
 ## Software engineering requirements
 
 All new and materially changed firmware MUST follow the repository's
-[Embedded and Robotic Software Engineering Standard (ERSES)](../../../.agents/engineering_software_standard.md).
+[Embedded and Robotic Software Engineering Standard (ERSES)](../../.agents/engineering_software_standard.md).
 Apply the Power of 10 principles in proportion to the software assurance
 class, with particular attention to bounded loops and buffers, predictable
 resource use, explicit interface validation, checked return values, and
