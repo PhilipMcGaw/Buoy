@@ -11,3 +11,15 @@ and its primary `.ino` file MUST have the same name.
 The ATtiny1614 and ATtiny1616 share one sketch and one application codebase.
 Select the fitted device using the Arduino IDE board configuration and
 megaTinyCore. Do not create separate 1614 and 1616 firmware projects.
+
+## Software engineering requirements
+
+All new and materially changed firmware MUST follow the repository's
+[Embedded and Robotic Software Engineering Standard (ERSES)](../../../.agents/engineering_software_standard.md).
+Apply the Power of 10 principles in proportion to the software assurance
+class, with particular attention to bounded loops and buffers, predictable
+resource use, explicit interface validation, checked return values, and
+defined fault behaviour.
+
+Existing firmware is grandfathered. Do not refactor untouched legacy code
+solely for compliance.
