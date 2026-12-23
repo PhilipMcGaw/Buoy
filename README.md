@@ -53,7 +53,7 @@ Proposals, confirmed requirements, assumptions, and unresolved decisions should 
 
 Use Mermaid diagrams where they clarify architecture, interfaces, signal or power paths, operating sequences, or state transitions. Keep diagrams small, focused, labelled, and consistent with the written requirements and tables. Mark proposed or provisional arrangements clearly; a diagram does not approve a design. Use block and flow diagrams for functional relationships, sequence diagrams for interactions over time, and state diagrams for modes and fault handling. Use tables for exact pinouts and ratings, and KiCad schematics as the authoritative representation of electrical connectivity. Diagrams supplement, and do not replace, circuit details, calculations, source evidence, or approval records. See the project-specific [agent rules](.agents/Common%20PCB%20KiCAD.md).
 
-Start with [Common PCB Project Status](Common%20PCB%20KiCAD/Project%20Status.md). It links the phase records, GPIO evidence, co-processor architecture, design notes, and focused power/protection discussions.
+Start with [Common PCB Project Status](Common%20PCB%20KiCAD/Project%20Status.md). It links the phase records, GPIO evidence, co-processor architecture, design notes, and focused power/protection discussions. The shared RS-485/I²C command language and transport rules are defined in [Communications Protocol](Common%20PCB%20KiCAD/Communications%20Protocol.md).
 
 ## External reference
 
