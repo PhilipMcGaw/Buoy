@@ -74,11 +74,11 @@ The source-state behaviour above records the user's functional description. It d
 ### 2. RS-485 field and engineering interface
 
 - Transceiver selection recorded: STMicroelectronics ST4E1240DT, powered from +3V3, subject to datasheet pinout and electrical review.
-- One two-wire, half-duplex Modbus RTU bus.
+- One two-wire, half-duplex RS-485 bus using the project's shared SCPI-like ASCII command language; this is not Modbus RTU. See [Communications Protocol](Communications%20Protocol.md).
 - JST field connector and additional 8P8C engineering connector are parallel access points to the same bus.
 - The 8P8C connector is **ENGINEERING — NOT ETHERNET**; no Ethernet magnetics or PoE.
 - Existing engineering cable pinout: pin 1 UPDI; 2 GND; 3 RS-485 A; 4 GND; 5 +VSW_OUT; 6 RS-485 B; 7 UART TX (ATtiny1616 only); 8 UART RX (ATtiny1616 only).
-- Baud rates: 9,600, 19,200, 38,400, 57,600 and 115,200 baud; 115,200 baud is the maximum/default.
+- Baud rates: 9,600, 19,200, 38,400, 57,600 and 115,200 baud; 115,200 baud is the maximum/default. RS-485 messages use addressed LF-terminated ASCII commands and CRC-16. The exact CRC-16 variant and encoding remain to be specified; see [Communications Protocol](Communications%20Protocol.md).
 - Onboard 120 Ohm termination is bridged by default and disabled by opening its solder jumper.
 - Define driver-enable safe default, bus biasing, termination placement, TVS/ESD protection, optional common-mode filtering, connector protection, and any isolation requirement.
 - Cable length, installation environment, common-mode range, and credible fault/transient envelope remain open and must be established before protection components are finalised.
@@ -91,7 +91,7 @@ Design the common support circuitry for mutually exclusive SOIC-14 ATtiny1614 an
 - One device is fitted; the other is DNP. The package-specific footprints and pin mappings are distinct.
 - +3V3 supply and local decoupling.
 - Existing six-pin extended UPDI interface must follow the authoritative connector footprint and pin assignment in PhilipMcGaw/UPDI-interface. Do not substitute a generic UPDI header.
-- Shared operational I²C interface on PA1/PA2 using the alternate TWI0 route; ESP32-S3 is controller/master.
+- Shared operational I²C interface on PA1/PA2 using the alternate TWI0 route; ESP32-S3 is controller/master. Maximum intended physical bus length is 100 mm. Use the shared SCPI-like ASCII command vocabulary, without an RS-485 address prefix or application-level checksum/CRC. I²C transaction framing and timing remain to be specified; see [Communications Protocol](Communications%20Protocol.md).
 - Address strap on PB2: LOW selects 7-bit address 0x30; HIGH selects 0x31. The strap is sampled at boot. On the 1616, PB2 is subsequently reused as USART0 TX; PB3 is USART0 RX. Include the documented 10 kOhm series resistance and verify contention current and logic levels.
 - PA3 controls ESP32-S3 reset; PB0 controls active-low Ethernet reset in the current provisional map. Provide safe released states during reset and high-impedance conditions.
 - PB1 controls the shared external +5 V high-side switch, which must default OFF during reset/start-up and high impedance.
