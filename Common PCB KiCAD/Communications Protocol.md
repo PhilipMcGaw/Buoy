@@ -47,8 +47,9 @@ The examples illustrate the grammar, not a final command catalogue. Names such a
 - Selectable baud rates: 9,600, 19,200, 38,400, 57,600 and 115,200 baud. The default and maximum is 115,200 baud.
 - Include the two-character hexadecimal node address prefix, for example `@07`, in requests and responses.
 - Use LF as the line terminator.
-- Use CRC-16 for message integrity.
-- Exact CRC-16 polynomial, initial value, coverage, wire representation and byte order remain to be specified. Do not silently assume a particular CRC-16 variant.
+- CRC-8/ATM is the selected checksum algorithm, but inclusion of the checksum field is optional. Parameters: width 8; polynomial `0x07`; initial value `0x00`; input/output reflection disabled; final XOR `0x00`; check value for ASCII `123456789` is `F4`.
+- When present, append `*HH` using two uppercase hexadecimal checksum characters. Calculate over the message content beginning with the two-character address and continuing through the command and arguments; exclude the leading `@`, `*`, checksum characters and LF terminator. Preserve transmitted bytes exactly.
+- Checksum use is transaction-symmetric: an unchecksummed request requires an unchecksummed response; a valid checksummed request requires a checksummed response. A present but malformed or incorrect checksum invalidates the request and the node must not execute it or send a normal response.
 - Define response timeout, retry policy, duplicate-command behaviour, address assignment and bus-fault handling during protocol implementation.
 
 Example request/response:
@@ -81,7 +82,7 @@ The 100 mm limit is a physical design constraint, not a statement that I²C is s
 | Command language | Shared SCPI-like ASCII | Shared SCPI-like ASCII |
 | Device selection | `@nn` address in message | I²C 7-bit target address |
 | Message framing | LF-terminated line | I²C transaction; exact payload framing TBD |
-| Integrity check | CRC-16 | No application-level checksum/CRC |
+| Integrity check | Optional CRC-8/ATM, transaction-symmetric | No application-level checksum/CRC |
 | Link acknowledgement | Defined by transport/response handling | I²C ACK/NACK |
 | Error response | `ERR,nn` | Same command-level error semantics |
 | Maximum physical length | Field-bus cable envelope TBD | 100 mm maximum |
@@ -90,7 +91,7 @@ The 100 mm limit is a physical design constraint, not a statement that I²C is s
 
 1. Define the complete command catalogue, including ownership, units, ranges, enumerations and read/write permissions.
 2. Allocate error numbers and define error responses.
-3. Specify the CRC-16 variant and exact encoding/coverage for RS-485.
+3. Implement and verify optional CRC-8/ATM handling on RS-485, including transaction-symmetric request/response behaviour.
 4. Specify I²C transaction framing and request/response sequencing without introducing a second command API.
 5. Define timeouts, retries, stale-data handling and recovery for both transports.
 6. Define the battery-low command/state exchanged from ESP32-S3 to ATtiny, including freshness and fail-safe behaviour.
