@@ -6,7 +6,7 @@ Status reviewed: 2026-12-23
 
 The project is in **Phase 2 - Architecture and Resource Allocation**. The Phase 2 file is a draft for review. No architecture, GPIO assignment, power path, host electrical interface, or circuit has been approved or frozen. No detailed schematic or PCB layout has started.
 
-Phase 1 requirements and available-source review are recorded and ready for closure. No unanswered user-level requirement decisions remain. Formal closure has not yet been recorded. One Phase 2 closure item remains: a preliminary board placement/routing review to assess and validate routing-driven ATtiny pin swaps before freezing the exact pin map. WIZ820io reset sequencing and the ATtiny I²C protocol are firmware work, not Phase 2 hardware blockers. Open engineering work is assigned to the phase where it can be resolved; it does not reopen requirements the user has already specified.
+Phase 1 requirements and available-source review are recorded and ready for closure. The Wi-Fi OTA requirement was added on 2026-12-23 and is recorded in Phase 1; its firmware/security design is carried as a firmware workstream, not a Phase 2 hardware blocker. Formal closure has not yet been recorded. One Phase 2 closure item remains: a preliminary board placement/routing review to assess and validate routing-driven ATtiny pin swaps before freezing the exact pin map. WIZ820io reset sequencing and the ATtiny I²C protocol are firmware work, not Phase 2 hardware blockers. Open engineering work is assigned to the phase where it can be resolved; it does not reopen requirements the user has already specified.
 
 ## Documentation map
 
@@ -27,13 +27,18 @@ The reusable [KiCad schematic-generation prompt](KiCad%20schematic-generation%20
 
 | Phase | Status | What remains |
 |---|---|---|
-| Phase 1 - Requirements and source review | Baseline recorded; ready for closure, closure not yet recorded | No user-level requirement decisions remain. The conservative revision-safe GPIO policy is settled; the pin/net matrix is recorded; functional allocation and validation remain Phase 2 work; physical fit, clearances, and mounting holes are PCB-layout work. |
+| Phase 1 - Requirements and source review | Baseline recorded; ready for closure, closure not yet recorded | The requirements baseline includes Wi-Fi OTA for the ESP32-S3; detailed update/security implementation remains firmware work. The conservative revision-safe GPIO policy is settled; the pin/net matrix is recorded; functional allocation and validation remain Phase 2 work; physical fit, clearances, and mounting holes are PCB-layout work. |
 | Phase 2 - Architecture and resource allocation | Underway; functional allocation reviewed, exact pin map provisional | Start preliminary board placement/routing, evaluate routing-friendly pin swaps for both ATtiny package options, update the pin map, then obtain engineering approval before freezing it. |
 | Phase 3 - Circuit design | Preparation started; detailed design held pending Phase 2 approval | Establish source/load budgets and electrical envelopes, then design and review power, RS-485, ATtiny, host/Ethernet, protection and auxiliary I/O circuits. See [Phase 3 - Circuit Design](Phase%203%20-%20Circuit%20Design.md). |
 | Phase 4 - KiCad implementation | Not started | Begin after architecture and circuit choices are approved. Agree and verify the target stable KiCad version at implementation time. |
 | Phase 5 - Verification and handover | Not started | ERC, documented exceptions, library checks, and the agreed handover outputs follow implementation. |
 
 ## Current decisions and baseline
+
+## Wi-Fi OTA firmware update - 2026-12-23
+
+Wi-Fi OTA firmware updating is a confirmed requirement for the ESP32-S3 controller. The requirement includes authenticated/integrity-checked images, recoverable boot/rollback, adequate-power checks, update status reporting, and preservation of LittleFS logs. The flash partition layout must provide two OTA application slots as well as NVS and LittleFS, with usable log capacity checked against the retention target. The ATtiny1614/1616 update mechanism is not yet established and is a separate engineering investigation. See [Phase 1 - Requirements and Source Review](Phase%201%20-%20Requirements%20and%20Source%20Review.md) and [Phase 2 - Architecture and Resource Allocation](Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md). This is firmware/security work and does not currently add a carrier GPIO requirement.
+
 
 ### ATtiny1616 source-state detection and load shedding - 2026-12-22
 
