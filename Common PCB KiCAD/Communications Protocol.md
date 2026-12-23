@@ -35,7 +35,7 @@ Conventions:
 - Do not support command chaining or binary data blocks.
 - A successful write returns `OK`.
 - An error returns `ERR,nn`; the error-number allocation and catalogue remain to be defined.
-- Keep each RS-485 request and response to a maximum of 64 bytes, including the address, payload, optional integrity field and LF terminator; use fixed 64-byte receive and transmit buffers with static allocation where practical.
+- Use 64 bytes as the current RS-485 request/response and fixed-buffer design target, including the address, payload, optional integrity field and LF terminator. Treat this as a working limit for implementation and bus-load assessment, pending validation.
 - Define units, valid ranges, enumerations, access direction and error behaviour for each command before implementation.
 
 The examples illustrate the grammar, not a final command catalogue. Names such as `TEMP`, `OUT`, and `SYS:ID` are illustrative until assigned to actual device functions.
