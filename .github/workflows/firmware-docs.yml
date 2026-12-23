@@ -1,0 +1,40 @@
+name: Firmware documentation
+
+on:
+  push:
+    paths:
+      - "Common PCB KiCAD/Firmware/**"
+      - ".github/workflows/firmware-docs.yml"
+  pull_request:
+    paths:
+      - "Common PCB KiCAD/Firmware/**"
+      - ".github/workflows/firmware-docs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-doxygen:
+    name: Build Doxygen reference
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Doxygen and Graphviz
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes doxygen graphviz
+
+      - name: Generate HTML documentation
+        working-directory: Common PCB KiCAD/Firmware
+        run: doxygen docs/doxygen/Doxyfile
+
+      - name: Upload generated HTML
+        uses: actions/upload-artifact@v4
+        with:
+          name: buoy-firmware-api-docs
+          path: Common PCB KiCAD/Firmware/build/doxygen/html/
+          if-no-files-found: error
+          retention-days: 30
