@@ -226,7 +226,7 @@ The ESP32-S3 OTA implementation shall:
 - Check available supply/battery condition before beginning an update, maintain sufficient power throughout writing and first boot, and defer updates when the power budget is inadequate. Define safe behaviour for loss of power during download, flash writing, boot selection and first boot.
 - Report update state, installed version, result and failure reason through the OLED/status interface and maintenance interface, without exposing credentials or signing material.
 
-The ESP32-S3 OTA requirement does **not** establish an OTA method for the ATtiny1614/ATtiny1616. Co-processor updating is a separate design investigation: determine whether a safe field-update path can be implemented through the ESP32-S3 and the available UPDI connection, including bootloader/programming support, electrical requirements, recovery from interruption and protection against an incompatible target image. Until that is demonstrated and approved, ATtiny firmware updates remain a separate engineering/programming operation.
+The ESP32-S3 OTA requirement applies to the ESP32-S3 only. The earlier proposal to investigate an ESP32-mediated field-update path for the ATtiny1614/ATtiny1616 is superseded by the explicit decision dated 2026-12-23: both ATtiny variants are programmed locally through the six-pin extended UPDI interface using an external programmer. Remote UPDI programming from the ESP32-S3 is out of scope and must not be implemented.
 
 OTA is a firmware/security design workstream, not a new carrier GPIO requirement at this stage. Revisit hardware only if the selected update/recovery mechanism demonstrates a need for additional circuitry or power-control capability.
 
