@@ -214,6 +214,22 @@ The WIZ820io hardware choices are established: ESP32-S3 GPIO47 owns CS; the ATti
 
 The I²C electrical connection is established on the shared ESP32-S3/OLED bus (GPIO17 SDA, GPIO18 SCL), with the ATtiny using PA1/PA2 via the alternate TWI0 route in the current provisional allocation. The Heltec V4 OLED uses 7-bit address `0x3C`; the ATtiny uses `0x30` when PB2 is LOW and `0x31` when PB2 is HIGH. These addresses are distinct and non-reserved. The command catalogue, I²C transaction framing, polling interval, response-time requirements, timeout/recovery behaviour and error reporting remain firmware-interface work, not PCB hardware-selection blockers. Use the shared SCPI-like command language documented in [Communications Protocol](Communications%20Protocol.md); do not introduce a Modbus or register-map API.
 
+## OTA firmware update requirement - 2026-12-23
+
+Wi-Fi OTA firmware updating is a confirmed system requirement for the ESP32-S3 controller. Normal firmware maintenance must not require physical USB access.
+
+The ESP32-S3 OTA implementation shall:
+- Download firmware through an authorised Wi-Fi maintenance path; ordinary telemetry/log-download access must not implicitly grant update authority.
+- Validate the update image before activation. Use authenticated image signing or an equivalent cryptographic authenticity mechanism, in addition to transport protection and image-integrity checks. Key provisioning, rotation and recovery procedures remain to be specified.
+- Use a recoverable update arrangement, preferably the ESP-IDF dual-OTA-slot/boot-selection and rollback mechanism where supported by the selected framework and partition table. A new image must be confirmed healthy before it becomes the permanent boot image; failed or interrupted updates must leave a known-good image bootable.
+- Preserve the LittleFS logging partition and its contents during firmware update. Define a partition table that explicitly accounts for bootloader/OTA metadata, both application slots, NVS and LittleFS. Verify that the selected application image fits in an OTA slot and that the remaining filesystem capacity still meets the provisional logging-retention target. The 16 MB external flash capacity is shared; it is not all available to LittleFS.
+- Check available supply/battery condition before beginning an update, maintain sufficient power throughout writing and first boot, and defer updates when the power budget is inadequate. Define safe behaviour for loss of power during download, flash writing, boot selection and first boot.
+- Report update state, installed version, result and failure reason through the OLED/status interface and maintenance interface, without exposing credentials or signing material.
+
+The ESP32-S3 OTA requirement does **not** establish an OTA method for the ATtiny1614/ATtiny1616. Co-processor updating is a separate design investigation: determine whether a safe field-update path can be implemented through the ESP32-S3 and the available UPDI connection, including bootloader/programming support, electrical requirements, recovery from interruption and protection against an incompatible target image. Until that is demonstrated and approved, ATtiny firmware updates remain a separate engineering/programming operation.
+
+OTA is a firmware/security design workstream, not a new carrier GPIO requirement at this stage. Revisit hardware only if the selected update/recovery mechanism demonstrates a need for additional circuitry or power-control capability.
+
 ## Firmware workstream (not Phase 2 hardware blockers)
 
 - Implement the ESP32-S3/ATtiny I²C contract using the assigned 7-bit addresses (`0x30` or `0x31`, selected by PB2): define the command catalogue, command/data ownership, polling interval, response-time requirements, timeout/recovery behaviour and error reporting, using the shared SCPI-like command language rather than a register-map protocol.
