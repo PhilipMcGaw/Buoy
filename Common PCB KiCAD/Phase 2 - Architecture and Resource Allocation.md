@@ -335,3 +335,16 @@ The bench and solar source-ORing stage should investigate MOSFET-based ideal-dio
 The preferred standard connector is **Amphenol 54602-908LF**, an unshielded, right-angle, through-hole 8P8C modular jack; RS Components stock number **182-3029**. The manufacturer specifies a horizontal, board-through-mount connector with snap locating pegs and a tab-down latch. This is a selected component, not a verified footprint assignment. Before PCB release, check the Amphenol mechanical drawing against the KiCad footprint, including contact numbering, pad positions, locating pegs, body outline, board-edge position and tab orientation. See the [manufacturer product page and drawing](https://www.amphenol-cs.com/product/54602908lf.html), [RS Components listing](https://uk.rs-online.com/web/p/ethernet-connectors/1823029), and [Labbook standard-part record](https://github.com/PhilipMcGaw/labbook/blob/main/pages/sites/projects/kicad/components/connectors/rj45_8p8c.txt).
 
 Do not treat this connector as Ethernet. It is an engineering-only 8P8C socket with the pinout above; no magnetics, PoE or WIZ820io connection is present. Component selection does not close the switched +VSW_OUT implementation, back-power protection, current budget, bus termination or cable/topology review.
+
+
+## ATtiny programming and firmware-update boundary - 2026-12-23
+
+The ESP32-S3 is **not** to program or update the ATtiny1614 or ATtiny1616 in the buoy. Remote UPDI programming from the ESP32-S3 is explicitly out of scope. An interrupted or failed in-field programming operation could leave the co-processor unusable and require physical intervention; this is not an acceptable field-recovery dependency.
+
+- Wi-Fi OTA is required for the ESP32-S3 only. Its authenticated/integrity-checked update, power qualification, dual-slot/rollback recovery, and LittleFS log-preservation requirements remain in force.
+- Both ATtiny variants are programmed locally through the dedicated six-pin extended UPDI interface, using an external UPDI programmer and physical service access. The 8P8C engineering connector may provide the separately documented UPDI access point; it does not create a remote programming path.
+- The ESP32-S3 must not generate UPDI, act as an UPDI programmer, control UPDI source selection, or initiate ATtiny firmware updates.
+- This boundary applies to both the ATtiny1614 and ATtiny1616. Do not assume that the larger 1616 has a remote-update or recovery capability.
+- Preserve the existing standalone engineering/debug access provisions. They are not an operational ESP32-to-ATtiny communications link.
+
+This is an architectural decision, not a claim that the ATtiny programming interface or recovery process has been validated on hardware.
