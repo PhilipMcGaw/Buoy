@@ -136,3 +136,16 @@ The logical functional allocation is checked, but exact port-pin assignments rem
 | ATtiny1614/1616, address choice 1 | `0x31` | PB2 HIGH; selector connected to +3V3 through 10 kΩ |
 
 The ESP32-S3 is the sole I²C controller/master. The two ATtiny addresses are reserved for two possible co-processors; only one ATtiny is fitted on the current mutually exclusive footprint arrangement. If a second ATtiny is populated in a future design, set its strap to the other state. The current project bus inventory identifies no other I²C targets. Re-scan and review the complete bus inventory whenever another peripheral is added. Store and use these as **7-bit addresses** in firmware APIs; do not use the shifted address-byte values.
+
+
+## ATtiny programming and firmware-update boundary - 2026-12-23
+
+The ESP32-S3 is **not** to program or update the ATtiny1614 or ATtiny1616 in the buoy. Remote UPDI programming from the ESP32-S3 is explicitly out of scope. An interrupted or failed in-field programming operation could leave the co-processor unusable and require physical intervention; this is not an acceptable field-recovery dependency.
+
+- Wi-Fi OTA is required for the ESP32-S3 only. Its authenticated/integrity-checked update, power qualification, dual-slot/rollback recovery, and LittleFS log-preservation requirements remain in force.
+- Both ATtiny variants are programmed locally through the dedicated six-pin extended UPDI interface, using an external UPDI programmer and physical service access. The 8P8C engineering connector may provide the separately documented UPDI access point; it does not create a remote programming path.
+- The ESP32-S3 must not generate UPDI, act as an UPDI programmer, control UPDI source selection, or initiate ATtiny firmware updates.
+- This boundary applies to both the ATtiny1614 and ATtiny1616. Do not assume that the larger 1616 has a remote-update or recovery capability.
+- Preserve the existing standalone engineering/debug access provisions. They are not an operational ESP32-to-ATtiny communications link.
+
+This is an architectural decision, not a claim that the ATtiny programming interface or recovery process has been validated on hardware.
