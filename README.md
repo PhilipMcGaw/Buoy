@@ -23,9 +23,9 @@ The recorded functional direction includes:
 - LoRa and Wi-Fi connectivity using the Heltec module.
 - GNSS using the Heltec-defined interface.
 - RS-485 for external transducers, with a shared nominal +5 V rail.
-- Local timestamped CSV logging to the Heltec module's external flash, with Wi-Fi retrieval.
+- Local timestamped CSV logging to the Heltec module's 16 MB external flash using LittleFS, with Wi-Fi retrieval; no microSD hardware is fitted.
 - Solar and Li-ion battery operation, plus bench and field DC inputs during development.
-- Addressable status LEDs and auxiliary I/O managed by an ATtiny1614 co-processor, with an ATtiny1616 future replacement option.
+- Addressable status LEDs and auxiliary I/O managed by one fitted ATtiny co-processor: mutually exclusive ATtiny1614 SOIC-14 or ATtiny1616 SOIC-20 population options, using one shared firmware codebase.
 - WIZnet WIZ820io Ethernet for the development iteration; production hardware remains undecided.
 
 These are recorded directions, not a frozen design. Electrical limits, component selections, protection, and verification remain open as described in the project records.
