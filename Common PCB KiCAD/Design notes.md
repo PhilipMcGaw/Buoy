@@ -19,7 +19,7 @@ Carry these constraints into the schematic and PCB layout:
 
 ## Communications protocol
 
-Use the shared SCPI-like ASCII command language for both RS-485 and the ESP32-S3/ATtiny I²C link. RS-485 uses addressed LF-terminated messages and CRC-16; I²C uses its target address for device selection, is limited to 100 mm physical bus length, and has no application-level checksum/CRC. Do not use Modbus RTU. See [Communications Protocol](Communications%20Protocol.md) for the command grammar, transport distinctions and outstanding details.
+Use the shared SCPI-like ASCII command language for both RS-485 and the ESP32-S3/ATtiny I²C link. RS-485 uses addressed LF-terminated messages with optional, transaction-symmetric CRC-8/ATM; I²C uses its target address for device selection, is limited to 100 mm physical bus length, and has no application-level checksum/CRC. Do not use Modbus RTU. See [Communications Protocol](Communications%20Protocol.md) for the command grammar, transport distinctions and outstanding details.
 
 ## Design for test and fault-finding
 
