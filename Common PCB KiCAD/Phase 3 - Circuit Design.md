@@ -78,7 +78,7 @@ The source-state behaviour above records the user's functional description. It d
 - JST field connector and additional 8P8C engineering connector are parallel access points to the same bus.
 - The 8P8C connector is **ENGINEERING — NOT ETHERNET**; no Ethernet magnetics or PoE.
 - Existing engineering cable pinout: pin 1 UPDI; 2 GND; 3 RS-485 A; 4 GND; 5 +VSW_OUT; 6 RS-485 B; 7 UART TX (ATtiny1616 only); 8 UART RX (ATtiny1616 only).
-- Baud rates: 9,600, 19,200, 38,400, 57,600 and 115,200 baud; 115,200 baud is the maximum/default. RS-485 messages use addressed LF-terminated ASCII commands and CRC-16. The exact CRC-16 variant and encoding remain to be specified; see [Communications Protocol](Communications%20Protocol.md).
+- Baud rates: 9,600, 19,200, 38,400, 57,600 and 115,200 baud; 115,200 baud is the maximum/default. RS-485 messages use addressed LF-terminated ASCII commands with optional, transaction-symmetric CRC-8/ATM; see [Communications Protocol](Communications%20Protocol.md).
 - Onboard 120 Ohm termination is bridged by default and disabled by opening its solder jumper.
 - Define driver-enable safe default, bus biasing, termination placement, TVS/ESD protection, optional common-mode filtering, connector protection, and any isolation requirement.
 - Cable length, installation environment, common-mode range, and credible fault/transient envelope remain open and must be established before protection components are finalised.
