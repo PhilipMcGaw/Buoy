@@ -83,6 +83,10 @@ Match effort to the task. Use a light approach for routine work and verify key d
 - Avoid file-wide encoding or line-ending conversions unless required. After editing non-ASCII text, read it back and check for mojibake, replacement characters, and unintended control characters.
 - Do not introduce line-ending-only churn.
 
+## KiCad schematic standard
+
+- Apply the common [KiCad schematic hierarchy and reuse standard](https://github.com/PhilipMcGaw/labbook/blob/main/.agents/kicad_schematic_standard.md) to all Buoy schematic work. The project-specific implementation conventions and phase gates are in `.agents/Common PCB KiCAD.md`.
+
 ## Software engineering standard
 
 - Apply the common ERSES baseline in the Labbook repository: [ERSES v1.0](https://github.com/PhilipMcGaw/labbook/blob/main/.agents/engineering_software_standard.md). Apply it to all new and materially changed software in this repository. Existing code is grandfathered: refactor only when the code is edited or when extraction into a reusable external file materially improves reuse or maintainability. Do not perform wholesale legacy refactoring solely for compliance. Add Buoy-specific requirements here or in a focused `.agents/` file; do not weaken the common baseline without recording a justified deviation.
