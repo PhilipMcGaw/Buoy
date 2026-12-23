@@ -37,7 +37,7 @@ The reusable [KiCad schematic-generation prompt](KiCad%20schematic-generation%20
 
 ## Wi-Fi OTA firmware update - 2026-12-23
 
-Wi-Fi OTA firmware updating is a confirmed requirement for the ESP32-S3 controller. The requirement includes authenticated/integrity-checked images, recoverable boot/rollback, adequate-power checks, update status reporting, and preservation of LittleFS logs. The flash partition layout must provide two OTA application slots as well as NVS and LittleFS, with usable log capacity checked against the retention target. The ATtiny1614/1616 update mechanism is not yet established and is a separate engineering investigation. See [Phase 1 - Requirements and Source Review](Phase%201%20-%20Requirements%20and%20Source%20Review.md) and [Phase 2 - Architecture and Resource Allocation](Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md). This is firmware/security work and does not currently add a carrier GPIO requirement.
+Wi-Fi OTA firmware updating is a confirmed requirement for the ESP32-S3 controller. The requirement includes authenticated/integrity-checked images, recoverable boot/rollback, adequate-power checks, update status reporting, and preservation of LittleFS logs. The flash partition layout must provide two OTA application slots as well as NVS and LittleFS, with usable log capacity checked against the retention target. ATtiny1614/1616 firmware is programmed locally through the six-pin extended UPDI header using an external programmer. Remote UPDI programming from the ESP32-S3 is explicitly out of scope. See [Phase 1 - Requirements and Source Review](Phase%201%20-%20Requirements%20and%20Source%20Review.md) and [Phase 2 - Architecture and Resource Allocation](Phase%202%20-%20Architecture%20and%20Resource%20Allocation.md). This is firmware/security work and does not currently add a carrier GPIO requirement.
 
 
 ### ATtiny1616 source-state detection and load shedding - 2026-12-22
@@ -139,3 +139,16 @@ This documentation update does not authorise detailed schematic implementation: 
 ## Engineering 8P8C connector component selection - 2026-12-22
 
 The preferred standard 8P8C socket is **Amphenol 54602-908LF** (RS Components stock number **182-3029**), unshielded, right-angle and through-hole. The manufacturer drawing specifies tab-down latch orientation and snap locating pegs. It is a selected component; the KiCad footprint must still be checked against the drawing for contact numbering, pad positions, locating pegs, body outline, board-edge position and orientation. See the [manufacturer drawing](https://www.amphenol-cs.com/product/54602908lf.html), [RS listing](https://uk.rs-online.com/web/p/ethernet-connectors/1823029), and [Labbook standard-part reference](https://github.com/PhilipMcGaw/labbook/blob/main/pages/sites/projects/kicad/components/connectors/rj45_8p8c.txt).
+
+
+## ATtiny programming and firmware-update boundary - 2026-12-23
+
+The ESP32-S3 is **not** to program or update the ATtiny1614 or ATtiny1616 in the buoy. Remote UPDI programming from the ESP32-S3 is explicitly out of scope. An interrupted or failed in-field programming operation could leave the co-processor unusable and require physical intervention; this is not an acceptable field-recovery dependency.
+
+- Wi-Fi OTA is required for the ESP32-S3 only. Its authenticated/integrity-checked update, power qualification, dual-slot/rollback recovery, and LittleFS log-preservation requirements remain in force.
+- Both ATtiny variants are programmed locally through the dedicated six-pin extended UPDI interface, using an external UPDI programmer and physical service access. The 8P8C engineering connector may provide the separately documented UPDI access point; it does not create a remote programming path.
+- The ESP32-S3 must not generate UPDI, act as an UPDI programmer, control UPDI source selection, or initiate ATtiny firmware updates.
+- This boundary applies to both the ATtiny1614 and ATtiny1616. Do not assume that the larger 1616 has a remote-update or recovery capability.
+- Preserve the existing standalone engineering/debug access provisions. They are not an operational ESP32-to-ATtiny communications link.
+
+This is an architectural decision, not a claim that the ATtiny programming interface or recovery process has been validated on hardware.
