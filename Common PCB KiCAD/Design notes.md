@@ -17,6 +17,10 @@ Carry these constraints into the schematic and PCB layout:
 - **Hand-solder SMD footprints:** For 0805 passive components, prefer KiCad hand-solder footprints, for example Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder and Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder. Component values and ratings remain circuit-dependent.
 - **Power-rail symbols:** Use KiCad power symbols for shared supply rails, as shown: +5V, GND, and +Bat where applicable. The final electrical definition of the battery rail remains subject to the power architecture.
 
+## Communications protocol
+
+Use the shared SCPI-like ASCII command language for both RS-485 and the ESP32-S3/ATtiny I²C link. RS-485 uses addressed LF-terminated messages and CRC-16; I²C uses its target address for device selection, is limited to 100 mm physical bus length, and has no application-level checksum/CRC. Do not use Modbus RTU. See [Communications Protocol](Communications%20Protocol.md) for the command grammar, transport distinctions and outstanding details.
+
 ## Design for test and fault-finding
 
 Plan test access during schematic capture and PCB layout, not as a late addition.
