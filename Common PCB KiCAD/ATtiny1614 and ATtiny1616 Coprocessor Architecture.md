@@ -22,7 +22,7 @@ Route the same functional nets to the corresponding named pins on both separate 
 - The co-processor manages auxiliary analogue/digital I/O, addressable status LEDs, ESP32-S3 reset, WIZ820io active-low reset, solar and bench-input voltage measurement, shunt-based total-current measurement, and one shared +5 V high-side switch for all external RS-485 modules. On the ATtiny1616, solar voltage identifies the active 5 V source path; the ESP32-S3 monitors battery voltage and communicates low-battery status to the ATtiny for downstream load shedding over I²C.
 - The shared external RS-485 supply switch MUST default OFF during reset/start-up or while its control output is high-impedance.
 - Ethernet SPI data uses the ESP32-S3. Ethernet CS is ESP32-S3 GPIO47. The co-processor controls active-low Ethernet reset. GPIO17/18 remain the shared OLED/I²C bus.
-- Exact ATtiny port-pin assignments remain provisional pending board placement/routing review. Auxiliary channel count/ranges remain to be defined. The two I²C target addresses are assigned below; register map, command/data ownership, polling behaviour, timeout/recovery and error reporting remain firmware work. The agreed WIZ820io reset hardware is implemented and its timing/driver sequence is firmware work. Detailed electrical protection remains circuit-design work.
+- Exact ATtiny port-pin assignments remain provisional pending board placement/routing review. Auxiliary channel count/ranges remain to be defined. The two I²C target addresses are assigned below. The shared SCPI-like ASCII command vocabulary applies to I²C and RS-485; I²C is limited to 100 mm and has no application-level checksum/CRC. I²C transaction framing, command ownership, polling, timeout/recovery and error reporting remain firmware work. See [Communications Protocol](Communications%20Protocol.md). The agreed WIZ820io reset hardware is implemented and its timing/driver sequence is firmware work. Detailed electrical protection remains circuit-design work.
 
 ## Power-source identification and load shedding - 2026-12-22
 
@@ -57,7 +57,7 @@ The programming-header UART may connect to the fitted ATtiny's UART for standalo
 
 ## Firmware and communications
 
-The ESP32-S3 polls the ATtiny over the shared I²C link using the assigned 7-bit address `0x30` (PB2 LOW) or `0x31` (PB2 HIGH). Define the register map, command/data ownership, polling interval, response-time requirements, timeout/recovery behaviour, and error reporting during firmware design. The ATtiny handles local analogue acquisition, digital I/O, and LED updates between I²C transactions.
+The ESP32-S3 polls the ATtiny over the shared I²C link using the assigned 7-bit address `0x30` (PB2 LOW) or `0x31` (PB2 HIGH). Use the shared SCPI-like ASCII command vocabulary; the I²C target address selects the device, so omit the RS-485 `@nn` prefix. The intended physical bus length is no more than 100 mm, and no application-level checksum/CRC is used on I²C. Define I²C transaction framing, command/data ownership, polling interval, response-time requirements, timeout/recovery behaviour and error reporting during firmware design. The ATtiny handles local analogue acquisition, digital I/O and LED updates between I²C transactions. See [Communications Protocol](Communications%20Protocol.md).
 
 ## GPIO resource summary
 
