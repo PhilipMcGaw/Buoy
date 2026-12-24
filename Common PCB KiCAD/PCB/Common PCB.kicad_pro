@@ -507,7 +507,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "UPDI Board.kicad_pro",
+    "filename": "Common PCB.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -591,83 +591,7 @@
       "version": 5
     },
     "net_colors": {},
-    "netclass_assignments": {
-      "+3V3": [
-        "1 oz - 1 A"
-      ],
-      "+5V": [
-        "1 oz - 1 A"
-      ],
-      "+VSW_OUT": [
-        "1 oz - 1 A"
-      ],
-      "+Ve": [
-        "1 oz - 1 A"
-      ],
-      "/A": [
-        "PCBway min 1 oz "
-      ],
-      "/B": [
-        "PCBway min 1 oz "
-      ],
-      "/DTR0": [
-        "PCBway min 1 oz "
-      ],
-      "/DTR1": [
-        "PCBway min 1 oz "
-      ],
-      "/RTS0": [
-        "PCBway min 1 oz "
-      ],
-      "/RTS1": [
-        "PCBway min 1 oz "
-      ],
-      "/RX0": [
-        "PCBway min 1 oz "
-      ],
-      "/RX0_poka": [
-        "PCBway min 1 oz "
-      ],
-      "/RX1": [
-        "PCBway min 1 oz "
-      ],
-      "/TX0": [
-        "PCBway min 1 oz "
-      ],
-      "/TX0_poka": [
-        "PCBway min 1 oz "
-      ],
-      "/TX1": [
-        "PCBway min 1 oz "
-      ],
-      "/UPDI": [
-        "PCBway min 1 oz "
-      ],
-      "GND": [
-        "1 oz - 1 A"
-      ],
-      "Net-(D11-K)": [
-        "PCBway min 1 oz "
-      ],
-      "Net-(D12-K)": [
-        "PCBway min 1 oz "
-      ],
-      "Net-(D13-A)": [
-        "PCBway min 1 oz "
-      ],
-      "Net-(D13-K)": [
-        "PCBway min 1 oz "
-      ],
-      "Net-(JP4-B)": [
-        "PCBway min 1 oz "
-      ],
-      "Net-(U7-A)": [
-        "PCBway min 1 oz "
-      ],
-      "Net-(U7-B)": [
-        "PCBway min 1 oz "
-      ]
-    },
+    "netclass_assignments": {},
     "netclass_patterns": []
   },
   "pcbnew": {
@@ -952,8 +876,8 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "UPDI Board.kicad_sch",
-        "name": "UPDI Board",
+        "filename": "Common PCB.kicad_sch",
+        "name": "Common PCB",
         "uuid": "4b85b8a1-3b52-4af9-b3a4-471ab529b035"
       }
     ],
@@ -963,7 +887,7 @@
   "sheets": [
     [
       "4b85b8a1-3b52-4af9-b3a4-471ab529b035",
-      "UPDI Board"
+      "Common PCB"
     ]
   ],
   "text_variables": {},
