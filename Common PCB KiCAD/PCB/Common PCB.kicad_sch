@@ -2629,6 +2629,26 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "COMMON PCB — SCHEMATIC CAPTURE SCAFFOLD (PROVISIONAL)"
+		(at 30 30 0)
+		(effects (font (size 2.54 2.54) (bold yes)) (justify left top))
+	)
+	(text "Architecture: Heltec WiFi LoRa 32 V4 R2/R8 host; shared OLED/I2C; WIZ820io development Ethernet; one half-duplex RS-485 bus; mutually exclusive ATtiny1614/1616; auxiliary I/O and addressable status LEDs."
+		(at 30 40 0)
+		(effects (font (size 1.27 1.27)) (justify left top))
+	)
+	(text "Planned blocks: power entry and source selection; +5V rail and external switched output; Heltec host headers; Ethernet module; RS-485 transceiver and JST field connector; engineering 8P8C; ATtiny alternatives; UPDI/debug; status LEDs; measurement and auxiliary I/O."
+		(at 30 55 0)
+		(effects (font (size 1.27 1.27)) (justify left top))
+	)
+	(text "Capture boundary: Phase 2 pin map remains provisional; Phase 3 circuit design is held pending Phase 2 closure/approval. Do not infer component values, protection ratings, exact ATtiny pin assignments, or approved power topology from this scaffold."
+		(at 30 75 0)
+		(effects (font (size 1.27 1.27)) (justify left top))
+	)
+	(text "Confirmed interface anchors: ESP32 GPIO17/18 shared OLED/I2C; Ethernet CS GPIO47; SPI GPIO15/16/48; RS-485 candidate GPIO4/6/26; 8P8C pinout per Phase 2; 5V combined load maximum 250mA. Candidate GPIOs remain subject to review."
+		(at 30 95 0)
+		(effects (font (size 1.27 1.27)) (justify left top))
+	)
 	(sheet_instances
 		(path "/"
 			(page "1")

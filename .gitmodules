@@ -4,5 +4,5 @@
 
 [submodule "Common PCB KiCAD/PCB/Common"]
 	path = Common PCB KiCAD/PCB/Common
-	url = https://github.com/PhilipMcGaw/modules_kicad
+	url = https://github.com/PhilipMcGaw/common_kicad
 
