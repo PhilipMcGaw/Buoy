@@ -152,3 +152,13 @@ ATtiny1614 and ATtiny1616 must use one shared firmware source file/codebase, wit
 ## ATtiny ADC and provisional allocation correction — 2026-12-20
 
 ADC1 exists on both ATtiny1614 and ATtiny1616. The 1614 exposes ADC1 AIN0-AIN3 on PA4-PA7; the 1616 additionally exposes ADC1 AIN6-AIN9 on PC0-PC3. PB4/PB5 are ADC0 AIN9/AIN8, not ADC1. The current three analogue measurements use ADC0 AIN4/AIN5/AIN6 on PA4/PA5/PA6 and are common to both. The logical nine-function allocation is checked, but the exact port-pin map remains provisional until preliminary board placement/routing is used to assess pin swaps. The 1614 has only two spare GPIOs (PB2/PB3), so unspecified auxiliary channels cannot yet be declared to fit.
+
+## High-frequency PCB layout guidance — 2026-12-25
+
+The user supplied two screenshots from Dario Fresu / Fresuelectronics.com. Add these principles to the reusable Common PCB KiCad rules and carry them into relevant PCB layouts:
+
+- For decoupling capacitors on fast-switching/short-rise-time nets, place power and return vias immediately beside the respective capacitor pads, preferably on opposite sides, to minimise the current-loop area and inductance. Avoid clustering same-polarity vias where that lengthens the loop.
+- Where power and return reference planes form a high-frequency pair, keep the dielectric separation small. The supplied post gives 2–4 mil as an example above approximately 400 MHz and says a gap wider than 11 mil may help only at DC in its stated context.
+- Treat 2–4 mil and 11 mil as contextual guidance, not universal design limits. Check actual stack-up, dielectric, voltage stress, creepage/clearance, impedance, fabricator capability, frequency spectrum and return-current geometry. Do not compromise safety/isolation or change the stack-up without review.
+- Source status: user-supplied screenshots of social-media advertising/posts; original technical article/datasheet or independent validation was not supplied. Record as practical guidance, not a validated quantitative design rule.
+
