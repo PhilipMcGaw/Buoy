@@ -98,3 +98,13 @@ The engineering 8P8C/RJ45 connector is additional to the existing JST RS-485 fie
 Both the six-pin header and RJ45 expose UPDI. The RJ45 is labelled **ENGINEERING - NOT ETHERNET**; it has no Ethernet magnetics or PoE and is not connected to the WIZ820io. The engineering cable is expected to be no longer than 300 mm. Keep UPDI routing short, provide a nearby ground return, and review cable capacitance and loading. The JST and RJ45 connectors are parallel access points to the same RS-485 bus, not independent channels. Review stubs, termination and topology. The +VSW_OUT implementation, back-power protection and connector current budget remain circuit-design items.
 
 This documentation update does not authorise detailed schematic implementation: Phase 2 approval gates remain in force.
+
+## High-frequency PCB layout guidance
+
+The user supplied screenshots of Dario Fresu's PCB-layout posts. Record the following as practical layout guidance; the numeric spacing examples are contextual rather than universal fabrication rules.
+
+- **Decoupling capacitors:** For fast edges/short rise times, put the power and return vias immediately beside the capacitor pads, preferably on opposite sides of the capacitor. Minimise the capacitor-to-via and power-to-return loop. Do not cluster same-polarity vias together if that makes the current loop longer or more inductive.
+- **Power close to its return reference plane (RRP):** Where power and return reference planes are used as a high-frequency pair, keep the dielectric separation small. The supplied post gives 2–4 mil as an example for frequencies above about 400 MHz and notes that a gap wider than 11 mil may help only at DC in the context discussed.
+- These dimensions are not blanket rules. Check the actual layer stack-up, dielectric, voltage stress, required creepage/clearance, impedance, fabricator limits and frequency/current spectrum before choosing plane spacing. Preserve safety and isolation requirements; do not alter the board stack-up just to meet the example.
+- The design objective is to minimise high-frequency loop inductance while maintaining a deliberate, continuous return-current path. Apply where relevant rather than forcing the geometry onto every capacitor or plane pair.
+
