@@ -108,3 +108,7 @@ The user supplied screenshots of Dario Fresu's PCB-layout posts. Record the foll
 - These dimensions are not blanket rules. Check the actual layer stack-up, dielectric, voltage stress, required creepage/clearance, impedance, fabricator limits and frequency/current spectrum before choosing plane spacing. Preserve safety and isolation requirements; do not alter the board stack-up just to meet the example.
 - The design objective is to minimise high-frequency loop inductance while maintaining a deliberate, continuous return-current path. Apply where relevant rather than forcing the geometry onto every capacitor or plane pair.
 
+## Decoupling capacitor placement — IC side
+
+- Place decoupling capacitors on the same PCB side as the IC they serve, close to the relevant supply pins. This avoids adding the full PCB thickness to the via/current loop, which increases parasitic inductance and weakens high-frequency decoupling.
+- Treat same-side placement as the default layout rule. If the board constraints require an opposite-side capacitor, review the complete supply/return loop, via arrangement and expected edge-rate/frequency performance; do not assume the opposite-side arrangement is equivalent.
