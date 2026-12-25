@@ -162,3 +162,6 @@ The user supplied two screenshots from Dario Fresu / Fresuelectronics.com. Add t
 - Treat 2–4 mil and 11 mil as contextual guidance, not universal design limits. Check actual stack-up, dielectric, voltage stress, creepage/clearance, impedance, fabricator capability, frequency spectrum and return-current geometry. Do not compromise safety/isolation or change the stack-up without review.
 - Source status: user-supplied screenshots of social-media advertising/posts; original technical article/datasheet or independent validation was not supplied. Record as practical guidance, not a validated quantitative design rule.
 
+## Decoupling capacitor placement — IC side
+
+Default PCB layout rule: place decoupling capacitors on the same side of the board as the IC they serve, close to its supply pins. Opposite-side placement adds the full PCB thickness to the via/current loop, increasing parasitic inductance and impairing high-frequency decoupling. Treat exceptions as deliberate layout trade-offs and review the complete loop. Apply alongside the existing guidance on capacitor via placement and power/return-plane coupling.
