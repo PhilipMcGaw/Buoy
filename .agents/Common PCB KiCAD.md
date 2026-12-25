@@ -124,3 +124,7 @@ This documentation update does not authorise detailed schematic implementation: 
 - Treat these as layout objectives, not permission to violate electrical safety, voltage-domain isolation, creepage/clearance, impedance, thermal, manufacturing, or assembly constraints. Select plane spacing from the actual stack-up and fabricator capabilities, and verify the relevant frequency range, current-return geometry, dielectric properties and voltage stress. Do not change the board layer count or stack-up solely to meet the example dimensions without an explicit design review.
 - These principles are especially relevant to fast switching edges and high-frequency decoupling. Apply them where the circuit and stack-up justify them; do not force a capacitor/via arrangement that worsens the actual current path.
 
+## Decoupling capacitor placement — IC side
+
+- **Default placement:** Place decoupling capacitors on the same PCB side as the IC they serve. Keep the capacitor physically close to the relevant supply pins and maintain a compact power-to-capacitor-to-return current path.
+- **Rationale:** A capacitor mounted on the opposite side of the PCB introduces the full board thickness into the via/current loop, increasing loop inductance and degrading high-frequency decoupling. The same-side arrangement is the default; use opposite-side placement only where constrained by the design and after reviewing the resulting loop geometry and inductance.
