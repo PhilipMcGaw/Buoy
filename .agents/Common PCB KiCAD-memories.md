@@ -165,3 +165,13 @@ The user supplied two screenshots from Dario Fresu / Fresuelectronics.com. Add t
 ## Decoupling capacitor placement — IC side
 
 Default PCB layout rule: place decoupling capacitors on the same side of the board as the IC they serve, close to its supply pins. Opposite-side placement adds the full PCB thickness to the via/current loop, increasing parasitic inductance and impairing high-frequency decoupling. Treat exceptions as deliberate layout trade-offs and review the complete loop. Apply alongside the existing guidance on capacitor via placement and power/return-plane coupling.
+
+## PDN impedance, high-current placement and high-frequency decoupling
+
+Carry these additional principles into relevant PCB layouts:
+
+- Derive a first-order PDN target impedance from allowable rail noise divided by peak transient-current change: Ztarget = ΔVallow / ΔItransient. Define the frequency range from the load's current spectrum; clock frequency is not a universal lower bound. 0.5/tr is a useful first-order upper-bandwidth estimate, not a hard limit.
+- Prefer high-current ICs near the board centre where practical, to retain surrounding plane/copper area and enable compact supply/return paths. Check actual loop geometry and constraints; central placement alone does not guarantee low inductance.
+- At frequencies above the relevant capacitor self-resonant region, focus on low-inductance plane pairs, short connections and power/return via pairs rather than simply adding capacitance. The supplied approximately 400 MHz reference is contextual, not universal.
+- Do not mix capacitor values automatically. Start with a consistent package size and the largest suitable value after checking DC-bias derating, ESR/ESL, tolerance, temperature, ripple current and regulator stability. Different values/mounting inductances can create anti-resonance peaks; validate the combined PDN impedance by analysis or measurement.
+- Treat the supplied social-media statements as practical prompts, not independently validated quantitative rules. Validate each design against component data, load transients, stack-up, regulator requirements and PDN modelling/measurement. Apply alongside the existing same-side capacitor and compact via-loop guidance.
