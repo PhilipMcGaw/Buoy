@@ -30,6 +30,10 @@ This proposal carries forward the recorded Phase 1 requirements for Heltec WiFi 
 
 In scope for the first architecture: Heltec module host interface, input power-domain boundaries, one RS-485 bus with both JST field and 8P8C engineering connectors, onboard ESP32 flash logging, a modular Ethernet interface, addressable onboard status LEDs, and an ATtiny1614/1616 co-processor managing auxiliary analogue/digital I/O and the status LEDs. GNSS remains on the Heltec V4 second header. Bridge loads and CAN remain deferred.
 
+### LoRa frequency-band selection
+
+The selected hardware band for UK buoy use is **EU868 (863–870 MHz)**. Procure Heltec WiFi LoRa 32 V4 R2/R8 modules in the 863–870 MHz option; do not use the 902–928 MHz option. This is a hardware-band decision, not approval to transmit anywhere in the band or at the module's maximum output. Firmware and protocol configuration must use an Ofcom IR2030-compliant channel plan and enforce the applicable sub-band limits for frequency, bandwidth, EIRP, duty cycle and channel access. Calculate radiated power from conducted output, antenna gain and feeder loss. The R8's advertised 28 dBm capability MUST NOT be treated as the permitted operating power without that assessment. Exact channels and radio parameters remain open pending protocol selection and regulatory review.
+
 ## Proposed functional architecture
 
 ```mermaid
