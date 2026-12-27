@@ -20,7 +20,7 @@ The common controller is being developed for Heltec WiFi LoRa 32 V4 R2 and V4 R8
 
 The recorded functional direction includes:
 
-- LoRa and Wi-Fi connectivity using the Heltec module.
+- LoRa and Wi-Fi connectivity using the Heltec module. The selected UK hardware band is **EU868, 863–870 MHz**; order the 863–870 MHz module option, not 902–928 MHz. Final channel plan and transmit settings remain subject to Ofcom IR2030 and the selected protocol.
 - GNSS using the Heltec-defined interface.
 - RS-485 for external transducers, with a shared nominal +5 V rail.
 - Local timestamped CSV logging to the Heltec module's 16 MB external flash using LittleFS, with Wi-Fi retrieval; no microSD hardware is fitted.
