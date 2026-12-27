@@ -179,3 +179,15 @@ Carry these additional principles into relevant PCB layouts:
 ## Power/return via pairing
 
 Default layout guidance: pair each power via with a nearby return via wherever the supply current changes layers, including relevant IC and decoupling-capacitor connections. The close pair reduces loop area and via-loop inductance. The supplied source quotes approximately 60% reduction from pairing versus approximately 15% from doubling via diameter; these are illustrative, geometry-dependent figures, not guaranteed design values. Verify the return via connects to the correct continuous reference plane and review the complete loop, antipads, spacing, current capacity and fabrication constraints. Apply alongside the existing capacitor-pad via placement and close power/return-plane guidance.
+
+## Signal-integrity routing guidance — 2026-12-27
+
+The user supplied screenshots from Dario Fresu / Fresuelectronics.com describing signal-integrity checks. Carry these practical principles into relevant routing and review:
+
+- Set analysis bandwidth from signal edge rise/fall time and significant spectral content, not the clock frequency alone. A fast edge can make an otherwise low-rate interface sensitive to interconnect effects.
+- Give each signal route a continuous, nearby return reference. Avoid routing over gaps, splits, slots, or cut-outs in the return path. The project currently specifies a two-layer FR-4 board, so preserve continuous ground copper beneath critical traces and check that return current is not forced around board features or plane discontinuities.
+- Limit crosstalk by keeping parallel runs short and choosing spacing from the actual stack-up, dielectric height, edge rate, and link noise budget. A fixed trace-spacing ratio is not established by the screenshot.
+- For multilayer revisions, route adjacent signal layers in different directions where practical and place sensitive routes as stripline between reference planes when the stack-up supports it. This is conditional guidance; do not add layers or assume a power plane is an adequate signal return reference just to follow the post.
+- Remove unnecessary branches and stubs. Assess via stubs against edge rate and via geometry; back-drill only where analysis shows a benefit and the fabricator can reliably perform it. Do not add termination by default: first determine whether the line is electrically long relative to edge time, then choose a topology-appropriate termination if required.
+- Prioritise continuous return paths, controlled transitions, and short branches over avoiding every 90-degree corner. The post's claim that corners matter little below about 10 GHz is contextual, not a universal threshold; use clean routing and evaluate the actual geometry.
+- Source status: user-supplied social-media screenshots; original article, derivation, and independent validation were not supplied. Treat the ideas as review prompts, not quantitative design limits. Validate critical interfaces against device/interface specifications, actual stack-up, calculations or simulation, and measurement where needed.
