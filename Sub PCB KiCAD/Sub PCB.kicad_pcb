@@ -5649,7 +5649,7 @@
 			(uuid "99fcfba4-a37f-4505-82cd-fd5972a2c75f")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/Common/Footprints/PGA2350.step"
+		(model "${KIPRJMOD}/../KiCAD/Common/Footprints/PGA2350.step"
 			(offset
 				(xyz 0 0 4.5)
 			)
