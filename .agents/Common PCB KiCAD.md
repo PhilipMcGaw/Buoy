@@ -27,7 +27,6 @@
 
 ## Technical discipline
 
-- Use the repository's single `KiCAD/Common` submodule for shared KiCad symbols and footprints. Project-local `Common` paths must resolve to that checkout; do not add another copy or submodule. Keep the shared symbol library compatible with the KiCad versions used by the project, and check library parsing after updates.
 
 ### Shared ATtiny firmware source requirement
 

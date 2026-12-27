@@ -1,4 +1,4 @@
 (sym_lib_table
 	(version 7)
-	(lib (name "KiCad Symbols") (type "KiCad") (uri "${KIPRJMOD}/../KiCAD/Common/Symbols.kicad_sym") (options "") (descr ""))
+	(lib (name "KiCad Symbols") (type "KiCad") (uri "${KIPRJMOD}/Common/Symbols.kicad_sym") (options "") (descr ""))
 )
