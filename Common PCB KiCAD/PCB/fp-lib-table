@@ -102,4 +102,5 @@
 	(lib (name "Common_footprint") (type "KiCad") (uri "${KIPRJMOD}/Common/__Assets/Footprints/footprint.pretty") (options "") (descr "KiCAD Common footprint library"))
 	(lib (name "Common_misc") (type "KiCad") (uri "${KIPRJMOD}/Common/__Assets/Footprints/misc.pretty") (options "") (descr "KiCAD Common footprint library"))
 	(lib (name "Common_rp2040") (type "KiCad") (uri "${KIPRJMOD}/Common/__Assets/Footprints/rp2040.pretty") (options "") (descr "KiCAD Common footprint library"))
+	(lib (name "Footprints") (type "KiCad") (uri "${KIPRJMOD}/Common/Footprints") (options "") (descr ""))
 )
