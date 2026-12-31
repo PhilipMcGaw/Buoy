@@ -199,7 +199,7 @@ Where ratings or requirements are missing, use a clearly marked placeholder inte
 After the architecture and component choices are approved:
 
 - Generate a native, editable KiCad project and hierarchical schematic using the target KiCad version agreed with the user.
-- Recheck the latest stable KiCad release before implementation; KiCad 10.0.8 was the latest stable version checked on 2026-12-11.
+- KiCad 10 is the agreed implementation target; the available local CLI reports 10.0.9. Confirm the GUI and CLI versions match when implementation begins.
 - Use valid KiCad symbols, footprints and library references. Do not fabricate library identifiers.
 - Keep project libraries and project-specific symbols/footprints organised and portable.
 - Apply consistent reference designators, net names, sheet names and annotations.

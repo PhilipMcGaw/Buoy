@@ -2,4 +2,5 @@
 	(version 7)
 	(lib (name "KiCad Symbols") (type "KiCad") (uri "${KIPRJMOD}/Common/Symbols.kicad_sym") (options "") (descr "Repository common symbol library"))
 	(lib (name "Partsbox") (type "HTTP") (uri "${KIPRJMOD}/Common/Partsbox.kicad_httplib") (options "") (descr "Repository PartsBox integration"))
+	(lib (name "Library_Pollen") (type "KiCad") (uri "${KIPRJMOD}/Common/__Assets/Symbols/Library_Pollen.kicad_sym") (options "") (descr "Pollen Robotics battery management symbols"))
 )

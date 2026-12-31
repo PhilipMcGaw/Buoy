@@ -24,6 +24,8 @@ Work is to be recorded in this document and in focused supporting design notes w
 
 ### 1. Power entry, source selection, and rail generation
 
+Use selected portions of Pollen Robotics' [elec_battery_mngt](https://github.com/pollen-robotics/elec_battery_mngt/) KiCad design, including the TI BQ25887, as the source for the carrier's battery-management circuitry. Its I²C connection provides charging-status visibility; define the bus owner, address/interface integration, and firmware interpretation. Do not rely on the Heltec module's onboard charger or related battery-management functions. Identify exactly which blocks are reused, adapt them to the approved cell and source architecture, and verify component ratings, protection, charging behaviour, and interfaces. The complete reference board is not assumed to be reused as-is. The BQ25887 uses a 24-pin VQFN package; the user has accepted it as an explicit exception to the SOIC-only assembly constraint.
+
 ### Solar array — candidate panel and proposed topology
 
 The current panel under consideration is the **RUNCCI-YUN 6 V, 100 mA, 90 × 60 mm polycrystalline mini panel** (Amazon listing: https://amzn.eu/d/0cdKXTuS). This is a candidate part only: no panels have been purchased or measured, and the listing is not a manufacturer datasheet. Do not treat the advertised electrical values as verified design limits.

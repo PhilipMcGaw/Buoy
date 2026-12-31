@@ -103,4 +103,6 @@
 	(lib (name "Common_misc") (type "KiCad") (uri "${KIPRJMOD}/Common/__Assets/Footprints/misc.pretty") (options "") (descr "KiCAD Common footprint library"))
 	(lib (name "Common_rp2040") (type "KiCad") (uri "${KIPRJMOD}/Common/__Assets/Footprints/rp2040.pretty") (options "") (descr "KiCAD Common footprint library"))
 	(lib (name "Footprints") (type "KiCad") (uri "${KIPRJMOD}/Common/Footprints") (options "") (descr ""))
+	(lib (name "Library_Pollen") (type "KiCad") (uri "${KIPRJMOD}/Common/__Assets/Footprints/Lib_Pollen.pretty") (options "") (descr "Pollen Robotics battery management footprints"))
+	(lib (name "LCSC_parts_lib") (type "KiCad") (uri "${KIPRJMOD}/Common/__Assets/Footprints/LCSC_parts_lib.pretty") (options "") (descr "LCSC battery management footprint"))
 )
