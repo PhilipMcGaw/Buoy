@@ -591,8 +591,65 @@
       "version": 5
     },
     "net_colors": {},
-    "netclass_assignments": {},
-    "netclass_patterns": []
+    "netclass_assignments": {
+      "+3V3": [
+        "1 oz - 1 A"
+      ],
+      "+5V": [
+        "1 oz - 2 A"
+      ],
+      "+BATT": [
+        "1 oz - 2 A"
+      ],
+      "/Charger/SCL": [
+        "PCBway min 1 oz "
+      ],
+      "/Charger/SDA": [
+        "PCBway min 1 oz "
+      ],
+      "GND": [
+        "1 oz - 2 A"
+      ],
+      "Net-(C8-Pad1)": [
+        "PCBway min 1 oz "
+      ],
+      "Net-(J3-Pin_1)": [
+        "1 oz - 2 A"
+      ],
+      "Net-(J4-Pin_1)": [
+        "1 oz - 2 A"
+      ],
+      "Net-(J5-Pin_2)": [
+        "PCBway min 1 oz "
+      ],
+      "Net-(Q1-D)": [
+        "1 oz - 2 A"
+      ],
+      "Net-(U1-VC)": [
+        "PCBway min 1 oz "
+      ],
+      "Net-(U1-Vdd)": [
+        "PCBway min 1 oz "
+      ],
+      "Net-(U2-ILIM)": [
+        "PCBway min 1 oz "
+      ],
+      "Net-(U2-REGN)": [
+        "PCBway min 1 oz "
+      ],
+      "Net-(U2-STAT)": [
+        "PCBway min 1 oz "
+      ],
+      "Net-(U2-~{PG})": [
+        "PCBway min 1 oz "
+      ]
+    },
+    "netclass_patterns": [
+      {
+        "netclass": "1 oz - 2 A",
+        "pattern": "+BATT"
+      }
+    ]
   },
   "pcbnew": {
     "last_paths": {

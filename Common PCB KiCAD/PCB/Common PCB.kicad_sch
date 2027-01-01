@@ -306,7 +306,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "charger.kicad_sch"
+		(property "Sheetfile" "Charger.kicad_sch"
 			(at 27.94 127.5846 0)
 			(hide yes)
 			(show_name no)
